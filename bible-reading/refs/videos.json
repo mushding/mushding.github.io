@@ -1,0 +1,5 @@
+{
+  "_about": "淡江教會「每日研經釋義」影片索引。每一筆：影片網址、上傳日期、標題、對應經文（book key、起訖章節）。由 SKILL.md 的「整理影片索引」步驟產生。transcript 是 refs/transcripts/ 裡的檔名（不進 git）。",
+  "channel": "https://www.youtube.com/@%E6%B7%A1%E6%B1%9F%E6%95%99%E6%9C%83-%E5%9C%8B%E5%BA%A6%E5%BD%B1%E9%9F%B3/playlists",
+  "videos": []
+}

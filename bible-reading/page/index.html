@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>睡前讀經</title>
+<meta name="description" content="每晚一章的睡前讀經頁：和合本經文、前情提要、本章重點、默想與反思。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13161d);--ink:light-dark(#1b1d22,#e9e7e2);--soft:light-dark(#5a5e68,#a9acb5);--line:light-dark(#e3e5ea,#2a2f3a);--panel:light-dark(#eef1f8,#1c2130);--deep:light-dark(#22306e,#9fb0f0);--band:light-dark(#22306e,#1c2340);--onband:#f4f5fa;--fs:19px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Noto Serif TC",serif;margin:0;line-height:1.15}
+a{color:var(--deep)}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--deep);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--band);color:var(--onband);padding:20px 20px 36px}
+.bar{max-width:760px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar select{flex:1 1 180px;min-height:44px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:var(--onband);padding:0 12px;font-size:16px}
+.bar select option,.bar select optgroup{color:#111;background:#fff}
+.bar button{min-width:44px;min-height:44px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:var(--onband);cursor:pointer;font-size:16px}
+.hero{max-width:760px;margin:28px auto 0}
+.when{font-size:15px;opacity:.85}
+.feast[hidden]{display:none}
+.feast{display:inline-block;margin-inline-start:8px;padding:2px 10px;border-radius:12px;background:var(--onband);color:var(--band);font-size:13px;font-weight:700}
+.hero h1{font-size:clamp(38px,8vw,56px);font-weight:700;margin-top:6px}
+.hero .sub{font-family:"Noto Serif TC",serif;font-size:clamp(20px,4vw,24px);margin-top:10px;opacity:.95;min-height:1.2em}
+.track{margin-top:22px;height:8px;border-radius:8px;background:#ffffff2a;overflow:hidden}
+.track i{display:block;height:100%;background:var(--onband);border-radius:8px}
+.count{font-size:14px;opacity:.85;margin-top:8px}
+main{max-width:760px;margin:0 auto;padding:0 20px 40px}
+section{margin-top:36px}
+section[hidden]{display:none}
+h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
+.pre{background:var(--panel);border-radius:18px;padding:20px 22px;margin-top:-18px;position:relative}
+.pre h2{font-size:20px}
+.pre p{margin:0;font-size:17px;line-height:1.85}
+.keys{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.keys li{border-inline-start:3px solid var(--deep);padding:2px 0 2px 14px;font-size:17px}
+.text{font-family:"Noto Serif TC",serif;font-size:var(--fs);line-height:2.05;letter-spacing:.02em}
+.text p{margin:0 0 .35em}
+.text sup{font-family:"Noto Sans TC",sans-serif;font-size:.6em;color:var(--soft);margin-inline-end:.25em;vertical-align:.45em;font-weight:500}
+.ask{background:var(--band);color:var(--onband);border-radius:18px;padding:22px}
+.ask h2{color:var(--onband);font-size:20px}
+.ask p{margin:0;font-family:"Noto Serif TC",serif;font-size:21px;line-height:1.6}
+.ref ol{margin:0;padding-inline-start:1.3em;display:grid;gap:10px;font-size:17px}
+.pray{font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.8;border-top:1px solid var(--line);padding-top:20px}
+.more{display:flex;flex-wrap:wrap;gap:10px;font-size:15px}
+.more a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:22px;text-decoration:none}
+.nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:40px}
+.nav a{display:block;padding:14px 16px;border-radius:16px;background:var(--panel);text-decoration:none;color:var(--ink);min-height:44px}
+.nav a small{display:block;color:var(--soft);font-size:13px}
+.nav a b{font-family:"Noto Serif TC",serif;font-size:18px}
+.nav .next{text-align:end}
+.nav .off{visibility:hidden}
+.note{color:var(--soft);font-size:13px;margin-top:28px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <select id="pick" aria-label="選擇日期與章節"></select>
+    <button id="today" aria-label="回到今晚">今晚</button>
+    <button id="smaller" aria-label="字小一點">A−</button>
+    <button id="bigger" aria-label="字大一點">A＋</button>
+  </div>
+  <div class="hero">
+    <div class="when"><span id="when">載入中…</span><span id="feast" class="feast" hidden></span></div>
+    <h1 id="ref">睡前讀經</h1>
+    <div class="sub" id="title"></div>
+    <div class="track"><i id="fill" style="width:0"></i></div>
+    <div class="count" id="count"></div>
+  </div>
+</header>
+<main>
+  <section class="pre" id="s-pre"><h2>前情提要</h2><p id="pre"></p></section>
+  <section id="s-key"><h2>本章重點</h2><ul class="keys" id="keys"></ul></section>
+  <section><h2 id="texthead">經文</h2><div class="text" id="text"></div></section>
+  <section class="ask"><h2>今晚默想</h2><p id="q"></p></section>
+  <section class="ref" id="s-r"><h2>反思</h2><ol id="r"></ol></section>
+  <section class="pray" id="s-p"><span id="p"></span></section>
+  <section><h2>參考資料</h2><div class="more" id="more"></div></section>
+  <nav class="nav" aria-label="章節切換"><a id="prev" class="prev"></a><a id="next" class="next"></a></nav>
+  <p class="note">經文為和合本（神版，公版）。前情提要、重點和反思是為這份計畫寫的整理，參考了信望愛站的資料和列出的講道影片。</p>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id);
+const ASK = "今天這章讓我看見神是怎樣的一位？我要怎麼回應？";
+const WEEK = "日一二三四五六";
+let PLAN = [], NOTES = {}, BOOKS = {};
+const TEXT = {};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const dateOf = iso => new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
+const sayDate = iso => { const d = dateOf(iso); return (d.getMonth() + 1) + "/" + d.getDate() + "（" + WEEK[d.getDay()] + "）"; };
+const todayIso = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+const todayIndex = () => { const t = todayIso(), i = PLAN.findIndex(p => p.date >= t); return i < 0 ? PLAN.length - 1 : i; };
+
+let fs = 19;
+try { fs = +localStorage.getItem("bible-fs") || 19; } catch (e) {}
+const setFs = v => { fs = Math.min(26, Math.max(15, v)); document.documentElement.style.setProperty("--fs", fs + "px"); try { localStorage.setItem("bible-fs", fs); } catch (e) {} };
+setFs(fs);
+$("smaller").addEventListener("click", () => setFs(fs - 1));
+$("bigger").addEventListener("click", () => setFs(fs + 1));
+$("today").addEventListener("click", () => { location.hash = PLAN[todayIndex()].id; });
+
+const bookText = key => TEXT[key] ??= fetch("text/" + key + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+
+async function show(i) {
+  const c = PLAN[i], n = NOTES[c.id], b = BOOKS[c.book];
+  document.title = c.ref + "｜睡前讀經";
+  $("when").textContent = sayDate(c.date) + " · 第 " + c.n + " 晚";
+  $("feast").hidden = !c.feast; $("feast").textContent = c.feast || "";
+  $("ref").textContent = c.ref;
+  $("title").textContent = n ? n.title : "";
+  $("fill").style.width = (c.n / PLAN.length * 100) + "%";
+  $("count").textContent = "計畫進度 " + c.n + " / " + PLAN.length;
+  for (const s of ["s-pre", "s-key", "s-r", "s-p"]) $(s).hidden = !n;
+  if (n) {
+    $("pre").textContent = n.pre;
+    $("keys").innerHTML = n.key.map(k => "<li>" + esc(k) + "</li>").join("");
+    $("r").innerHTML = n.r.map(k => "<li>" + esc(k) + "</li>").join("");
+    $("p").textContent = "禱告：" + n.p;
+  }
+  $("q").textContent = n ? n.q : ASK;
+  $("texthead").textContent = "經文：" + c.ref;
+  $("text").textContent = "經文載入中…";
+  const fhl = "https://bible.fhl.net/new/read.php?chineses=" + encodeURIComponent(b.abbr) + "&chap=" + c.ch;
+  const yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent("陪你讀聖經 " + b.name + c.ch);
+  const refs = (n?.refs || []).map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + "</a>").join("");
+  $("more").innerHTML = refs + '<a href="' + esc(fhl) + '" target="_blank" rel="noopener">信望愛站：' + esc(b.name + " " + c.ch) + ' 章</a><a href="' + esc(yt) + '" target="_blank" rel="noopener">YouTube：陪你讀聖經 ' + esc(b.name + c.ch) + "</a>";
+  const link = (el, j, label) => {
+    if (j < 0 || j >= PLAN.length) { el.classList.add("off"); el.removeAttribute("href"); el.innerHTML = ""; return; }
+    el.classList.remove("off");
+    el.href = "#" + PLAN[j].id;
+    el.innerHTML = "<small>" + label + " · " + esc(sayDate(PLAN[j].date)) + "</small><b>" + esc(PLAN[j].ref) + "</b>";
+  };
+  link($("prev"), i - 1, "上一章");
+  link($("next"), i + 1, "下一章");
+  $("pick").value = c.id;
+  try {
+    const verses = (await bookText(c.book))[c.ch - 1];
+    if (PLAN[current] !== c) return;
+    const [a, z] = c.range || [1, verses.length];
+    $("text").innerHTML = verses.slice(a - 1, z).map((t, k) => "<p><sup>" + (a + k) + "</sup>" + esc(t) + "</p>").join("");
+  } catch (e) { $("text").textContent = "經文載入失敗，請重新整理一次。"; }
+}
+
+let current = 0;
+function route() {
+  const id = location.hash.slice(1), i = PLAN.findIndex(c => c.id === id);
+  current = i >= 0 ? i : todayIndex();
+  show(current);
+  window.scrollTo(0, 0);
+}
+
+$("pick").addEventListener("change", e => { location.hash = e.target.value; });
+addEventListener("hashchange", route);
+
+Promise.all(["plan.json", "notes.json"].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))).then(([plan, notes]) => {
+  PLAN = plan.plan; BOOKS = Object.fromEntries(plan.books.map(b => [b.key, b])); NOTES = notes;
+  let html = "", month = "";
+  for (const c of PLAN) {
+    const m = c.date.slice(0, 7);
+    if (m !== month) { html += (month ? "</optgroup>" : "") + '<optgroup label="' + m.slice(0, 4) + " 年 " + (+m.slice(5)) + ' 月">'; month = m; }
+    html += '<option value="' + esc(c.id) + '">' + esc(sayDate(c.date) + " " + c.ref + (c.feast ? "（" + c.feast + "）" : "")) + "</option>";
+  }
+  $("pick").innerHTML = html + "</optgroup>";
+  route();
+}).catch(() => { $("when").textContent = "讀經資料載入失敗，請重新整理一次。"; });
+}
+</script>
+</body>
+</html>

@@ -5,3 +5,13 @@ db.json
 node_modules/
 public/
 .deploy*/
+# bible-reading: files the widget checker writes, and transcripts
+bible-reading/widget/sheet-*.png
+bible-reading/widget/index.html
+bible-reading/widget/preview.json
+bible-reading/widget/review.json
+bible-reading/widget/replies.json
+bible-reading/widget/kept/
+bible-reading/widget/start.js
+bible-reading/refs/transcripts/*
+!bible-reading/refs/transcripts/.gitkeep
