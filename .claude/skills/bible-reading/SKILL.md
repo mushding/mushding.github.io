@@ -86,19 +86,22 @@ GitHub Actions 的 Pages 部署約 1–2 分鐘（`gh run list -L 1` 看結果�
 
 ## 7. 逐字稿（淡江教會每日研經釋義）
 
-雲端環境連不到 YouTube，逐字稿由使用者在自己的 Mac 下載：
+頻道每卷書有一個「<書名> 第二輪」播放清單（另有較舊的第一輪，例如「詩篇」「馬可福音」）。**只有 2024 年底以後的影片有字幕**（人工上的 zh-TW）；2023 年的馬可福音、2024 年初的路加福音、2022 年以前的影片都沒有字幕，自動字幕也沒有。雲端環境連不到 YouTube，要在使用者的 Mac 上跑。
 
-```bash
-cd <repo>/bible-reading/refs/transcripts
-yt-dlp --skip-download --write-subs --write-auto-subs \
-  --sub-langs "zh-TW,zh-Hant,zh.*" --sub-format vtt \
-  -o "%(upload_date)s %(id)s %(title)s.%(ext)s" "<播放清單或頻道網址>"
-```
-
-下載後（或使用者把資料夾加進對話後），整理影片索引：
-1. 從檔名取出日期、影片 id、標題；從標題解析經文範圍（例如「出埃及記 7:1–13」「出8:1-19」「可 1:1-13」），換成 books.mjs 的 key。
-2. 寫進 `refs/videos.json` 的 `videos`：`{ "id", "url": "https://www.youtube.com/watch?v=<id>", "date", "title", "book", "from": [章, 節], "to": [章, 節], "transcript": "<檔名>" }`。
-3. 標題解析不出經文的影片列出來問使用者，不要猜。
-4. 逐字稿是自動字幕，會有錯字和斷句問題；整理重點時以經文為準，牧師的說法用自己的話轉述。
+1. 找播放清單：`yt-dlp --flat-playlist --print "%(id)s\t%(title)s" "<頻道>/playlists"`；某一章不在第二輪清單裡時，用 `<頻道>/search?query=詩篇90` 找舊的一輪。
+2. 整理影片索引（不需要字幕，從標題解析經文範圍）：
+   ```bash
+   yt-dlp --flat-playlist --print "%(id)s\t%(title)s" "<播放清單網址>" > /tmp/pl.tsv
+   node bible-reading/scripts/videos.mjs < /tmp/pl.tsv   # 合併進 refs/videos.json，解析不出的標題會列出來
+   ```
+   解析不出經文的標題列出來問使用者，不要猜。
+3. 下載字幕（只抓 zh-TW / zh-Hant；不要用 `zh.*`，會連機器翻譯的字幕一起抓，YouTube 很快就回 429）：
+   ```bash
+   cd bible-reading/refs/transcripts
+   yt-dlp --skip-download --write-subs --sub-langs "zh-TW,zh-Hant" --sub-format vtt --sleep-requests 1 \
+     -o "%(upload_date)s %(id)s %(title)s.%(ext)s" "<播放清單網址>"
+   ```
+   下載完再跑一次 `videos.mjs`（不給 stdin 也可以），它會把字幕檔名填進 `transcript`。
+4. 逐字稿有錯字和斷句問題；整理重點時以經文為準，牧師的說法用自己的話轉述。
 
 頻道：https://www.youtube.com/@淡江教會-國度影音/playlists

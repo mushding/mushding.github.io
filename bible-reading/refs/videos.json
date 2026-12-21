@@ -1,5 +1,4246 @@
 {
   "_about": "淡江教會「每日研經釋義」影片索引。每一筆：影片網址、上傳日期、標題、對應經文（book key、起訖章節）。由 SKILL.md 的「整理影片索引」步驟產生。transcript 是 refs/transcripts/ 裡的檔名（不進 git）。",
   "channel": "https://www.youtube.com/@%E6%B7%A1%E6%B1%9F%E6%95%99%E6%9C%83-%E5%9C%8B%E5%BA%A6%E5%BD%B1%E9%9F%B3/playlists",
-  "videos": []
+  "videos": [
+    {
+      "id": "jXgmgvhk5ds",
+      "url": "https://www.youtube.com/watch?v=jXgmgvhk5ds",
+      "date": "2024-01-01",
+      "title": "240101 路加福音 1章1~25節 天使預言施洗約翰出生 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        1,
+        1
+      ],
+      "to": [
+        1,
+        25
+      ],
+      "transcript": null
+    },
+    {
+      "id": "JIwvE5efbJY",
+      "url": "https://www.youtube.com/watch?v=JIwvE5efbJY",
+      "date": "2024-01-02",
+      "title": "240102 路加福音 1章26~56節 馬利亞領受預言尊主為大 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        1,
+        26
+      ],
+      "to": [
+        1,
+        56
+      ],
+      "transcript": null
+    },
+    {
+      "id": "sdvgC_1Qpe8",
+      "url": "https://www.youtube.com/watch?v=sdvgC_1Qpe8",
+      "date": "2024-01-03",
+      "title": "240103 路加福音 1章57~80節 撒迦利亞為施洗約翰發預言 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        1,
+        57
+      ],
+      "to": [
+        1,
+        80
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Dg1yLsFFsiY",
+      "url": "https://www.youtube.com/watch?v=Dg1yLsFFsiY",
+      "date": "2024-01-04",
+      "title": "240104 路加福音 2章1~14節 天使向牧羊人報大好信息 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        2,
+        1
+      ],
+      "to": [
+        2,
+        14
+      ],
+      "transcript": "20240104 Dg1yLsFFsiY 240104 路加福音 2章1~14節 天使向牧羊人報大好信息 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "pcWZygkyQzk",
+      "url": "https://www.youtube.com/watch?v=pcWZygkyQzk",
+      "date": "2024-01-05",
+      "title": "240105 路加福音 2章15~24節 嬰孩起名耶穌並奉獻給神 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        2,
+        15
+      ],
+      "to": [
+        2,
+        24
+      ],
+      "transcript": "20240105 pcWZygkyQzk 240105 路加福音 2章15~24節 嬰孩起名耶穌並奉獻給神 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "DbQiZUJGj5U",
+      "url": "https://www.youtube.com/watch?v=DbQiZUJGj5U",
+      "date": "2024-01-06",
+      "title": "240106 路加福音 2章25~39節 西面與亞拿在聖殿見嬰孩耶穌而稱頌神 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        2,
+        25
+      ],
+      "to": [
+        2,
+        39
+      ],
+      "transcript": null
+    },
+    {
+      "id": "_Klf1NmNpfg",
+      "url": "https://www.youtube.com/watch?v=_Klf1NmNpfg",
+      "date": "2024-01-07",
+      "title": "240107 路加福音 2章40~52節 孩童耶穌以神為念又順從父母 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        2,
+        40
+      ],
+      "to": [
+        2,
+        52
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ZmYC08dTnsk",
+      "url": "https://www.youtube.com/watch?v=ZmYC08dTnsk",
+      "date": "2024-01-08",
+      "title": "240108 路加福音 3章1~14節 施洗約翰宣講悔改的洗禮 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        3,
+        1
+      ],
+      "to": [
+        3,
+        14
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Xtem5iu4zEE",
+      "url": "https://www.youtube.com/watch?v=Xtem5iu4zEE",
+      "date": "2024-01-09",
+      "title": "240109 路加福音 3章15~22節 施洗約翰為眾人及耶穌施洗 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        3,
+        15
+      ],
+      "to": [
+        3,
+        22
+      ],
+      "transcript": null
+    },
+    {
+      "id": "RfghLO_Llws",
+      "url": "https://www.youtube.com/watch?v=RfghLO_Llws",
+      "date": "2024-01-10",
+      "title": "240110 路加福音 3章23~38節 耶穌的家譜 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        3,
+        23
+      ],
+      "to": [
+        3,
+        38
+      ],
+      "transcript": null
+    },
+    {
+      "id": "kw-wUVTuATA",
+      "url": "https://www.youtube.com/watch?v=kw-wUVTuATA",
+      "date": "2024-01-11",
+      "title": "240111 路加福音 4章1~13節 耶穌在曠野受魔鬼試探 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        4,
+        1
+      ],
+      "to": [
+        4,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "8OyIU8r-HfA",
+      "url": "https://www.youtube.com/watch?v=8OyIU8r-HfA",
+      "date": "2024-01-12",
+      "title": "240112 路加福音 4章14~30節 耶穌在家鄉拿撒勒被拒絕 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        4,
+        14
+      ],
+      "to": [
+        4,
+        30
+      ],
+      "transcript": null
+    },
+    {
+      "id": "srRIIaJrQ0k",
+      "url": "https://www.youtube.com/watch?v=srRIIaJrQ0k",
+      "date": "2024-01-13",
+      "title": "240113 路加福音 4章31~44 耶穌在加利利多行神蹟 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        4,
+        31
+      ],
+      "to": [
+        4,
+        44
+      ],
+      "transcript": null
+    },
+    {
+      "id": "bWAV4znQjMY",
+      "url": "https://www.youtube.com/watch?v=bWAV4znQjMY",
+      "date": "2024-01-14",
+      "title": "240114 路加福音 5章1~11節 耶穌呼召首位門徒漁夫彼得 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        5,
+        1
+      ],
+      "to": [
+        5,
+        11
+      ],
+      "transcript": null
+    },
+    {
+      "id": "1dtJNtiCS7k",
+      "url": "https://www.youtube.com/watch?v=1dtJNtiCS7k",
+      "date": "2024-01-15",
+      "title": "240115 路加福音 5章12~26節 耶穌有赦罪的權柄 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        5,
+        12
+      ],
+      "to": [
+        5,
+        26
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Cixa5YNMiCg",
+      "url": "https://www.youtube.com/watch?v=Cixa5YNMiCg",
+      "date": "2024-01-16",
+      "title": "240116 路加福音 5章27~39節 耶穌呼召稅吏利未並論禁食 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        5,
+        27
+      ],
+      "to": [
+        5,
+        39
+      ],
+      "transcript": null
+    },
+    {
+      "id": "wNWi_Y6q6Bo",
+      "url": "https://www.youtube.com/watch?v=wNWi_Y6q6Bo",
+      "date": "2024-01-17",
+      "title": "240117 路加福音 6章1~19節 耶穌是安息日的主 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        6,
+        1
+      ],
+      "to": [
+        6,
+        19
+      ],
+      "transcript": null
+    },
+    {
+      "id": "KzkgsBADHBU",
+      "url": "https://www.youtube.com/watch?v=KzkgsBADHBU",
+      "date": "2024-01-18",
+      "title": "240118 路加福音 6章20~38節  耶穌講論八福與待人之道 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        6,
+        20
+      ],
+      "to": [
+        6,
+        38
+      ],
+      "transcript": null
+    },
+    {
+      "id": "5bYAYIx2_sU",
+      "url": "https://www.youtube.com/watch?v=5bYAYIx2_sU",
+      "date": "2024-01-19",
+      "title": "240119 路加福音 6章39~49節 聽道後要行道 信仰才有根基 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        6,
+        39
+      ],
+      "to": [
+        6,
+        49
+      ],
+      "transcript": null
+    },
+    {
+      "id": "jbbSzo3w5ko",
+      "url": "https://www.youtube.com/watch?v=jbbSzo3w5ko",
+      "date": "2024-01-20",
+      "title": "240120 路加福音 7章1~23節 施洗約翰對耶穌提出疑問 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        7,
+        1
+      ],
+      "to": [
+        7,
+        23
+      ],
+      "transcript": null
+    },
+    {
+      "id": "G9DdJsRWkmo",
+      "url": "https://www.youtube.com/watch?v=G9DdJsRWkmo",
+      "date": "2024-01-21",
+      "title": "240121 路加福音 7章24~50節 愛多赦免也多 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        7,
+        24
+      ],
+      "to": [
+        7,
+        50
+      ],
+      "transcript": null
+    },
+    {
+      "id": "eIzmfS5cJXY",
+      "url": "https://www.youtube.com/watch?v=eIzmfS5cJXY",
+      "date": "2024-01-22",
+      "title": "240122 路加福音 8章1~25節 耶穌平靜風和浪 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        8,
+        1
+      ],
+      "to": [
+        8,
+        25
+      ],
+      "transcript": null
+    },
+    {
+      "id": "_rY23YpjO74",
+      "url": "https://www.youtube.com/watch?v=_rY23YpjO74",
+      "date": "2024-01-23",
+      "title": "240123 路加福音 8章26~56節 耶穌醫治血漏的婦人 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        8,
+        26
+      ],
+      "to": [
+        8,
+        56
+      ],
+      "transcript": null
+    },
+    {
+      "id": "4g0nQUPZ_R8",
+      "url": "https://www.youtube.com/watch?v=4g0nQUPZ_R8",
+      "date": "2024-01-24",
+      "title": "240124 路加福音 9章1~17節 耶穌行五餅二魚的神蹟 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        9,
+        1
+      ],
+      "to": [
+        9,
+        17
+      ],
+      "transcript": null
+    },
+    {
+      "id": "iexOOKcAcWI",
+      "url": "https://www.youtube.com/watch?v=iexOOKcAcWI",
+      "date": "2024-01-25",
+      "title": "240125 路加福音 9章18~43節 耶穌登山變像 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        9,
+        18
+      ],
+      "to": [
+        9,
+        43
+      ],
+      "transcript": null
+    },
+    {
+      "id": "OxIU-Kf6lgs",
+      "url": "https://www.youtube.com/watch?v=OxIU-Kf6lgs",
+      "date": "2024-01-26",
+      "title": "240126 路加福音 9章43~62節 跟從耶穌的代價 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        9,
+        43
+      ],
+      "to": [
+        9,
+        62
+      ],
+      "transcript": null
+    },
+    {
+      "id": "2UuXK-Wo3t0",
+      "url": "https://www.youtube.com/watch?v=2UuXK-Wo3t0",
+      "date": "2024-01-27",
+      "title": "240127 路加福音 10章1~24節 耶穌差遣門徒預備道路 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        10,
+        1
+      ],
+      "to": [
+        10,
+        24
+      ],
+      "transcript": null
+    },
+    {
+      "id": "FHcAB6Ahebw",
+      "url": "https://www.youtube.com/watch?v=FHcAB6Ahebw",
+      "date": "2024-01-28",
+      "title": "240128 路加福音 10章25~42節 好撒瑪利亞人的比喻 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        10,
+        25
+      ],
+      "to": [
+        10,
+        42
+      ],
+      "transcript": null
+    },
+    {
+      "id": "enJztD0zoMw",
+      "url": "https://www.youtube.com/watch?v=enJztD0zoMw",
+      "date": "2024-01-29",
+      "title": "240129 路加福音 11章1~13節 耶穌教導禱告與祈求 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        11,
+        1
+      ],
+      "to": [
+        11,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "JfZXI71XSUw",
+      "url": "https://www.youtube.com/watch?v=JfZXI71XSUw",
+      "date": "2024-01-30",
+      "title": "240130 路加福音 11章14~36節 耶穌不是靠著鬼王趕鬼 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        11,
+        14
+      ],
+      "to": [
+        11,
+        36
+      ],
+      "transcript": null
+    },
+    {
+      "id": "YFPlCK-CKNI",
+      "url": "https://www.youtube.com/watch?v=YFPlCK-CKNI",
+      "date": "2024-01-31",
+      "title": "240131 路加福音 11章37~54節 耶穌斥責法利賽人和文士 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        11,
+        37
+      ],
+      "to": [
+        11,
+        54
+      ],
+      "transcript": null
+    },
+    {
+      "id": "kBBvJ5T_wyw",
+      "url": "https://www.youtube.com/watch?v=kBBvJ5T_wyw",
+      "date": "2024-02-01",
+      "title": "240201 路加福音 12章1~34節 無知財主的比喻 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        12,
+        1
+      ],
+      "to": [
+        12,
+        34
+      ],
+      "transcript": null
+    },
+    {
+      "id": "F9xM3Ixt_gQ",
+      "url": "https://www.youtube.com/watch?v=F9xM3Ixt_gQ",
+      "date": "2024-02-02",
+      "title": "240202 路加福音 12章35~59節 當預備好等候主隨時再來 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        12,
+        35
+      ],
+      "to": [
+        12,
+        59
+      ],
+      "transcript": null
+    },
+    {
+      "id": "-xOcGyyfBDE",
+      "url": "https://www.youtube.com/watch?v=-xOcGyyfBDE",
+      "date": "2024-02-03",
+      "title": "240203 路加福音 13章1~21節 耶穌在安息日醫治釋放人 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        13,
+        1
+      ],
+      "to": [
+        13,
+        21
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ZOI3kHUOV2c",
+      "url": "https://www.youtube.com/watch?v=ZOI3kHUOV2c",
+      "date": "2024-02-04",
+      "title": "240204 路加福音 13章22~35節 努力進天國的窄門 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        13,
+        22
+      ],
+      "to": [
+        13,
+        35
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ceNT6gIa85s",
+      "url": "https://www.youtube.com/watch?v=ceNT6gIa85s",
+      "date": "2024-02-05",
+      "title": "240205 路加福音 14章1~14節 自高必降為卑 自卑必升為高 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        14,
+        1
+      ],
+      "to": [
+        14,
+        14
+      ],
+      "transcript": null
+    },
+    {
+      "id": "uaQOMRE4Sz8",
+      "url": "https://www.youtube.com/watch?v=uaQOMRE4Sz8",
+      "date": "2024-02-06",
+      "title": "240206 路加福音 14章15~35節 大筵席的比喻 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        14,
+        15
+      ],
+      "to": [
+        14,
+        35
+      ],
+      "transcript": null
+    },
+    {
+      "id": "qHssIJ9hdww",
+      "url": "https://www.youtube.com/watch?v=qHssIJ9hdww",
+      "date": "2024-02-07",
+      "title": "240207 路加福音 15章1~32節 浪子回頭的比喻 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        15,
+        1
+      ],
+      "to": [
+        15,
+        32
+      ],
+      "transcript": null
+    },
+    {
+      "id": "WfomFIwzrYw",
+      "url": "https://www.youtube.com/watch?v=WfomFIwzrYw",
+      "date": "2024-02-08",
+      "title": "240208 路加福音 16章1~13節 不義管家的比喻 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        16,
+        1
+      ],
+      "to": [
+        16,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "cTLNSlb6nAI",
+      "url": "https://www.youtube.com/watch?v=cTLNSlb6nAI",
+      "date": "2024-02-09",
+      "title": "240209 路加福音 16章14~31節 財主與拉撒路的結局 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        16,
+        14
+      ],
+      "to": [
+        16,
+        31
+      ],
+      "transcript": null
+    },
+    {
+      "id": "P3RJ3TnvFkU",
+      "url": "https://www.youtube.com/watch?v=P3RJ3TnvFkU",
+      "date": "2024-02-10",
+      "title": "240210 路加福音 17章1~19節 耶穌治好十個大痲瘋病人 （附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        17,
+        1
+      ],
+      "to": [
+        17,
+        19
+      ],
+      "transcript": null
+    },
+    {
+      "id": "zy3Dn9houfE",
+      "url": "https://www.youtube.com/watch?v=zy3Dn9houfE",
+      "date": "2024-02-11",
+      "title": "240211 路加福音 17章20~37節 無人知道耶穌再來的時候 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        17,
+        20
+      ],
+      "to": [
+        17,
+        37
+      ],
+      "transcript": null
+    },
+    {
+      "id": "0nGBT7HZVcM",
+      "url": "https://www.youtube.com/watch?v=0nGBT7HZVcM",
+      "date": "2024-02-12",
+      "title": "240212 路加福音 18章1~14節 不義的官與寡婦的比喻(附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        18,
+        1
+      ],
+      "to": [
+        18,
+        14
+      ],
+      "transcript": null
+    },
+    {
+      "id": "J_ATg7BedAo",
+      "url": "https://www.youtube.com/watch?v=J_ATg7BedAo",
+      "date": "2024-02-13",
+      "title": "240213 路加福音 18章15~43節 為何有錢人進神國是難的 （附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        18,
+        15
+      ],
+      "to": [
+        18,
+        43
+      ],
+      "transcript": null
+    },
+    {
+      "id": "-_TG_niZx_k",
+      "url": "https://www.youtube.com/watch?v=-_TG_niZx_k",
+      "date": "2024-02-14",
+      "title": "240214 路加福音 19章1~27節 耶穌呼召稅吏長撒該 （附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        19,
+        1
+      ],
+      "to": [
+        19,
+        27
+      ],
+      "transcript": null
+    },
+    {
+      "id": "QOCn9Fh7J7c",
+      "url": "https://www.youtube.com/watch?v=QOCn9Fh7J7c",
+      "date": "2024-02-15",
+      "title": "240215 路加福音 19章28~48節 耶穌騎驢駒進聖城潔淨聖殿 （附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        19,
+        28
+      ],
+      "to": [
+        19,
+        48
+      ],
+      "transcript": null
+    },
+    {
+      "id": "mNQFGeX8T2Q",
+      "url": "https://www.youtube.com/watch?v=mNQFGeX8T2Q",
+      "date": "2024-02-16",
+      "title": "240216 路加福音 20章1~26節 邪惡園戶的比喻 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        20,
+        1
+      ],
+      "to": [
+        20,
+        26
+      ],
+      "transcript": null
+    },
+    {
+      "id": "5tNpfxO2Jnw",
+      "url": "https://www.youtube.com/watch?v=5tNpfxO2Jnw",
+      "date": "2024-02-17",
+      "title": "240217 路加福音 20章27~47節 耶穌論天國沒有婚娶 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        20,
+        27
+      ],
+      "to": [
+        20,
+        47
+      ],
+      "transcript": null
+    },
+    {
+      "id": "rLJe0ctiDA4",
+      "url": "https://www.youtube.com/watch?v=rLJe0ctiDA4",
+      "date": "2024-02-18",
+      "title": "240218 路加福音 21章1~19節 耶穌預言末世必有戰爭逼迫 （附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        21,
+        1
+      ],
+      "to": [
+        21,
+        19
+      ],
+      "transcript": null
+    },
+    {
+      "id": "CGoVIf41w4I",
+      "url": "https://www.youtube.com/watch?v=CGoVIf41w4I",
+      "date": "2024-02-19",
+      "title": "240219 路加福音 21章20~38節  耶穌第二次再來的兆頭 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        21,
+        20
+      ],
+      "to": [
+        21,
+        38
+      ],
+      "transcript": null
+    },
+    {
+      "id": "aNYRmVZ9nTg",
+      "url": "https://www.youtube.com/watch?v=aNYRmVZ9nTg",
+      "date": "2024-02-20",
+      "title": "240220 路加福音 22章1~13節 猶大預謀出賣耶穌 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        22,
+        1
+      ],
+      "to": [
+        22,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "gGwkQ7_5ZwU",
+      "url": "https://www.youtube.com/watch?v=gGwkQ7_5ZwU",
+      "date": "2024-02-21",
+      "title": "240221 路加福音 22章14~30節 耶穌與門徒最後的晚餐 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        22,
+        14
+      ],
+      "to": [
+        22,
+        30
+      ],
+      "transcript": null
+    },
+    {
+      "id": "wePx0mhLwxU",
+      "url": "https://www.youtube.com/watch?v=wePx0mhLwxU",
+      "date": "2024-02-22",
+      "title": "240222 路加福音 22章31~46節 耶穌與門徒在橄欖山禱告 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        22,
+        31
+      ],
+      "to": [
+        22,
+        46
+      ],
+      "transcript": null
+    },
+    {
+      "id": "daldux3BHRI",
+      "url": "https://www.youtube.com/watch?v=daldux3BHRI",
+      "date": "2024-02-23",
+      "title": "240223 路加福音 22章47~62節 彼得三次不認主 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        22,
+        47
+      ],
+      "to": [
+        22,
+        62
+      ],
+      "transcript": null
+    },
+    {
+      "id": "No5G7Y_hC6M",
+      "url": "https://www.youtube.com/watch?v=No5G7Y_hC6M",
+      "date": "2024-02-24",
+      "title": "240224 路加福音 22章63~23章12節 耶穌受審被兵丁戲弄 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        22,
+        63
+      ],
+      "to": [
+        23,
+        12
+      ],
+      "transcript": null
+    },
+    {
+      "id": "8JkXPp_b30s",
+      "url": "https://www.youtube.com/watch?v=8JkXPp_b30s",
+      "date": "2024-02-25",
+      "title": "240225 路加福音 23章13~25節 巡撫彼拉多判耶穌釘十架 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        23,
+        13
+      ],
+      "to": [
+        23,
+        25
+      ],
+      "transcript": null
+    },
+    {
+      "id": "fSYKju8VZ1M",
+      "url": "https://www.youtube.com/watch?v=fSYKju8VZ1M",
+      "date": "2024-02-26",
+      "title": "240226 路加福音 23章26~43節 耶穌釘十架與兩罪犯 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        23,
+        26
+      ],
+      "to": [
+        23,
+        43
+      ],
+      "transcript": null
+    },
+    {
+      "id": "z23HNMxh0dI",
+      "url": "https://www.youtube.com/watch?v=z23HNMxh0dI",
+      "date": "2024-02-27",
+      "title": "240227 路加福音 23章44~56節 耶穌死了並被埋葬 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        23,
+        44
+      ],
+      "to": [
+        23,
+        56
+      ],
+      "transcript": null
+    },
+    {
+      "id": "x7hlgVz7jRs",
+      "url": "https://www.youtube.com/watch?v=x7hlgVz7jRs",
+      "date": "2024-02-28",
+      "title": "240228 路加福音 24章1~12節 耶穌復活只剩下空墳墓 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        24,
+        1
+      ],
+      "to": [
+        24,
+        12
+      ],
+      "transcript": null
+    },
+    {
+      "id": "7hMypNMMnjM",
+      "url": "https://www.youtube.com/watch?v=7hMypNMMnjM",
+      "date": "2024-02-29",
+      "title": "240229 路加福音 24章13~27節 門徒信心遲鈍不明白耶穌復活 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        24,
+        13
+      ],
+      "to": [
+        24,
+        27
+      ],
+      "transcript": null
+    },
+    {
+      "id": "kG3rXe_CT-I",
+      "url": "https://www.youtube.com/watch?v=kG3rXe_CT-I",
+      "date": "2024-03-01",
+      "title": "240301 路加福音 24章28~43節 復活的耶穌向許多門徒顯現 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        24,
+        28
+      ],
+      "to": [
+        24,
+        43
+      ],
+      "transcript": null
+    },
+    {
+      "id": "qKZS_df-Z50",
+      "url": "https://www.youtube.com/watch?v=qKZS_df-Z50",
+      "date": "2024-03-02",
+      "title": "240302 路加福音 24章44~53節 耶穌吩咐門徒大使命後升天 (附小組討論題庫於留言區)",
+      "book": "luk",
+      "from": [
+        24,
+        44
+      ],
+      "to": [
+        24,
+        53
+      ],
+      "transcript": null
+    },
+    {
+      "id": "cCzVA1fR9uw",
+      "url": "https://www.youtube.com/watch?v=cCzVA1fR9uw",
+      "date": "2023-02-04",
+      "title": "230204 馬可福音 1章1~8節 耶穌基督福音的起頭 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        1,
+        1
+      ],
+      "to": [
+        1,
+        8
+      ],
+      "transcript": "20230204 cCzVA1fR9uw 230204 馬可福音 1章1~8節 耶穌基督福音的起頭 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "QwpX6wuqFtk",
+      "url": "https://www.youtube.com/watch?v=QwpX6wuqFtk",
+      "date": "2023-02-05",
+      "title": "230205 馬可福音 1章9~15節 你是我的愛子我喜悅你 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        1,
+        9
+      ],
+      "to": [
+        1,
+        15
+      ],
+      "transcript": "20230205 QwpX6wuqFtk 230205 馬可福音 1章9~15節 你是我的愛子我喜悅你 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "s67tkTHmWGE",
+      "url": "https://www.youtube.com/watch?v=s67tkTHmWGE",
+      "date": "2023-02-06",
+      "title": "230206 馬可福音 1章16~20節 我要叫你們得人如得魚 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        1,
+        16
+      ],
+      "to": [
+        1,
+        20
+      ],
+      "transcript": "20230206 s67tkTHmWGE 230206 馬可福音 1章16~20節 我要叫你們得人如得魚 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "VLzd1pnMtLE",
+      "url": "https://www.youtube.com/watch?v=VLzd1pnMtLE",
+      "date": "2023-02-07",
+      "title": "230207 馬可福音 1章21~45節 主耶穌滿有權柄與能力 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        1,
+        21
+      ],
+      "to": [
+        1,
+        45
+      ],
+      "transcript": "20230207 VLzd1pnMtLE 230207 馬可福音 1章21~45節 主耶穌滿有權柄與能力 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "yU31RvKRDxY",
+      "url": "https://www.youtube.com/watch?v=yU31RvKRDxY",
+      "date": "2023-02-08",
+      "title": "230208 馬可福音 2章1~22節 我來不是召義人乃是召罪人 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        2,
+        1
+      ],
+      "to": [
+        2,
+        22
+      ],
+      "transcript": "20230208 yU31RvKRDxY 230208 馬可福音 2章1~22節 我來不是召義人乃是召罪人 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "qf2azzDVYoI",
+      "url": "https://www.youtube.com/watch?v=qf2azzDVYoI",
+      "date": "2023-02-09",
+      "title": "230209 馬可福音 2章23~3章19節 人不是為安息日設立的 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        2,
+        23
+      ],
+      "to": [
+        3,
+        19
+      ],
+      "transcript": "20230209 qf2azzDVYoI 230209 馬可福音 2章23~3章19節 人不是為安息日設立的 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "crvtA1AXQuU",
+      "url": "https://www.youtube.com/watch?v=crvtA1AXQuU",
+      "date": "2023-02-10",
+      "title": "230210 馬可福音 3章20~35節 遵守神旨意的就是我的弟兄姐妹和母親了 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        3,
+        20
+      ],
+      "to": [
+        3,
+        35
+      ],
+      "transcript": "20230210 crvtA1AXQuU 230210 馬可福音 3章20~35節 遵守神旨意的就是我的弟兄姐妹和母親了 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "CKID-84rtVs",
+      "url": "https://www.youtube.com/watch?v=CKID-84rtVs",
+      "date": "2023-02-11",
+      "title": "230211 馬可福音 4章1～20節 落在好土裡的 結實三十倍六十倍一百倍 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        4,
+        1
+      ],
+      "to": [
+        4,
+        20
+      ],
+      "transcript": "20230211 CKID-84rtVs 230211 馬可福音 4章1～20節 落在好土裡的 結實三十倍六十倍一百倍 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "-eLUmw3UpNU",
+      "url": "https://www.youtube.com/watch?v=-eLUmw3UpNU",
+      "date": "2023-02-12",
+      "title": "230212 馬可福音 4章21~34節 耶穌用各樣的比喻講道 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        4,
+        21
+      ],
+      "to": [
+        4,
+        34
+      ],
+      "transcript": "20230212 -eLUmw3UpNU 230212 馬可福音 4章21~34節 耶穌用各樣的比喻講道 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "S8wyCvbJzYc",
+      "url": "https://www.youtube.com/watch?v=S8wyCvbJzYc",
+      "date": "2023-02-13",
+      "title": "230213 馬可福音 4章35~41節 耶穌斥責風和海 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        4,
+        35
+      ],
+      "to": [
+        4,
+        41
+      ],
+      "transcript": "20230213 S8wyCvbJzYc 230213 馬可福音 4章35~41節 耶穌斥責風和海 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "ayqPDmQGJDY",
+      "url": "https://www.youtube.com/watch?v=ayqPDmQGJDY",
+      "date": "2023-02-14",
+      "title": "230214 馬可福音 5章1~20節 耶穌治好被鬼附的人 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        5,
+        1
+      ],
+      "to": [
+        5,
+        20
+      ],
+      "transcript": "20230214 ayqPDmQGJDY 230214 馬可福音 5章1~20節 耶穌治好被鬼附的人 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "dXUrodyFJkw",
+      "url": "https://www.youtube.com/watch?v=dXUrodyFJkw",
+      "date": "2023-02-15",
+      "title": "230215 馬可福音 5章21~43節 耶穌使管會堂的女兒復活 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        5,
+        21
+      ],
+      "to": [
+        5,
+        43
+      ],
+      "transcript": "20230215 dXUrodyFJkw 230215 馬可福音 5章21~43節 耶穌使管會堂的女兒復活 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "Cjj9ypS8rXY",
+      "url": "https://www.youtube.com/watch?v=Cjj9ypS8rXY",
+      "date": "2023-02-16",
+      "title": "230216 馬可福音 6章1~6節 耶穌被家鄉的人厭棄 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        6,
+        1
+      ],
+      "to": [
+        6,
+        6
+      ],
+      "transcript": "20230216 Cjj9ypS8rXY 230216 馬可福音 6章1~6節 耶穌被家鄉的人厭棄 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "PQ3V9z6O_Mk",
+      "url": "https://www.youtube.com/watch?v=PQ3V9z6O_Mk",
+      "date": "2023-02-17",
+      "title": "230217 馬可福音 6章7~13節  耶穌差遣十二門徒 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        6,
+        7
+      ],
+      "to": [
+        6,
+        13
+      ],
+      "transcript": "20230217 PQ3V9z6O_Mk 230217 馬可福音 6章7~13節  耶穌差遣十二門徒 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "Vs3kFXWMnpg",
+      "url": "https://www.youtube.com/watch?v=Vs3kFXWMnpg",
+      "date": "2023-02-18",
+      "title": "230218 馬可福音 6章14~29節 施洗約翰殉道 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        6,
+        14
+      ],
+      "to": [
+        6,
+        29
+      ],
+      "transcript": "20230218 Vs3kFXWMnpg 230218 馬可福音 6章14~29節 施洗約翰殉道 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "AKFzCzkhCbg",
+      "url": "https://www.youtube.com/watch?v=AKFzCzkhCbg",
+      "date": "2023-02-19",
+      "title": "2230219 馬可福音 6章30~44節  五餅二魚的神蹟 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        6,
+        30
+      ],
+      "to": [
+        6,
+        44
+      ],
+      "transcript": "20230219 AKFzCzkhCbg 2230219 馬可福音 6章30~44節  五餅二魚的神蹟 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "1uRy6u-1CPI",
+      "url": "https://www.youtube.com/watch?v=1uRy6u-1CPI",
+      "date": "2022-02-20",
+      "title": "220220 馬可福音 6章45~56節  耶穌行在水面上 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        6,
+        45
+      ],
+      "to": [
+        6,
+        56
+      ],
+      "transcript": "20220220 1uRy6u-1CPI 220220 馬可福音 6章45~56節  耶穌行在水面上 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "I1aeDwfqIhE",
+      "url": "https://www.youtube.com/watch?v=I1aeDwfqIhE",
+      "date": "2023-02-21",
+      "title": "230221 馬可福音 7章1~23節  法利賽人與耶穌爭辯洗手 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        7,
+        1
+      ],
+      "to": [
+        7,
+        23
+      ],
+      "transcript": "20230221 I1aeDwfqIhE 230221 馬可福音 7章1~23節  法利賽人與耶穌爭辯洗手 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "5KWbApvRWF0",
+      "url": "https://www.youtube.com/watch?v=5KWbApvRWF0",
+      "date": "2023-02-22",
+      "title": "230222 馬可福音 7章24~8章10節 耶穌醫治耳聾舌結的人 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        7,
+        24
+      ],
+      "to": [
+        8,
+        10
+      ],
+      "transcript": "20230222 5KWbApvRWF0 230222 馬可福音 7章24~8章10節 耶穌醫治耳聾舌結的人 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "KYZvsSKfnRU",
+      "url": "https://www.youtube.com/watch?v=KYZvsSKfnRU",
+      "date": "2023-02-23",
+      "title": "230223 馬可福音 8章11~26節 要防備法利賽人的酵 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        8,
+        11
+      ],
+      "to": [
+        8,
+        26
+      ],
+      "transcript": "20230223 KYZvsSKfnRU 230223 馬可福音 8章11~26節 要防備法利賽人的酵 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "Zle-uLrbjQQ",
+      "url": "https://www.youtube.com/watch?v=Zle-uLrbjQQ",
+      "date": "2023-02-24",
+      "title": "230224 馬可福音 8章27~38節 彼得認耶穌是基督 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        8,
+        27
+      ],
+      "to": [
+        8,
+        38
+      ],
+      "transcript": "20230224 Zle-uLrbjQQ 230224 馬可福音 8章27~38節 彼得認耶穌是基督 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "3_aKZY4ZUCo",
+      "url": "https://www.youtube.com/watch?v=3_aKZY4ZUCo",
+      "date": "2023-02-25",
+      "title": "230225 馬可福音 9章1~13節 耶穌登山變像 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        9,
+        1
+      ],
+      "to": [
+        9,
+        13
+      ],
+      "transcript": "20230225 3_aKZY4ZUCo 230225 馬可福音 9章1~13節 耶穌登山變像 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "NmadyJ5xHpo",
+      "url": "https://www.youtube.com/watch?v=NmadyJ5xHpo",
+      "date": "2023-02-26",
+      "title": "230226 馬可福音 9章14~29節 在信的人凡事都能 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        9,
+        14
+      ],
+      "to": [
+        9,
+        29
+      ],
+      "transcript": "20230226 NmadyJ5xHpo 230226 馬可福音 9章14~29節 在信的人凡事都能 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "j8_Jj_dWG8s",
+      "url": "https://www.youtube.com/watch?v=j8_Jj_dWG8s",
+      "date": "2023-02-27",
+      "title": "230227 馬可福音 9章30~50節 願作首必先作尾 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        9,
+        30
+      ],
+      "to": [
+        9,
+        50
+      ],
+      "transcript": "20230227 j8_Jj_dWG8s 230227 馬可福音 9章30~50節 願作首必先作尾 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "oTDdQ_SJuvU",
+      "url": "https://www.youtube.com/watch?v=oTDdQ_SJuvU",
+      "date": "2023-02-28",
+      "title": "230228 馬可福音 10章1~12節 耶穌回答休妻的問題 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        10,
+        1
+      ],
+      "to": [
+        10,
+        12
+      ],
+      "transcript": "20230228 oTDdQ_SJuvU 230228 馬可福音 10章1~12節 耶穌回答休妻的問題 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "i4uUxzDAsCU",
+      "url": "https://www.youtube.com/watch?v=i4uUxzDAsCU",
+      "date": "2023-03-01",
+      "title": "230301 馬可福音 10章13~16節 讓小孩子到我這裡來 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        10,
+        13
+      ],
+      "to": [
+        10,
+        16
+      ],
+      "transcript": "20230301 i4uUxzDAsCU 230301 馬可福音 10章13~16節 讓小孩子到我這裡來 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "7TLXBGlJF90",
+      "url": "https://www.youtube.com/watch?v=7TLXBGlJF90",
+      "date": "2023-03-02",
+      "title": "230302 馬可福音 10章17~34節 財主進神的國何等難 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        10,
+        17
+      ],
+      "to": [
+        10,
+        34
+      ],
+      "transcript": "20230302 7TLXBGlJF90 230302 馬可福音 10章17~34節 財主進神的國何等難 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "ekci_SSIJgo",
+      "url": "https://www.youtube.com/watch?v=ekci_SSIJgo",
+      "date": "2023-03-03",
+      "title": "230303 馬可福音 10章35~52節 雅各約翰的母親為子求高位 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        10,
+        35
+      ],
+      "to": [
+        10,
+        52
+      ],
+      "transcript": "20230303 ekci_SSIJgo 230303 馬可福音 10章35~52節 雅各約翰的母親為子求高位 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "jEoPXwgUyy4",
+      "url": "https://www.youtube.com/watch?v=jEoPXwgUyy4",
+      "date": "2023-03-04",
+      "title": "230304 馬可福音 11章1~11節 耶穌光榮進入耶路撒冷 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        11,
+        1
+      ],
+      "to": [
+        11,
+        11
+      ],
+      "transcript": "20230304 jEoPXwgUyy4 230304 馬可福音 11章1~11節 耶穌光榮進入耶路撒冷 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "SSGyPtl7wFE",
+      "url": "https://www.youtube.com/watch?v=SSGyPtl7wFE",
+      "date": "2023-03-05",
+      "title": "230305 馬可福音 11章12~26節 耶穌潔淨聖殿 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        11,
+        12
+      ],
+      "to": [
+        11,
+        26
+      ],
+      "transcript": "20230305 SSGyPtl7wFE 230305 馬可福音 11章12~26節 耶穌潔淨聖殿 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "DRcen-a3Bl4",
+      "url": "https://www.youtube.com/watch?v=DRcen-a3Bl4",
+      "date": "2023-03-06",
+      "title": "230306 馬可福音 11章27~12章12節 凶惡園戶的比喻 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        11,
+        27
+      ],
+      "to": [
+        12,
+        12
+      ],
+      "transcript": "20230306 DRcen-a3Bl4 230306 馬可福音 11章27~12章12節 凶惡園戶的比喻 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "fRHsiJa91mA",
+      "url": "https://www.youtube.com/watch?v=fRHsiJa91mA",
+      "date": "2023-03-07",
+      "title": "230307 馬可福音 12章13~27節 凱撒的歸凱撒 上帝的歸上帝 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        12,
+        13
+      ],
+      "to": [
+        12,
+        27
+      ],
+      "transcript": "20230307 fRHsiJa91mA 230307 馬可福音 12章13~27節 凱撒的歸凱撒 上帝的歸上帝 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "YCnrBONzdVc",
+      "url": "https://www.youtube.com/watch?v=YCnrBONzdVc",
+      "date": "2023-03-08",
+      "title": "230308 馬可福音 12章28~44節 耶穌論誡命中第一要緊的 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        12,
+        28
+      ],
+      "to": [
+        12,
+        44
+      ],
+      "transcript": "20230308 YCnrBONzdVc 230308 馬可福音 12章28~44節 耶穌論誡命中第一要緊的 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "eE5DhueDScA",
+      "url": "https://www.youtube.com/watch?v=eE5DhueDScA",
+      "date": "2023-03-09",
+      "title": "230309 馬可福音 13章1~37節 耶穌論末日與祂的再來 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        13,
+        1
+      ],
+      "to": [
+        13,
+        37
+      ],
+      "transcript": "20230309 eE5DhueDScA 230309 馬可福音 13章1~37節 耶穌論末日與祂的再來 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "NVbPamiiF2w",
+      "url": "https://www.youtube.com/watch?v=NVbPamiiF2w",
+      "date": "2023-03-10",
+      "title": "230310 馬可福音 14章1~11節 打破一玉瓶的香膏 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        14,
+        1
+      ],
+      "to": [
+        14,
+        11
+      ],
+      "transcript": "20230310 NVbPamiiF2w 230310 馬可福音 14章1~11節 打破一玉瓶的香膏 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "SwBvq-Ei4Jk",
+      "url": "https://www.youtube.com/watch?v=SwBvq-Ei4Jk",
+      "date": "2023-03-11",
+      "title": "230311 馬可福音 14章12~31節 耶穌和門徒吃最後的晚餐 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        14,
+        12
+      ],
+      "to": [
+        14,
+        31
+      ],
+      "transcript": "20230311 SwBvq-Ei4Jk 230311 馬可福音 14章12~31節 耶穌和門徒吃最後的晚餐 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "EMDSZfenXUY",
+      "url": "https://www.youtube.com/watch?v=EMDSZfenXUY",
+      "date": "2023-03-12",
+      "title": "230312 馬可福音 14章32~42節 耶穌在客西馬尼園的禱告 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        14,
+        32
+      ],
+      "to": [
+        14,
+        42
+      ],
+      "transcript": "20230312 EMDSZfenXUY 230312 馬可福音 14章32~42節 耶穌在客西馬尼園的禱告 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "s4E3KOuFTbk",
+      "url": "https://www.youtube.com/watch?v=s4E3KOuFTbk",
+      "date": "2023-03-13",
+      "title": "230313 馬可福音 14章43~52節 耶穌被逮捕 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        14,
+        43
+      ],
+      "to": [
+        14,
+        52
+      ],
+      "transcript": "20230313 s4E3KOuFTbk 230313 馬可福音 14章43~52節 耶穌被逮捕 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "ZLqebWtU7f0",
+      "url": "https://www.youtube.com/watch?v=ZLqebWtU7f0",
+      "date": "2023-03-14",
+      "title": "230314 馬可福音 14章53~72節 彼得三次不認主 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        14,
+        53
+      ],
+      "to": [
+        14,
+        72
+      ],
+      "transcript": "20230314 ZLqebWtU7f0 230314 馬可福音 14章53~72節 彼得三次不認主 (附小組討論題庫於留言區).whisper.vtt"
+    },
+    {
+      "id": "b2VZWt3g9e8",
+      "url": "https://www.youtube.com/watch?v=b2VZWt3g9e8",
+      "date": "2023-03-15",
+      "title": "230315 馬可福音 15章1~20節 耶穌受審被判死刑 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        15,
+        1
+      ],
+      "to": [
+        15,
+        20
+      ],
+      "transcript": null
+    },
+    {
+      "id": "RIGddABISAs",
+      "url": "https://www.youtube.com/watch?v=RIGddABISAs",
+      "date": "2023-03-16",
+      "title": "230316 馬可福音 15章21~28節 耶穌被釘在十字架 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        15,
+        21
+      ],
+      "to": [
+        15,
+        28
+      ],
+      "transcript": null
+    },
+    {
+      "id": "msosHEZRYkM",
+      "url": "https://www.youtube.com/watch?v=msosHEZRYkM",
+      "date": "2023-03-17",
+      "title": "230317 馬可福音 15章29~41節 我的神我的神 為什麼離棄我 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        15,
+        29
+      ],
+      "to": [
+        15,
+        41
+      ],
+      "transcript": null
+    },
+    {
+      "id": "omm3tZiEo2c",
+      "url": "https://www.youtube.com/watch?v=omm3tZiEo2c",
+      "date": "2023-03-18",
+      "title": "230318 馬可福音 15章42~47節 耶穌被安葬在墳墓 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        15,
+        42
+      ],
+      "to": [
+        15,
+        47
+      ],
+      "transcript": null
+    },
+    {
+      "id": "0RYvfyNwRWU",
+      "url": "https://www.youtube.com/watch?v=0RYvfyNwRWU",
+      "date": "2023-03-19",
+      "title": "230319 馬可福音 16章1~20節 耶穌復活向門徒頒佈大使命 (附小組討論題庫於留言區)",
+      "book": "mrk",
+      "from": [
+        16,
+        1
+      ],
+      "to": [
+        16,
+        20
+      ],
+      "transcript": null
+    },
+    {
+      "id": "bQQKmCEVA-8",
+      "url": "https://www.youtube.com/watch?v=bQQKmCEVA-8",
+      "date": "2024-12-30",
+      "title": "241231 詩篇 1篇 1~6節 惟喜愛律法晝夜思想的人有福（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        1,
+        1
+      ],
+      "to": [
+        1,
+        6
+      ],
+      "transcript": "20241230 bQQKmCEVA-8 241231 詩篇 1篇 1~6節 惟喜愛律法晝夜思想的人有福（附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "FOQAwhKQDv0",
+      "url": "https://www.youtube.com/watch?v=FOQAwhKQDv0",
+      "date": "2024-12-31",
+      "title": "250101 詩篇 2篇1~12節 你是我的兒子我今日生你（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        2,
+        1
+      ],
+      "to": [
+        2,
+        12
+      ],
+      "transcript": "20241231 FOQAwhKQDv0 250101 詩篇 2篇1~12節 你是我的兒子我今日生你（附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "lsBatr7SUEA",
+      "url": "https://www.youtube.com/watch?v=lsBatr7SUEA",
+      "date": "2025-01-01",
+      "title": "250102 詩篇 3篇1~8節 耶和華是我四圍的盾牌（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        3,
+        1
+      ],
+      "to": [
+        3,
+        8
+      ],
+      "transcript": "20250101 lsBatr7SUEA 250102 詩篇 3篇1~8節 耶和華是我四圍的盾牌（附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "CDvkgjGj_4k",
+      "url": "https://www.youtube.com/watch?v=CDvkgjGj_4k",
+      "date": "2025-01-02",
+      "title": "250103 詩篇 4篇1~8節 耶和華使我安然居住（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        4,
+        1
+      ],
+      "to": [
+        4,
+        8
+      ],
+      "transcript": "20250102 CDvkgjGj_4k 250103 詩篇 4篇1~8節 耶和華使我安然居住（附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "wU-sMF15-tU",
+      "url": "https://www.youtube.com/watch?v=wU-sMF15-tU",
+      "date": "2025-01-03",
+      "title": "250104 詩篇 5篇1~12節 投靠祢的人時常歡呼 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        5,
+        1
+      ],
+      "to": [
+        5,
+        12
+      ],
+      "transcript": "20250103 wU-sMF15-tU 250104 詩篇 5篇1~12節 投靠祢的人時常歡呼 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "zImPmvEQ6g4",
+      "url": "https://www.youtube.com/watch?v=zImPmvEQ6g4",
+      "date": "2025-01-04",
+      "title": "250105 詩篇 6篇 1~10節 我每夜流淚把床榻漂起 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        6,
+        1
+      ],
+      "to": [
+        6,
+        10
+      ],
+      "transcript": "20250104 zImPmvEQ6g4 250105 詩篇 6篇 1~10節 我每夜流淚把床榻漂起 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "H9vFdApGa54",
+      "url": "https://www.youtube.com/watch?v=H9vFdApGa54",
+      "date": "2025-01-05",
+      "title": "250106 詩篇 7篇1~17節 上帝拯救心裏正直的人(附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        7,
+        1
+      ],
+      "to": [
+        7,
+        17
+      ],
+      "transcript": "20250105 H9vFdApGa54 250106 詩篇 7篇1~17節 上帝拯救心裏正直的人(附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "x8QAXlMJHlg",
+      "url": "https://www.youtube.com/watch?v=x8QAXlMJHlg",
+      "date": "2025-01-06",
+      "title": "250107 詩篇 8篇1~9節人算什麼你竟顧念他 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        8,
+        1
+      ],
+      "to": [
+        8,
+        9
+      ],
+      "transcript": "20250106 x8QAXlMJHlg 250107 詩篇 8篇1~9節人算什麼你竟顧念他 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "fisKZl9gx7o",
+      "url": "https://www.youtube.com/watch?v=fisKZl9gx7o",
+      "date": "2025-01-07",
+      "title": "250108 詩篇 9篇1~20節 耶和華坐著為王直到永遠(附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        9,
+        1
+      ],
+      "to": [
+        9,
+        20
+      ],
+      "transcript": "20250107 fisKZl9gx7o 250108 詩篇 9篇1~20節 耶和華坐著為王直到永遠(附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "DZ6ETnrGZEs",
+      "url": "https://www.youtube.com/watch?v=DZ6ETnrGZEs",
+      "date": "2025-01-08",
+      "title": "250109 詩篇 10篇1~18節 惡人都以為沒有神 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        10,
+        1
+      ],
+      "to": [
+        10,
+        18
+      ],
+      "transcript": "20250108 DZ6ETnrGZEs 250109 詩篇 10篇1~18節 惡人都以為沒有神 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "pBOyVEm7sZs",
+      "url": "https://www.youtube.com/watch?v=pBOyVEm7sZs",
+      "date": "2025-01-09",
+      "title": "250110 詩篇 11篇1~7節 正直的人必得見神的面 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        11,
+        1
+      ],
+      "to": [
+        11,
+        7
+      ],
+      "transcript": "20250109 pBOyVEm7sZs 250110 詩篇 11篇1~7節 正直的人必得見神的面 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "MNj3AcyHKH4",
+      "url": "https://www.youtube.com/watch?v=MNj3AcyHKH4",
+      "date": "2025-01-10",
+      "title": "250111 詩篇 12篇1~8節 惡人說他們必能以舌頭得勝 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        12,
+        1
+      ],
+      "to": [
+        12,
+        8
+      ],
+      "transcript": "20250110 MNj3AcyHKH4 250111 詩篇 12篇1~8節 惡人說他們必能以舌頭得勝 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "sIGFj8bbLJg",
+      "url": "https://www.youtube.com/watch?v=sIGFj8bbLJg",
+      "date": "2025-01-11",
+      "title": "250112 詩篇 13篇1~6節 我的心因神的救恩歡呼 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        13,
+        1
+      ],
+      "to": [
+        13,
+        6
+      ],
+      "transcript": "20250111 sIGFj8bbLJg 250112 詩篇 13篇1~6節 我的心因神的救恩歡呼 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "fC_EinewhqI",
+      "url": "https://www.youtube.com/watch?v=fC_EinewhqI",
+      "date": "2025-01-12",
+      "title": "250113 詩篇 14篇1~7節 耶和華從天上垂看世人 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        14,
+        1
+      ],
+      "to": [
+        14,
+        7
+      ],
+      "transcript": "20250112 fC_EinewhqI 250113 詩篇 14篇1~7節 耶和華從天上垂看世人 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "GSlYuVKb7tU",
+      "url": "https://www.youtube.com/watch?v=GSlYuVKb7tU",
+      "date": "2025-01-13",
+      "title": "250114 詩篇 15篇1~5節 誰能住在祢的聖山 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        15,
+        1
+      ],
+      "to": [
+        15,
+        5
+      ],
+      "transcript": "20250113 GSlYuVKb7tU 250114 詩篇 15篇1~5節 誰能住在祢的聖山 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "KhwWtg_m4YE",
+      "url": "https://www.youtube.com/watch?v=KhwWtg_m4YE",
+      "date": "2025-01-14",
+      "title": "250115 詩篇 16篇1~11節 耶和華是我的產業我杯中的分（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        16,
+        1
+      ],
+      "to": [
+        16,
+        11
+      ],
+      "transcript": "20250114 KhwWtg_m4YE 250115 詩篇 16篇1~11節 耶和華是我的產業我杯中的分（附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "hbRZviWQ-Oc",
+      "url": "https://www.youtube.com/watch?v=hbRZviWQ-Oc",
+      "date": "2025-01-15",
+      "title": "250116 詩篇 17篇1~15節 祢用右手拯救那投靠祢的 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        17,
+        1
+      ],
+      "to": [
+        17,
+        15
+      ],
+      "transcript": "20250115 hbRZviWQ-Oc 250116 詩篇 17篇1~15節 祢用右手拯救那投靠祢的 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "pU0YoSUtW9U",
+      "url": "https://www.youtube.com/watch?v=pU0YoSUtW9U",
+      "date": "2025-01-16",
+      "title": "250117 詩篇 18篇1~50節 耶和華我的力量我愛祢 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        18,
+        1
+      ],
+      "to": [
+        18,
+        50
+      ],
+      "transcript": "20250116 pU0YoSUtW9U 250117 詩篇 18篇1~50節 耶和華我的力量我愛祢 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "y4fD8MltmZQ",
+      "url": "https://www.youtube.com/watch?v=y4fD8MltmZQ",
+      "date": "2025-01-17",
+      "title": "250118 詩篇 19篇1~14節 神的話語比蜂房下滴的蜜甘甜 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        19,
+        1
+      ],
+      "to": [
+        19,
+        14
+      ],
+      "transcript": "20250117 y4fD8MltmZQ 250118 詩篇 19篇1~14節 神的話語比蜂房下滴的蜜甘甜 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "JdAEXkJlR3M",
+      "url": "https://www.youtube.com/watch?v=JdAEXkJlR3M",
+      "date": "2025-01-18",
+      "title": "250119 詩篇 20篇1~9節 有人靠車有人靠馬 但我要提我神的名 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        20,
+        1
+      ],
+      "to": [
+        20,
+        9
+      ],
+      "transcript": "20250118 JdAEXkJlR3M 250119 詩篇 20篇1~9節 有人靠車有人靠馬 但我要提我神的名 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "9WpBEAneutc",
+      "url": "https://www.youtube.com/watch?v=9WpBEAneutc",
+      "date": "2025-01-19",
+      "title": "250120 詩篇 21篇1~13節 王必因神的能力歡喜（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        21,
+        1
+      ],
+      "to": [
+        21,
+        13
+      ],
+      "transcript": "20250119 9WpBEAneutc 250120 詩篇 21篇1~13節 王必因神的能力歡喜（附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "v0Z2p2-8zvg",
+      "url": "https://www.youtube.com/watch?v=v0Z2p2-8zvg",
+      "date": "2025-01-20",
+      "title": "250121 詩篇 22篇1~31節 因為國權是耶和華的（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        22,
+        1
+      ],
+      "to": [
+        22,
+        31
+      ],
+      "transcript": "20250120 v0Z2p2-8zvg 250121 詩篇 22篇1~31節 因為國權是耶和華的（附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "xqQ_cwzTciM",
+      "url": "https://www.youtube.com/watch?v=xqQ_cwzTciM",
+      "date": "2025-06-30",
+      "title": "250701 詩篇 23篇 1~6節 耶和華是我的牧者 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        23,
+        1
+      ],
+      "to": [
+        23,
+        6
+      ],
+      "transcript": "20250630 xqQ_cwzTciM 250701 詩篇 23篇 1~6節 耶和華是我的牧者 (附小組討論題庫於留言區).zh-Hant.vtt"
+    },
+    {
+      "id": "eipE63YkQ2k",
+      "url": "https://www.youtube.com/watch?v=eipE63YkQ2k",
+      "date": "2025-07-01",
+      "title": "250702 詩篇 24篇 1~10節 耶和華是榮耀的王 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        24,
+        1
+      ],
+      "to": [
+        24,
+        10
+      ],
+      "transcript": "20250701 eipE63YkQ2k 250702 詩篇 24篇 1~10節 耶和華是榮耀的王 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "VIYwkaiCjJM",
+      "url": "https://www.youtube.com/watch?v=VIYwkaiCjJM",
+      "date": "2025-07-02",
+      "title": "250703 詩篇 25篇 1~22節 凡等候祢的必不羞愧 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        25,
+        1
+      ],
+      "to": [
+        25,
+        22
+      ],
+      "transcript": "20250702 VIYwkaiCjJM 250703 詩篇 25篇 1~22節 凡等候祢的必不羞愧 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "ruIy42cMtMw",
+      "url": "https://www.youtube.com/watch?v=ruIy42cMtMw",
+      "date": "2025-07-03",
+      "title": "250704 詩篇 26篇 1~12節 我行事純全求祢申冤 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        26,
+        1
+      ],
+      "to": [
+        26,
+        12
+      ],
+      "transcript": "20250703 ruIy42cMtMw 250704 詩篇 26篇 1~12節 我行事純全求祢申冤 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "QJ9_XAV_sBM",
+      "url": "https://www.youtube.com/watch?v=QJ9_XAV_sBM",
+      "date": "2025-07-04",
+      "title": "250705 詩篇 27篇 1~14節 要剛強堅定你的心等候耶和華 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        27,
+        1
+      ],
+      "to": [
+        27,
+        14
+      ],
+      "transcript": "20250704 QJ9_XAV_sBM 250705 詩篇 27篇 1~14節 要剛強堅定你的心等候耶和華 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "smldwqsoNrQ",
+      "url": "https://www.youtube.com/watch?v=smldwqsoNrQ",
+      "date": "2025-07-05",
+      "title": "250706 詩篇 28章 1~9節 耶和華是我的力量與盾牌 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        28,
+        1
+      ],
+      "to": [
+        28,
+        9
+      ],
+      "transcript": "20250705 smldwqsoNrQ 250706 詩篇 28章 1~9節 耶和華是我的力量與盾牌 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "am1dIbjTN04",
+      "url": "https://www.youtube.com/watch?v=am1dIbjTN04",
+      "date": "2025-07-06",
+      "title": "250707 詩篇 29篇 1~11節 榮耀和能力歸給耶和華 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        29,
+        1
+      ],
+      "to": [
+        29,
+        11
+      ],
+      "transcript": "20250706 am1dIbjTN04 250707 詩篇 29篇 1~11節 榮耀和能力歸給耶和華 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "W7vkRpWyHbs",
+      "url": "https://www.youtube.com/watch?v=W7vkRpWyHbs",
+      "date": "2025-07-07",
+      "title": "250708 詩篇 30篇 1~12節 一宿雖然有哭泣早晨必歡呼 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        30,
+        1
+      ],
+      "to": [
+        30,
+        12
+      ],
+      "transcript": "20250707 W7vkRpWyHbs 250708 詩篇 30篇 1~12節 一宿雖然有哭泣早晨必歡呼 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "qOQLUp0acS8",
+      "url": "https://www.youtube.com/watch?v=qOQLUp0acS8",
+      "date": "2025-07-08",
+      "title": "250709 詩篇 31篇 1~24節 我終身的事在祢手中 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        31,
+        1
+      ],
+      "to": [
+        31,
+        24
+      ],
+      "transcript": "20250708 qOQLUp0acS8 250709 詩篇 31篇 1~24節 我終身的事在祢手中 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "Jtd7qbn_o5U",
+      "url": "https://www.youtube.com/watch?v=Jtd7qbn_o5U",
+      "date": "2025-07-09",
+      "title": "250710 詩篇 32篇 1~11節 得赦免其過遮蓋其罪的人是有福 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        32,
+        1
+      ],
+      "to": [
+        32,
+        11
+      ],
+      "transcript": "20250709 Jtd7qbn_o5U 250710 詩篇 32篇 1~11節 得赦免其過遮蓋其罪的人是有福 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "tF_jjs0Rht8",
+      "url": "https://www.youtube.com/watch?v=tF_jjs0Rht8",
+      "date": "2025-07-10",
+      "title": "250711 詩篇 33篇 1~22節 遍地滿了耶和華的慈愛 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        33,
+        1
+      ],
+      "to": [
+        33,
+        22
+      ],
+      "transcript": "20250710 tF_jjs0Rht8 250711 詩篇 33篇 1~22節 遍地滿了耶和華的慈愛 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "IBRwUzprjQw",
+      "url": "https://www.youtube.com/watch?v=IBRwUzprjQw",
+      "date": "2025-07-11",
+      "title": "250712 詩篇 34篇 1~22節 嘗嘗主恩滋味便知祂是美善 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        34,
+        1
+      ],
+      "to": [
+        34,
+        22
+      ],
+      "transcript": "20250711 IBRwUzprjQw 250712 詩篇 34篇 1~22節 嘗嘗主恩滋味便知祂是美善 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "bRNjoeXmDQQ",
+      "url": "https://www.youtube.com/watch?v=bRNjoeXmDQQ",
+      "date": "2025-07-12",
+      "title": "250713 詩篇 35篇 1~10節 與我相爭的求祢與他們相爭 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        35,
+        1
+      ],
+      "to": [
+        35,
+        10
+      ],
+      "transcript": "20250712 bRNjoeXmDQQ 250713 詩篇 35篇 1~10節 與我相爭的求祢與他們相爭 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "AseMpc7_zt0",
+      "url": "https://www.youtube.com/watch?v=AseMpc7_zt0",
+      "date": "2025-07-13",
+      "title": "250714 詩篇 35篇 11~28節 求祢奮興醒起伸明我的冤 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        35,
+        11
+      ],
+      "to": [
+        35,
+        28
+      ],
+      "transcript": "20250713 AseMpc7_zt0 250714 詩篇 35篇 11~28節 求祢奮興醒起伸明我的冤 (附小組討論題庫於留言區).zh-TW.vtt"
+    },
+    {
+      "id": "BVwZ7YhvMZc",
+      "url": "https://www.youtube.com/watch?v=BVwZ7YhvMZc",
+      "date": "2025-07-15",
+      "title": "250715 詩篇 36篇 1~12節 在你那裡有生命的源頭 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        36,
+        1
+      ],
+      "to": [
+        36,
+        12
+      ],
+      "transcript": null
+    },
+    {
+      "id": "vfea2kc4xfY",
+      "url": "https://www.youtube.com/watch?v=vfea2kc4xfY",
+      "date": "2025-07-16",
+      "title": "250716 詩篇 37篇 1~20節 不要為作惡的心懷不平 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        37,
+        1
+      ],
+      "to": [
+        37,
+        20
+      ],
+      "transcript": null
+    },
+    {
+      "id": "f1kZBdbEi20",
+      "url": "https://www.youtube.com/watch?v=f1kZBdbEi20",
+      "date": "2025-07-17",
+      "title": "250717 詩篇 37篇 21~40節 我未曾見過義人被棄 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        37,
+        21
+      ],
+      "to": [
+        37,
+        40
+      ],
+      "transcript": null
+    },
+    {
+      "id": "zVW2pgy7QGM",
+      "url": "https://www.youtube.com/watch?v=zVW2pgy7QGM",
+      "date": "2025-07-18",
+      "title": "250718 詩篇 38篇 1~22節 我的歎息不向祢隱瞞 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        38,
+        1
+      ],
+      "to": [
+        38,
+        22
+      ],
+      "transcript": null
+    },
+    {
+      "id": "BvE73KwqXzA",
+      "url": "https://www.youtube.com/watch?v=BvE73KwqXzA",
+      "date": "2025-07-19",
+      "title": "250719 詩篇 39篇 1~13節 求祢叫我曉得我身之終 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        39,
+        1
+      ],
+      "to": [
+        39,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "8BgJWtcj9fE",
+      "url": "https://www.youtube.com/watch?v=8BgJWtcj9fE",
+      "date": "2025-07-20",
+      "title": "250720 詩篇 40篇 1~17節 祢從禍坑淤泥中拉我上來 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        40,
+        1
+      ],
+      "to": [
+        40,
+        17
+      ],
+      "transcript": null
+    },
+    {
+      "id": "6jLyLjeZ8pk",
+      "url": "https://www.youtube.com/watch?v=6jLyLjeZ8pk",
+      "date": "2025-07-21",
+      "title": "250721 詩篇 41篇 1~13節 眷顧貧窮的有福了（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        41,
+        1
+      ],
+      "to": [
+        41,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "2zRLAgIhAUg",
+      "url": "https://www.youtube.com/watch?v=2zRLAgIhAUg",
+      "date": "2025-07-22",
+      "title": "250722 詩篇 42篇 1~11節 我心切慕祢如鹿切慕溪水 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        42,
+        1
+      ],
+      "to": [
+        42,
+        11
+      ],
+      "transcript": null
+    },
+    {
+      "id": "honDNqOT4RA",
+      "url": "https://www.youtube.com/watch?v=honDNqOT4RA",
+      "date": "2025-07-23",
+      "title": "250723 詩篇 43篇 1~5節 我的心哪應當仰望神 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        43,
+        1
+      ],
+      "to": [
+        43,
+        5
+      ],
+      "transcript": null
+    },
+    {
+      "id": "B001BI7jbJQ",
+      "url": "https://www.youtube.com/watch?v=B001BI7jbJQ",
+      "date": "2025-07-24",
+      "title": "250724 詩篇 44篇 1~26節 我們為祢的緣故終日被殺 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        44,
+        1
+      ],
+      "to": [
+        44,
+        26
+      ],
+      "transcript": null
+    },
+    {
+      "id": "sfKAW0jt9IQ",
+      "url": "https://www.youtube.com/watch?v=sfKAW0jt9IQ",
+      "date": "2025-07-25",
+      "title": "250725 詩篇 45篇 1~17節 祢的寶座永遠祢的國權正直(附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        45,
+        1
+      ],
+      "to": [
+        45,
+        17
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ipkGitEf17g",
+      "url": "https://www.youtube.com/watch?v=ipkGitEf17g",
+      "date": "2025-07-26",
+      "title": "250726 詩篇 46篇 1~11節 雅各的神是我們的避難所 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        46,
+        1
+      ],
+      "to": [
+        46,
+        11
+      ],
+      "transcript": null
+    },
+    {
+      "id": "wxm3BVa4RK8",
+      "url": "https://www.youtube.com/watch?v=wxm3BVa4RK8",
+      "date": "2025-07-27",
+      "title": "250727 詩篇 47篇 1~9節 神是治理全地的大君王 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        47,
+        1
+      ],
+      "to": [
+        47,
+        9
+      ],
+      "transcript": null
+    },
+    {
+      "id": "zVw1KLXc3lI",
+      "url": "https://www.youtube.com/watch?v=zVw1KLXc3lI",
+      "date": "2025-07-28",
+      "title": "250728 詩篇 48篇 1~14節 神必堅立這城直到永遠 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        48,
+        1
+      ],
+      "to": [
+        48,
+        14
+      ],
+      "transcript": null
+    },
+    {
+      "id": "dXA9sVtEMqs",
+      "url": "https://www.youtube.com/watch?v=dXA9sVtEMqs",
+      "date": "2025-07-29",
+      "title": "250729 詩篇 49篇 1~20節 榮華富貴不足倚靠 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        49,
+        1
+      ],
+      "to": [
+        49,
+        20
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ZrnWVm0t2D0",
+      "url": "https://www.youtube.com/watch?v=ZrnWVm0t2D0",
+      "date": "2025-07-30",
+      "title": "250730 詩篇 50篇 1~23節 世界和其中所充滿的都是神的 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        50,
+        1
+      ],
+      "to": [
+        50,
+        23
+      ],
+      "transcript": null
+    },
+    {
+      "id": "UsC9PxqalsM",
+      "url": "https://www.youtube.com/watch?v=UsC9PxqalsM",
+      "date": "2025-07-31",
+      "title": "250731 詩篇 51篇 1~19節 求祢為我造清潔的心 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        51,
+        1
+      ],
+      "to": [
+        51,
+        19
+      ],
+      "transcript": null
+    },
+    {
+      "id": "4hWUcN_4MY4",
+      "url": "https://www.youtube.com/watch?v=4hWUcN_4MY4",
+      "date": "2025-08-01",
+      "title": "250801 詩篇 52篇 1~9節 我如神殿中青橄欖樹倚靠神的慈愛 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        52,
+        1
+      ],
+      "to": [
+        52,
+        9
+      ],
+      "transcript": null
+    },
+    {
+      "id": "gIccl0ePk1U",
+      "url": "https://www.youtube.com/watch?v=gIccl0ePk1U",
+      "date": "2025-08-02",
+      "title": "250802 詩篇 53篇 1~6節 神從天上垂看世人 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        53,
+        1
+      ],
+      "to": [
+        53,
+        6
+      ],
+      "transcript": null
+    },
+    {
+      "id": "gFhwWc1jw1Q",
+      "url": "https://www.youtube.com/watch?v=gFhwWc1jw1Q",
+      "date": "2025-08-03",
+      "title": "250803 詩篇 54篇 1~7節  神是扶持我命的（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        54,
+        1
+      ],
+      "to": [
+        54,
+        7
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Yj09jQpUsIo",
+      "url": "https://www.youtube.com/watch?v=Yj09jQpUsIo",
+      "date": "2025-08-04",
+      "title": "250804 詩篇 55篇  1~23節 要把你的重擔卸給耶和華 （附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        55,
+        1
+      ],
+      "to": [
+        55,
+        23
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ByMroHH5Fu0",
+      "url": "https://www.youtube.com/watch?v=ByMroHH5Fu0",
+      "date": "2025-08-05",
+      "title": "250805 詩篇 56篇 1~13節 求祢把我眼淚裝在祢皮袋裡（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        56,
+        1
+      ],
+      "to": [
+        56,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "kfHrZsK7ewg",
+      "url": "https://www.youtube.com/watch?v=kfHrZsK7ewg",
+      "date": "2025-08-06",
+      "title": "250806 詩篇 57篇 1~11節 我的靈啊你當醒起（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        57,
+        1
+      ],
+      "to": [
+        57,
+        11
+      ],
+      "transcript": null
+    },
+    {
+      "id": "dlRF0idFhag",
+      "url": "https://www.youtube.com/watch?v=dlRF0idFhag",
+      "date": "2025-08-07",
+      "title": "250807 詩篇 58篇 1~11節 在地上果有施行判斷的神（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        58,
+        1
+      ],
+      "to": [
+        58,
+        11
+      ],
+      "transcript": null
+    },
+    {
+      "id": "_sBRZFUs9U0",
+      "url": "https://www.youtube.com/watch?v=_sBRZFUs9U0",
+      "date": "2025-08-08",
+      "title": "250808 詩篇 59篇 1~17節 我要歌頌祢的力量高唱祢的慈愛（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        59,
+        1
+      ],
+      "to": [
+        59,
+        17
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ggSpIBLeMEY",
+      "url": "https://www.youtube.com/watch?v=ggSpIBLeMEY",
+      "date": "2025-08-09",
+      "title": "250809 詩篇 60篇 1~12節 祢把旌旗賜給敬畏祢的人（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        60,
+        1
+      ],
+      "to": [
+        60,
+        12
+      ],
+      "transcript": null
+    },
+    {
+      "id": "f_LtHtWZvfc",
+      "url": "https://www.youtube.com/watch?v=f_LtHtWZvfc",
+      "date": "2025-08-10",
+      "title": "250810 詩篇 61篇 1~8節 我心裡發昏時要從地極求告祢 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        61,
+        1
+      ],
+      "to": [
+        61,
+        8
+      ],
+      "transcript": null
+    },
+    {
+      "id": "l8RhAj8ry_o",
+      "url": "https://www.youtube.com/watch?v=l8RhAj8ry_o",
+      "date": "2025-08-11",
+      "title": "250811 詩篇 62篇 1~12節 我心默默無聲專等候上帝（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        62,
+        1
+      ],
+      "to": [
+        62,
+        12
+      ],
+      "transcript": null
+    },
+    {
+      "id": "G_5HZkDZZuw",
+      "url": "https://www.youtube.com/watch?v=G_5HZkDZZuw",
+      "date": "2025-08-12",
+      "title": "250812 詩篇 63篇 1~11節 祢是我的神 我要切切尋求祢（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        63,
+        1
+      ],
+      "to": [
+        63,
+        11
+      ],
+      "transcript": null
+    },
+    {
+      "id": "-MmvDaNKpJQ",
+      "url": "https://www.youtube.com/watch?v=-MmvDaNKpJQ",
+      "date": "2025-08-13",
+      "title": "250813 詩篇 64篇 1~10節 求祢保護我的性命脫離仇敵 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        64,
+        1
+      ],
+      "to": [
+        64,
+        10
+      ],
+      "transcript": null
+    },
+    {
+      "id": "MjC_JwcJKKI",
+      "url": "https://www.youtube.com/watch?v=MjC_JwcJKKI",
+      "date": "2025-08-14",
+      "title": "250814 詩篇 65篇 1~13節 祢以恩典為年歲的冠冕 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        65,
+        1
+      ],
+      "to": [
+        65,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "UlOEaYXBnak",
+      "url": "https://www.youtube.com/watch?v=UlOEaYXBnak",
+      "date": "2025-08-15",
+      "title": "250815 詩篇 66篇 1~20節 我們經過水火 祢卻使我們到豐富之地 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        66,
+        1
+      ],
+      "to": [
+        66,
+        20
+      ],
+      "transcript": null
+    },
+    {
+      "id": "R1lJeWRze0k",
+      "url": "https://www.youtube.com/watch?v=R1lJeWRze0k",
+      "date": "2025-08-16",
+      "title": "250816 詩篇 67篇 1~7節 神啊願眾民都稱謝祢 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        67,
+        1
+      ],
+      "to": [
+        67,
+        7
+      ],
+      "transcript": null
+    },
+    {
+      "id": "13ZZx1noFYk",
+      "url": "https://www.youtube.com/watch?v=13ZZx1noFYk",
+      "date": "2025-08-17",
+      "title": "250817 詩篇 68篇 1~19節 天天背負我們的重擔的主 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        68,
+        1
+      ],
+      "to": [
+        68,
+        19
+      ],
+      "transcript": null
+    },
+    {
+      "id": "22PbvUwxvdk",
+      "url": "https://www.youtube.com/watch?v=22PbvUwxvdk",
+      "date": "2025-08-18",
+      "title": "250818 詩篇 68篇 20~35節 以色列的能力是神所賜的（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        68,
+        20
+      ],
+      "to": [
+        68,
+        35
+      ],
+      "transcript": null
+    },
+    {
+      "id": "GCnFOI7sBEA",
+      "url": "https://www.youtube.com/watch?v=GCnFOI7sBEA",
+      "date": "2025-08-19",
+      "title": "250819 詩篇 69篇 1~18節 我為祢的殿心裡焦急如同火燒（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        69,
+        1
+      ],
+      "to": [
+        69,
+        18
+      ],
+      "transcript": null
+    },
+    {
+      "id": "zJacQl-3Rp4",
+      "url": "https://www.youtube.com/watch?v=zJacQl-3Rp4",
+      "date": "2025-08-20",
+      "title": "250820 詩篇 69篇 19~36節 耶和華聽了窮乏人的禱告 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        69,
+        19
+      ],
+      "to": [
+        69,
+        36
+      ],
+      "transcript": null
+    },
+    {
+      "id": "E0Fpwxd94Xo",
+      "url": "https://www.youtube.com/watch?v=E0Fpwxd94Xo",
+      "date": "2025-08-21",
+      "title": "250821 詩篇 70篇 1~5節 耶和華求祢不要耽延 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        70,
+        1
+      ],
+      "to": [
+        70,
+        5
+      ],
+      "transcript": null
+    },
+    {
+      "id": "C-LQo3i5jD4",
+      "url": "https://www.youtube.com/watch?v=C-LQo3i5jD4",
+      "date": "2025-08-22",
+      "title": "250822 詩篇 71篇 1~24節 自我年幼祢就教訓我直到如今 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        71,
+        1
+      ],
+      "to": [
+        71,
+        24
+      ],
+      "transcript": null
+    },
+    {
+      "id": "I2xrs9RiWas",
+      "url": "https://www.youtube.com/watch?v=I2xrs9RiWas",
+      "date": "2026-11-28",
+      "title": "261128 詩篇 72篇1~20節 太陽還存月亮還在 人要敬畏你直到萬代 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        72,
+        1
+      ],
+      "to": [
+        72,
+        20
+      ],
+      "transcript": null
+    },
+    {
+      "id": "qvzzTKg4tGg",
+      "url": "https://www.youtube.com/watch?v=qvzzTKg4tGg",
+      "date": "2026-11-29",
+      "title": "261129 詩篇 73篇1~16節 我見惡人享平安就心懷不平 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        73,
+        1
+      ],
+      "to": [
+        73,
+        16
+      ],
+      "transcript": null
+    },
+    {
+      "id": "FwMufS42N3E",
+      "url": "https://www.youtube.com/watch?v=FwMufS42N3E",
+      "date": "2026-11-30",
+      "title": "261130 詩篇 73篇17~28節 除你以外 在天上我有誰呢？ (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        73,
+        17
+      ],
+      "to": [
+        73,
+        28
+      ],
+      "transcript": null
+    },
+    {
+      "id": "QM9XYDt6Wok",
+      "url": "https://www.youtube.com/watch?v=QM9XYDt6Wok",
+      "date": "2026-12-01",
+      "title": "261201 詩篇 74篇1~11節 神啊你為何永遠丟棄我們？ (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        74,
+        1
+      ],
+      "to": [
+        74,
+        11
+      ],
+      "transcript": null
+    },
+    {
+      "id": "8JwXE9YunBE",
+      "url": "https://www.youtube.com/watch?v=8JwXE9YunBE",
+      "date": "2026-12-02",
+      "title": "261202 詩篇 74篇12~23節 神自古以來為我的王 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        74,
+        12
+      ],
+      "to": [
+        74,
+        23
+      ],
+      "transcript": null
+    },
+    {
+      "id": "sEQ78rKfcLI",
+      "url": "https://www.youtube.com/watch?v=sEQ78rKfcLI",
+      "date": "2026-12-03",
+      "title": "261203 詩篇 75篇1~10節 唯有神斷定使這人降卑 使那人升高 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        75,
+        1
+      ],
+      "to": [
+        75,
+        10
+      ],
+      "transcript": null
+    },
+    {
+      "id": "8v1VJzLEPhU",
+      "url": "https://www.youtube.com/watch?v=8v1VJzLEPhU",
+      "date": "2026-12-04",
+      "title": "261204 詩篇 76篇1~12節 人的憤怒要成全祢的榮美 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        76,
+        1
+      ],
+      "to": [
+        76,
+        12
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Gw2BPNxOURI",
+      "url": "https://www.youtube.com/watch?v=Gw2BPNxOURI",
+      "date": "2026-12-05",
+      "title": "261205 詩篇 77篇1~20節 祢的道在海中 祢的路在大水中 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        77,
+        1
+      ],
+      "to": [
+        77,
+        20
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ZTQrmN4REYc",
+      "url": "https://www.youtube.com/watch?v=ZTQrmN4REYc",
+      "date": "2026-12-06",
+      "title": "261206 詩篇 78篇1~8節 不要將這些事向子孫隱瞞 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        78,
+        1
+      ],
+      "to": [
+        78,
+        8
+      ],
+      "transcript": null
+    },
+    {
+      "id": "DT4YGhT5QQ8",
+      "url": "https://www.youtube.com/watch?v=DT4YGhT5QQ8",
+      "date": "2026-12-07",
+      "title": "261207 詩篇78篇9~39節 神在曠野豈能擺設筵席嗎？ (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        78,
+        9
+      ],
+      "to": [
+        78,
+        39
+      ],
+      "transcript": null
+    },
+    {
+      "id": "IlMZt2Hdgz0",
+      "url": "https://www.youtube.com/watch?v=IlMZt2Hdgz0",
+      "date": "2026-12-08",
+      "title": "261208 詩篇 78篇40~55節 你們再三試探神 惹動以色列的聖者 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        78,
+        40
+      ],
+      "to": [
+        78,
+        55
+      ],
+      "transcript": null
+    },
+    {
+      "id": "p657XyMtkEY",
+      "url": "https://www.youtube.com/watch?v=p657XyMtkEY",
+      "date": "2026-12-09",
+      "title": "261209 詩篇 78篇56~72節 你們改變如同翻背的弓 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        78,
+        56
+      ],
+      "to": [
+        78,
+        72
+      ],
+      "transcript": null
+    },
+    {
+      "id": "VpDGUN72u7g",
+      "url": "https://www.youtube.com/watch?v=VpDGUN72u7g",
+      "date": "2026-12-10",
+      "title": "261210 詩篇 79篇1~13節 求祢因祢名的榮耀幫助我們 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        79,
+        1
+      ],
+      "to": [
+        79,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "xuLLjNRLyBk",
+      "url": "https://www.youtube.com/watch?v=xuLLjNRLyBk",
+      "date": "2026-12-11",
+      "title": "261211 詩篇 80篇1~19節 神啊求祢使我們回轉 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        80,
+        1
+      ],
+      "to": [
+        80,
+        19
+      ],
+      "transcript": null
+    },
+    {
+      "id": "6kpDmBfng6U",
+      "url": "https://www.youtube.com/watch?v=6kpDmBfng6U",
+      "date": "2026-12-12",
+      "title": "261212 詩篇 81篇1~16節 神使我的肩膀得脱重擔 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        81,
+        1
+      ],
+      "to": [
+        81,
+        16
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ZjNG2nWzInE",
+      "url": "https://www.youtube.com/watch?v=ZjNG2nWzInE",
+      "date": "2022-01-13",
+      "title": "220113 詩篇 90篇1~10節 人生勞苦愁煩 轉眼成空如飛而去",
+      "book": "psa",
+      "from": [
+        90,
+        1
+      ],
+      "to": [
+        90,
+        10
+      ],
+      "transcript": "20220113 ZjNG2nWzInE 220113 詩篇 90篇1~10節 人生勞苦愁煩 轉眼成空如飛而去.whisper.vtt"
+    },
+    {
+      "id": "54IGVHxDpsE",
+      "url": "https://www.youtube.com/watch?v=54IGVHxDpsE",
+      "date": "2022-01-14",
+      "title": "220114 詩篇 90篇11~17節 求祢指教我們數算自己的日子",
+      "book": "psa",
+      "from": [
+        90,
+        11
+      ],
+      "to": [
+        90,
+        17
+      ],
+      "transcript": "20220114 54IGVHxDpsE 220114 詩篇 90篇11~17節 求祢指教我們數算自己的日子.whisper.vtt"
+    },
+    {
+      "id": "3gB8eJp84RM",
+      "url": "https://www.youtube.com/watch?v=3gB8eJp84RM",
+      "date": "2022-12-29",
+      "title": "221229 詩篇 92篇1~93篇5節 稱頌耶和華祂作王到永遠",
+      "book": "psa",
+      "from": [
+        92,
+        1
+      ],
+      "to": [
+        93,
+        5
+      ],
+      "transcript": null
+    },
+    {
+      "id": "TjrhbkeD1jY",
+      "url": "https://www.youtube.com/watch?v=TjrhbkeD1jY",
+      "date": "2022-12-30",
+      "title": "221230 詩篇 94篇1~23節 耶和華所管教的人是有福的",
+      "book": "psa",
+      "from": [
+        94,
+        1
+      ],
+      "to": [
+        94,
+        23
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ZuoXdk3Gatk",
+      "url": "https://www.youtube.com/watch?v=ZuoXdk3Gatk",
+      "date": "2022-12-31",
+      "title": "221231 詩篇 95篇1~11節 耶和華為大神大王超乎萬神之上",
+      "book": "psa",
+      "from": [
+        95,
+        1
+      ],
+      "to": [
+        95,
+        11
+      ],
+      "transcript": null
+    },
+    {
+      "id": "jvVrNP9Dhy4",
+      "url": "https://www.youtube.com/watch?v=jvVrNP9Dhy4",
+      "date": "2023-01-01",
+      "title": "230101 詩篇 96篇1~13節 在列邦中訴說祂的榮耀",
+      "book": "psa",
+      "from": [
+        96,
+        1
+      ],
+      "to": [
+        96,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "wkuOnWHXmQk",
+      "url": "https://www.youtube.com/watch?v=wkuOnWHXmQk",
+      "date": "2023-01-02",
+      "title": "230102 詩篇 97篇1~12節 你們義人當靠耶和華歡喜",
+      "book": "psa",
+      "from": [
+        97,
+        1
+      ],
+      "to": [
+        97,
+        12
+      ],
+      "transcript": null
+    },
+    {
+      "id": "53FDdJvTx2Y",
+      "url": "https://www.youtube.com/watch?v=53FDdJvTx2Y",
+      "date": "2023-01-03",
+      "title": "230103 詩篇 98篇1~9節 你們要向耶和華唱新歌",
+      "book": "psa",
+      "from": [
+        98,
+        1
+      ],
+      "to": [
+        98,
+        9
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ziN4MX4cW8g",
+      "url": "https://www.youtube.com/watch?v=ziN4MX4cW8g",
+      "date": "2023-01-04",
+      "title": "230104 詩篇 99篇1~9節 你們當尊崇耶和華在祂腳凳前下拜",
+      "book": "psa",
+      "from": [
+        99,
+        1
+      ],
+      "to": [
+        99,
+        9
+      ],
+      "transcript": null
+    },
+    {
+      "id": "KVfMWRjrVik",
+      "url": "https://www.youtube.com/watch?v=KVfMWRjrVik",
+      "date": "2023-01-05",
+      "title": "230105 詩篇100篇1~101篇8節 當稱謝進入祂的門讚美進入祂的院",
+      "book": "psa",
+      "from": [
+        100,
+        1
+      ],
+      "to": [
+        101,
+        8
+      ],
+      "transcript": null
+    },
+    {
+      "id": "NuM742OWoWk",
+      "url": "https://www.youtube.com/watch?v=NuM742OWoWk",
+      "date": "2023-01-06",
+      "title": "230106 詩篇102篇1~28節 祂垂聽窮人的禱告不藐視他們的祈求",
+      "book": "psa",
+      "from": [
+        102,
+        1
+      ],
+      "to": [
+        102,
+        28
+      ],
+      "transcript": null
+    },
+    {
+      "id": "sRm0tS1IoTQ",
+      "url": "https://www.youtube.com/watch?v=sRm0tS1IoTQ",
+      "date": "2023-01-07",
+      "title": "230107 詩篇103篇1~22節 我的心啊你要稱頌耶和華不可忘記祂的恩惠",
+      "book": "psa",
+      "from": [
+        103,
+        1
+      ],
+      "to": [
+        103,
+        22
+      ],
+      "transcript": null
+    },
+    {
+      "id": "-YxP28DAifY",
+      "url": "https://www.youtube.com/watch?v=-YxP28DAifY",
+      "date": "2023-01-08",
+      "title": "230108 詩篇104篇1~18節 神以風為使者以火焰為僕役",
+      "book": "psa",
+      "from": [
+        104,
+        1
+      ],
+      "to": [
+        104,
+        18
+      ],
+      "transcript": null
+    },
+    {
+      "id": "oAwvasoMVzM",
+      "url": "https://www.youtube.com/watch?v=oAwvasoMVzM",
+      "date": "2023-01-09",
+      "title": "230109 詩篇104篇19~35節 祢收回氣息他們就歸於塵土",
+      "book": "psa",
+      "from": [
+        104,
+        19
+      ],
+      "to": [
+        104,
+        35
+      ],
+      "transcript": null
+    },
+    {
+      "id": "mqAHfK7QpIE",
+      "url": "https://www.youtube.com/watch?v=mqAHfK7QpIE",
+      "date": "2023-01-10",
+      "title": "230110 詩篇 105篇1~45節 要時常尋求耶和華祂的能力祂的面",
+      "book": "psa",
+      "from": [
+        105,
+        1
+      ],
+      "to": [
+        105,
+        45
+      ],
+      "transcript": null
+    },
+    {
+      "id": "GTgNPP0wtoU",
+      "url": "https://www.youtube.com/watch?v=GTgNPP0wtoU",
+      "date": "2023-01-11",
+      "title": "230111 詩篇 106篇1~48節 神聽見哀告的時候就眷顧急難",
+      "book": "psa",
+      "from": [
+        106,
+        1
+      ],
+      "to": [
+        106,
+        48
+      ],
+      "transcript": null
+    },
+    {
+      "id": "lB08T27xpEk",
+      "url": "https://www.youtube.com/watch?v=lB08T27xpEk",
+      "date": "2023-01-12",
+      "title": "230112 詩篇 107篇1~43節 祂使心裏渴慕的人得以知足",
+      "book": "psa",
+      "from": [
+        107,
+        1
+      ],
+      "to": [
+        107,
+        43
+      ],
+      "transcript": null
+    },
+    {
+      "id": "8HLyl7CcujQ",
+      "url": "https://www.youtube.com/watch?v=8HLyl7CcujQ",
+      "date": "2023-01-13",
+      "title": "230113 詩篇 108篇1~13節 求祢應允拯救你所親愛的人",
+      "book": "psa",
+      "from": [
+        108,
+        1
+      ],
+      "to": [
+        108,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Wdg1r6Q4VB0",
+      "url": "https://www.youtube.com/watch?v=Wdg1r6Q4VB0",
+      "date": "2023-01-14",
+      "title": "230114 詩篇 109篇1~31節 因祢的慈愛美好求祢搭救我",
+      "book": "psa",
+      "from": [
+        109,
+        1
+      ],
+      "to": [
+        109,
+        31
+      ],
+      "transcript": null
+    },
+    {
+      "id": "o-TFIsRsh3c",
+      "url": "https://www.youtube.com/watch?v=o-TFIsRsh3c",
+      "date": "2023-01-15",
+      "title": "230115 詩篇 110篇1~7節 你坐在我的右邊 等我使你仇敵作你的腳凳",
+      "book": "psa",
+      "from": [
+        110,
+        1
+      ],
+      "to": [
+        110,
+        7
+      ],
+      "transcript": null
+    },
+    {
+      "id": "UuEU2GD78rk",
+      "url": "https://www.youtube.com/watch?v=UuEU2GD78rk",
+      "date": "2023-01-16",
+      "title": "230116 詩篇 111篇1~10節 考察耶和華的大作為",
+      "book": "psa",
+      "from": [
+        111,
+        1
+      ],
+      "to": [
+        111,
+        10
+      ],
+      "transcript": null
+    },
+    {
+      "id": "GyMlzGn7GnE",
+      "url": "https://www.youtube.com/watch?v=GyMlzGn7GnE",
+      "date": "2023-01-17",
+      "title": "230117 詩篇 112篇1~10節 喜愛祂命令的人必為有福",
+      "book": "psa",
+      "from": [
+        112,
+        1
+      ],
+      "to": [
+        112,
+        10
+      ],
+      "transcript": null
+    },
+    {
+      "id": "o8VQca2hYeI",
+      "url": "https://www.youtube.com/watch?v=o8VQca2hYeI",
+      "date": "2023-01-18",
+      "title": "230118 詩篇 113篇1~9節 從日出地到日落處讚美主名",
+      "book": "psa",
+      "from": [
+        113,
+        1
+      ],
+      "to": [
+        113,
+        9
+      ],
+      "transcript": null
+    },
+    {
+      "id": "62S66oSBuVM",
+      "url": "https://www.youtube.com/watch?v=62S66oSBuVM",
+      "date": "2023-01-19",
+      "title": "230119 詩篇 114篇1~8節 滄海為何奔逃 約旦為何倒流",
+      "book": "psa",
+      "from": [
+        114,
+        1
+      ],
+      "to": [
+        114,
+        8
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Jv4quTQBMxk",
+      "url": "https://www.youtube.com/watch?v=Jv4quTQBMxk",
+      "date": "2023-01-20",
+      "title": "230120 詩篇 115篇1~18節 耶和華啊 榮耀不要歸於我們",
+      "book": "psa",
+      "from": [
+        115,
+        1
+      ],
+      "to": [
+        115,
+        18
+      ],
+      "transcript": null
+    },
+    {
+      "id": "1hkX_qR3aAc",
+      "url": "https://www.youtube.com/watch?v=1hkX_qR3aAc",
+      "date": "2023-01-21",
+      "title": "230121 詩篇 116篇1~19節 耶和華啊 求祢救我的靈魂",
+      "book": "psa",
+      "from": [
+        116,
+        1
+      ],
+      "to": [
+        116,
+        19
+      ],
+      "transcript": null
+    },
+    {
+      "id": "4TMg6xkyPuw",
+      "url": "https://www.youtube.com/watch?v=4TMg6xkyPuw",
+      "date": "2023-01-22",
+      "title": "230122 詩篇 117篇1節~118篇29節 因祂的慈愛永遠長存",
+      "book": "psa",
+      "from": [
+        117,
+        1
+      ],
+      "to": [
+        118,
+        29
+      ],
+      "transcript": null
+    },
+    {
+      "id": "n7ICNWUqk3E",
+      "url": "https://www.youtube.com/watch?v=n7ICNWUqk3E",
+      "date": "2023-01-23",
+      "title": "230123 詩篇 119篇1~16節 少年人用什麼潔凈他的行為",
+      "book": "psa",
+      "from": [
+        119,
+        1
+      ],
+      "to": [
+        119,
+        16
+      ],
+      "transcript": null
+    },
+    {
+      "id": "dhl33KYDVAw",
+      "url": "https://www.youtube.com/watch?v=dhl33KYDVAw",
+      "date": "2023-01-24",
+      "title": "230124 詩篇 119篇17~32節 求祢用厚恩待祢的僕人",
+      "book": "psa",
+      "from": [
+        119,
+        17
+      ],
+      "to": [
+        119,
+        32
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Se18OEM7adk",
+      "url": "https://www.youtube.com/watch?v=Se18OEM7adk",
+      "date": "2023-01-25",
+      "title": "230125 詩篇119篇33~48節 求祢賜我悟性使我遵守律法",
+      "book": "psa",
+      "from": [
+        119,
+        33
+      ],
+      "to": [
+        119,
+        48
+      ],
+      "transcript": null
+    },
+    {
+      "id": "vT9pF5yfoOc",
+      "url": "https://www.youtube.com/watch?v=vT9pF5yfoOc",
+      "date": "2023-01-26",
+      "title": "230126 詩篇 119篇49~64節 神的話將我救活了",
+      "book": "psa",
+      "from": [
+        119,
+        49
+      ],
+      "to": [
+        119,
+        64
+      ],
+      "transcript": null
+    },
+    {
+      "id": "qMXk9C1cZGY",
+      "url": "https://www.youtube.com/watch?v=qMXk9C1cZGY",
+      "date": "2023-01-27",
+      "title": "230127 詩篇 119篇65~80節 祢口中的訓言與我有益",
+      "book": "psa",
+      "from": [
+        119,
+        65
+      ],
+      "to": [
+        119,
+        80
+      ],
+      "transcript": null
+    },
+    {
+      "id": "hoM0a8IjcIg",
+      "url": "https://www.youtube.com/watch?v=hoM0a8IjcIg",
+      "date": "2023-01-28",
+      "title": "230128 詩篇 119篇81~96節 我因盼望祢的應許眼睛失明",
+      "book": "psa",
+      "from": [
+        119,
+        81
+      ],
+      "to": [
+        119,
+        96
+      ],
+      "transcript": null
+    },
+    {
+      "id": "3Byy1f7WQuY",
+      "url": "https://www.youtube.com/watch?v=3Byy1f7WQuY",
+      "date": "2023-01-29",
+      "title": "230129 詩篇 119篇97~112節 我比我的師傅更通達",
+      "book": "psa",
+      "from": [
+        119,
+        97
+      ],
+      "to": [
+        119,
+        112
+      ],
+      "transcript": null
+    },
+    {
+      "id": "oD0QP2mYaLk",
+      "url": "https://www.youtube.com/watch?v=oD0QP2mYaLk",
+      "date": "2023-01-30",
+      "title": "230130 詩篇 119篇113~128節 心懷二意的人為我所恨",
+      "book": "psa",
+      "from": [
+        119,
+        113
+      ],
+      "to": [
+        119,
+        128
+      ],
+      "transcript": null
+    },
+    {
+      "id": "S9-SNHPoWOw",
+      "url": "https://www.youtube.com/watch?v=S9-SNHPoWOw",
+      "date": "2023-01-31",
+      "title": "230131 詩篇 119篇129~ 144節 祢的言語ㄧ解開就發出亮光",
+      "book": "psa",
+      "from": [
+        119,
+        129
+      ],
+      "to": [
+        119,
+        144
+      ],
+      "transcript": null
+    },
+    {
+      "id": "dBLxY79VzRo",
+      "url": "https://www.youtube.com/watch?v=dBLxY79VzRo",
+      "date": "2023-02-01",
+      "title": "230201 詩篇 119篇145~160節 祢一切的命令盡都真實",
+      "book": "psa",
+      "from": [
+        119,
+        145
+      ],
+      "to": [
+        119,
+        160
+      ],
+      "transcript": null
+    },
+    {
+      "id": "K6ojsPNjROQ",
+      "url": "https://www.youtube.com/watch?v=K6ojsPNjROQ",
+      "date": "2023-02-02",
+      "title": "230202 詩篇 119篇161~176節 我要一天七次讚美祢",
+      "book": "psa",
+      "from": [
+        119,
+        161
+      ],
+      "to": [
+        119,
+        176
+      ],
+      "transcript": null
+    },
+    {
+      "id": "i7qS98BJCEA",
+      "url": "https://www.youtube.com/watch?v=i7qS98BJCEA",
+      "date": "2023-02-03",
+      "title": "230203 詩篇 120篇1~7節 詭詐的舌頭 要加給你什麼呢",
+      "book": "psa",
+      "from": [
+        120,
+        1
+      ],
+      "to": [
+        120,
+        7
+      ],
+      "transcript": null
+    },
+    {
+      "id": "qGBm6aloQVs",
+      "url": "https://www.youtube.com/watch?v=qGBm6aloQVs",
+      "date": "2024-03-03",
+      "title": "240303 詩篇 121篇1~8節 我的幫助從造天地的耶和華而來 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        121,
+        1
+      ],
+      "to": [
+        121,
+        8
+      ],
+      "transcript": null
+    },
+    {
+      "id": "KMqAAWx4vrU",
+      "url": "https://www.youtube.com/watch?v=KMqAAWx4vrU",
+      "date": "2024-03-04",
+      "title": "240304 詩篇 122篇1~9節 我們往耶和華的殿去 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        122,
+        1
+      ],
+      "to": [
+        122,
+        9
+      ],
+      "transcript": null
+    },
+    {
+      "id": "7-o5SNh8ISo",
+      "url": "https://www.youtube.com/watch?v=7-o5SNh8ISo",
+      "date": "2024-03-05",
+      "title": "240305 詩篇 123篇1~4節 坐在天上的主我向你舉目 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        123,
+        1
+      ],
+      "to": [
+        123,
+        4
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Ty9Uf7WFK5M",
+      "url": "https://www.youtube.com/watch?v=Ty9Uf7WFK5M",
+      "date": "2024-03-06",
+      "title": "240306 詩篇 124章1~8節 若不是耶和華幫助我們 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        124,
+        1
+      ],
+      "to": [
+        124,
+        8
+      ],
+      "transcript": null
+    },
+    {
+      "id": "b3EThFFWGgU",
+      "url": "https://www.youtube.com/watch?v=b3EThFFWGgU",
+      "date": "2024-03-07",
+      "title": "240307 詩篇 125篇1~5節 倚靠神的人永不動搖 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        125,
+        1
+      ],
+      "to": [
+        125,
+        5
+      ],
+      "transcript": null
+    },
+    {
+      "id": "nFqgXxiwQ64",
+      "url": "https://www.youtube.com/watch?v=nFqgXxiwQ64",
+      "date": "2024-03-08",
+      "title": "240308 詩篇 126篇1~6節 我們好像做夢的人 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        126,
+        1
+      ],
+      "to": [
+        126,
+        6
+      ],
+      "transcript": null
+    },
+    {
+      "id": "FNxcu9Rl1_o",
+      "url": "https://www.youtube.com/watch?v=FNxcu9Rl1_o",
+      "date": "2024-03-09",
+      "title": "240309 詩篇 127篇1~5節 若非耶和華則枉然勞力 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        127,
+        1
+      ],
+      "to": [
+        127,
+        5
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Hln0v7867Wo",
+      "url": "https://www.youtube.com/watch?v=Hln0v7867Wo",
+      "date": "2024-03-10",
+      "title": "240310 詩篇 128篇1~6節 敬畏耶和華的人便為有福 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        128,
+        1
+      ],
+      "to": [
+        128,
+        6
+      ],
+      "transcript": null
+    },
+    {
+      "id": "o-JclS8ujKI",
+      "url": "https://www.youtube.com/watch?v=o-JclS8ujKI",
+      "date": "2024-03-11",
+      "title": "240311 詩篇 129篇1~8節 我自幼屢受敵害但蒙神祝福 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        129,
+        1
+      ],
+      "to": [
+        129,
+        8
+      ],
+      "transcript": null
+    },
+    {
+      "id": "IiBMKfumbN4",
+      "url": "https://www.youtube.com/watch?v=IiBMKfumbN4",
+      "date": "2024-03-12",
+      "title": "240312 詩篇 130篇1~8節 等候耶和華赦罪之恩 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        130,
+        1
+      ],
+      "to": [
+        130,
+        8
+      ],
+      "transcript": null
+    },
+    {
+      "id": "AwPT-T-ZdGw",
+      "url": "https://www.youtube.com/watch?v=AwPT-T-ZdGw",
+      "date": "2024-03-13",
+      "title": "240313 詩篇 131篇1~3節 仰賴神如嬰孩躺母親懷中 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        131,
+        1
+      ],
+      "to": [
+        131,
+        3
+      ],
+      "transcript": null
+    },
+    {
+      "id": "nsQF5OnqF1I",
+      "url": "https://www.youtube.com/watch?v=nsQF5OnqF1I",
+      "date": "2024-03-14",
+      "title": "240314 詩篇132篇1~10節 求祢不要厭棄祢的受膏者 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        132,
+        1
+      ],
+      "to": [
+        132,
+        10
+      ],
+      "transcript": null
+    },
+    {
+      "id": "mQXzetvcMNI",
+      "url": "https://www.youtube.com/watch?v=mQXzetvcMNI",
+      "date": "2024-03-15",
+      "title": "240315 詩篇 132篇11~18節 耶和華揀選錫安當作居所 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        132,
+        11
+      ],
+      "to": [
+        132,
+        18
+      ],
+      "transcript": null
+    },
+    {
+      "id": "pWCQzM4dSOQ",
+      "url": "https://www.youtube.com/watch?v=pWCQzM4dSOQ",
+      "date": "2024-03-16",
+      "title": "240316 詩篇 133篇1~3節 看哪弟兄和睦同居何等美善 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        133,
+        1
+      ],
+      "to": [
+        133,
+        3
+      ],
+      "transcript": null
+    },
+    {
+      "id": "3ppImKuiJLY",
+      "url": "https://www.youtube.com/watch?v=3ppImKuiJLY",
+      "date": "2024-03-17",
+      "title": "240317 詩篇 134篇1~3節 耶和華的僕人夜間站在殿中 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        134,
+        1
+      ],
+      "to": [
+        134,
+        3
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ym6lVMqr6_4",
+      "url": "https://www.youtube.com/watch?v=ym6lVMqr6_4",
+      "date": "2024-03-18",
+      "title": "240318 詩篇 135篇1~21節 你們要讚美耶和華 （附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        135,
+        1
+      ],
+      "to": [
+        135,
+        21
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Q2mzAUzidqw",
+      "url": "https://www.youtube.com/watch?v=Q2mzAUzidqw",
+      "date": "2024-03-19",
+      "title": "240319 詩篇 136篇1~26節 祂的慈愛永遠長存 （附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        136,
+        1
+      ],
+      "to": [
+        136,
+        26
+      ],
+      "transcript": null
+    },
+    {
+      "id": "L8LIYxZzZ08",
+      "url": "https://www.youtube.com/watch?v=L8LIYxZzZ08",
+      "date": "2024-03-20",
+      "title": "240320 詩篇 137篇1~9節 我們怎能在外邦唱耶和華的歌 （附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        137,
+        1
+      ],
+      "to": [
+        137,
+        9
+      ],
+      "transcript": null
+    },
+    {
+      "id": "cYv8PFzRcvA",
+      "url": "https://www.youtube.com/watch?v=cYv8PFzRcvA",
+      "date": "2024-03-21",
+      "title": "240321 詩篇 138篇 1~8節 我要一心稱謝耶和華 （附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        138,
+        1
+      ],
+      "to": [
+        138,
+        8
+      ],
+      "transcript": null
+    },
+    {
+      "id": "H9IYr36hac8",
+      "url": "https://www.youtube.com/watch?v=H9IYr36hac8",
+      "date": "2024-03-22",
+      "title": "240322 詩篇 139篇1~24節 我往哪裡去躲避祢的面 （附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        139,
+        1
+      ],
+      "to": [
+        139,
+        24
+      ],
+      "transcript": null
+    },
+    {
+      "id": "G8mnPRhq360",
+      "url": "https://www.youtube.com/watch?v=G8mnPRhq360",
+      "date": "2024-03-23",
+      "title": "240323 詩篇 140篇1~13節 求神保護脫離惡人陰謀 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        140,
+        1
+      ],
+      "to": [
+        140,
+        13
+      ],
+      "transcript": null
+    },
+    {
+      "id": "G0Q-Lx13ljk",
+      "url": "https://www.youtube.com/watch?v=G0Q-Lx13ljk",
+      "date": "2024-04-04",
+      "title": "240404 詩篇 141篇1~10節 我求告祢時願祢留心聽 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        141,
+        1
+      ],
+      "to": [
+        141,
+        10
+      ],
+      "transcript": null
+    },
+    {
+      "id": "70M3-rd9K00",
+      "url": "https://www.youtube.com/watch?v=70M3-rd9K00",
+      "date": "2024-04-05",
+      "title": "240405 詩篇 142篇1~7節 祢是我的避難所 （附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        142,
+        1
+      ],
+      "to": [
+        142,
+        7
+      ],
+      "transcript": null
+    },
+    {
+      "id": "WuJv5JRl2RM",
+      "url": "https://www.youtube.com/watch?v=WuJv5JRl2RM",
+      "date": "2024-04-06",
+      "title": "240406 詩篇 143篇1~12節 我的心渴想祢 （附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        143,
+        1
+      ],
+      "to": [
+        143,
+        12
+      ],
+      "transcript": null
+    },
+    {
+      "id": "Xigs1QgiGLo",
+      "url": "https://www.youtube.com/watch?v=Xigs1QgiGLo",
+      "date": "2024-04-07",
+      "title": "240407 詩篇 144篇1~15節 人算什麼祢竟顧念（附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        144,
+        1
+      ],
+      "to": [
+        144,
+        15
+      ],
+      "transcript": null
+    },
+    {
+      "id": "ttxCLeuk_9k",
+      "url": "https://www.youtube.com/watch?v=ttxCLeuk_9k",
+      "date": "2024-04-08",
+      "title": "240408 詩篇 145篇1~21節 耶和華本為大該受大讚美 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        145,
+        1
+      ],
+      "to": [
+        145,
+        21
+      ],
+      "transcript": null
+    },
+    {
+      "id": "3IqmDeX6-xk",
+      "url": "https://www.youtube.com/watch?v=3IqmDeX6-xk",
+      "date": "2024-04-09",
+      "title": "240409 詩篇 146篇1~10節 仰望耶和華神的便為有福 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        146,
+        1
+      ],
+      "to": [
+        146,
+        10
+      ],
+      "transcript": null
+    },
+    {
+      "id": "6QuWHJmeTZg",
+      "url": "https://www.youtube.com/watch?v=6QuWHJmeTZg",
+      "date": "2024-04-10",
+      "title": "240410 詩篇 147篇1~20節 耶和華醫好傷心人扶持謙卑人 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        147,
+        1
+      ],
+      "to": [
+        147,
+        20
+      ],
+      "transcript": null
+    },
+    {
+      "id": "iJiE7QNJC6g",
+      "url": "https://www.youtube.com/watch?v=iJiE7QNJC6g",
+      "date": "2024-04-11",
+      "title": "240411 詩篇 148篇1~14節 你們要讚美耶和華 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        148,
+        1
+      ],
+      "to": [
+        148,
+        14
+      ],
+      "transcript": null
+    },
+    {
+      "id": "S9bQmxG9Ons",
+      "url": "https://www.youtube.com/watch?v=S9bQmxG9Ons",
+      "date": "2024-04-12",
+      "title": "240412 詩篇 149篇1節~150篇6節 要向耶和華唱新歌 (附小組討論題庫於留言區)",
+      "book": "psa",
+      "from": [
+        149,
+        1
+      ],
+      "to": [
+        150,
+        6
+      ],
+      "transcript": null
+    }
+  ]
 }

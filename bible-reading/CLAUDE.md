@@ -26,7 +26,7 @@ Mushding 的睡前讀經計畫：整本聖經，每晚一章，從 2026-12-21 �
 | `scripts/widget.mjs` | 把計畫順序寫進 `widget/widget.js` 的 PLAN 區塊 |
 | `scripts/verify.mjs` | 推上去之前一定要跑，全部 ok 才能 commit |
 | `notes/<id>.json` | 每一章的讀經筆記（前情提要、重點、默想、反思、禱告、參考資料） |
-| `refs/videos.json` | 淡江教會「每日研經釋義」影片索引：影片 → 經文範圍 |
+| `refs/videos.json` | 淡江教會「每日研經釋義」影片索引：影片 → 經文範圍（`scripts/videos.mjs` 產生） |
 | `refs/transcripts/` | 影片逐字稿（不進 git，使用者在自己電腦用 yt-dlp 下載） |
 | `page/index.html` | 讀經頁原始碼 |
 | `widget/` | 小工具原始碼（widget.js、widget.json）；檢查工具產生的圖和 preview 不進 git |
