@@ -64,7 +64,7 @@ async function loadQuestions(ctx) {
   const all = await res.json();
   if (!all || typeof all !== "object") throw new Error("q.json shape");
   const pos = ctx.state.reads.length, q = {};
-  for (const p of PLAN.slice(pos, pos + WINDOW)) if (typeof all[p.id] === "string") q[p.id] = all[p.id].slice(0, 200);
+  for (const p of PLAN.slice(Math.max(0, pos - 1), pos + WINDOW)) if (typeof all[p.id] === "string") q[p.id] = all[p.id].slice(0, 200);
   ctx.state.q = q;
 }
 
@@ -74,7 +74,13 @@ widget = {
   async load(ctx) { await loadQuestions(ctx); },
   timeline(ctx) { return midnights(ctx.now); },
   actions: {
-    read(ctx) { const today = dayOf(ctx.now, ctx.timeZone); if (ctx.state.reads.length >= PLAN.length) ctx.state.reads = []; else ctx.state.reads = [...ctx.state.reads, today]; },
+    read(ctx) {
+      const today = dayOf(ctx.now, ctx.timeZone), reads = ctx.state.reads;
+      if (reads.length >= PLAN.length) { ctx.state.reads = []; return; }
+      // One chapter a night: once tonight is read, the day is over until midnight, unless there is catching up to do.
+      if (reads.includes(today) && reads.length >= today - START + 1) return;
+      ctx.state.reads = [...reads, today];
+    },
     undo(ctx) { ctx.state.reads = ctx.state.reads.slice(0, -1); },
   },
   render(ctx) {
@@ -83,10 +89,14 @@ widget = {
     const item = over ? null : PLAN[pos];
     // Where the plan says tonight is: `due` chapters should be read before tonight's.
     const due = Math.min(PLAN.length, Math.max(0, today - START)), diff = pos - due;
-    const behind = today >= START && diff < 0 ? -diff : 0, ahead = today >= START && diff > 1 ? diff - 1 : 0, readTonight = today >= START && diff === 1;
+    const behind = today >= START && diff < 0 ? -diff : 0, ahead = today >= START && diff > 1 ? diff - 1 : 0;
+    // Tonight is read: the day is over until midnight. The widget shows what was read, not the next chapter.
+    // Catching up: more than one a night is fine until tonight's chapter is read.
+    const rest = doneToday && !over && pos >= due + 1, justRead = rest ? PLAN[pos - 1] : null, canRead = !rest;
     const WEEK = "日一二三四五六", dateWord = sayDate(today) + "（" + WEEK[new Date(today * DAY).getUTCDay()] + "）";
-    const q = item ? (ctx.state.q?.[item.id] ?? ASK) : "";
-    const state = over ? "計畫完成" : today < START ? (START === today + 1 ? "明晚開始" : sayDate(START) + " 開始") : behind ? "落後 " + behind + " 天" : ahead ? "超前 " + ahead + " 天" : readTonight ? "今晚已讀" : item.feast ? item.feast : "今晚讀經";
+    const shown = rest ? justRead : item;
+    const q = shown ? (ctx.state.q?.[shown.id] ?? ASK) : "";
+    const state = over ? "計畫完成" : today < START ? (START === today + 1 ? "明晚開始" : sayDate(START) + " 開始") : behind ? "落後 " + behind + " 天" : ahead ? "超前 " + ahead + " 天" : rest ? "今日已結束" : item.feast ? item.feast : "今晚讀經";
     const flat = f === "wide" && H < 160, big = f === "large", BAR = f === "small" || f === "wide" ? 20 : 16;
     const col = (f === "wide" ? (W - 2 * E - 16) / 2 : W - 2 * E) - BAR - 12, lbl = col < 120 || flat ? 13 : 15;
     // Today's date leads the label where it fits, so the widget always says which day it is.
@@ -96,18 +106,20 @@ widget = {
       Box(M.fillMaxWidth().fillMaxHeight(0.1 + 0.9 * pos / PLAN.length).background(K.accent)));
     const undo = IconButton(M.size(20).requiredSize(32).alpha(pos > 0 ? 1 : 0), { onClick: pos > 0 ? action("undo") : null, enabled: pos > 0 }, Icon("arrowBendUpLeft", M.size(20), { tint: K.soft, contentDescription: "復原上一章" }));
     const topRow = Row(M.fillMaxWidth(), { verticalAlignment: Alignment.CenterVertically, horizontalArrangement: Arrangement.spacedBy(6) },
-      col >= 130 ? Icon(behind ? "warning" : readTonight || ahead || over ? "checkCircleFilled" : "book", M.size(20), { tint: K.ink }) : null, say(head, lbl, behind ? FontWeight.Bold : FontWeight.Normal, behind ? K.ink : K.soft, M.weight(1)), undo);
-    const text = over ? (col < 150 ? "全部\n讀完了" : "全部讀完了") : col < 150 ? item.ref.replace(" ", "\n") : item.ref, top = flat ? 20 : col >= 200 ? 34 : 28;
+      col >= 130 ? Icon(behind ? "warning" : rest || ahead || over ? "checkCircleFilled" : "book", M.size(20), { tint: K.ink }) : null, say(head, lbl, behind ? FontWeight.Bold : FontWeight.Normal, behind ? K.ink : K.soft, M.weight(1)), undo);
+    const text = over ? (col < 150 ? "全部\n讀完了" : "全部讀完了") : rest ? (col < 150 ? "好棒！\n讀完了" : "好棒！讀完了") : col < 150 ? item.ref.replace(" ", "\n") : item.ref, top = flat ? 20 : col >= 200 ? 34 : 28;
     const heroText = (m, most) => Text(text, m, { fontSize: most, fontWeight: FontWeight.Bold, color: K.ink, letterSpacing: 0, maxLines: 2, autoSize: TextAutoSize.StepBased({ minFontSize: 13, maxFontSize: most }) });
-    const heroNode = (m = M) => Box(m.fillMaxWidth().heightIn({ min: 40 }).then(item ? M.clickable(openUrl(linkOf(item))) : M), { contentAlignment: Alignment.CenterStart }, heroText(M, top));
-    // Behind: name the chapter that the plan has for tonight, so today is never lost.
-    const metaText = behind && PLAN[due] ? (col >= 200 ? "今天的進度：" : "今天：") + PLAN[due].ref :(run > 0 && col >= 150 ? "連續 " + run + " 晚 · " : "") + (col >= 90 ? "已讀 " : "") + pos + "/" + PLAN.length;
-    const meta = behind && PLAN[due] && col < 150
-      ? Column(say("今天", 13, FontWeight.Normal, K.soft), say(PLAN[due].ref.replace(" ", "\n"), 13, FontWeight.SemiBold, K.ink, M, { maxLines: 2 }))
+    const heroNode = (m = M) => Box(m.fillMaxWidth().heightIn({ min: 40 }).then(shown ? M.clickable(openUrl(linkOf(shown))) : M), { contentAlignment: Alignment.CenterStart }, heroText(M, top));
+    // Behind: name the chapter that the plan has for tonight, so today is never lost. Resting: what was read tonight.
+    const [metaHead, metaRef] = behind && PLAN[due] ? [col >= 200 ? "今天的進度：" : "今天：", PLAN[due].ref] : rest && justRead ? [col >= 200 ? "今晚讀了 " : "今晚：", justRead.ref] : [null, null];
+    const metaText = metaRef ? metaHead + metaRef : (run > 0 && col >= 150 ? "連續 " + run + " 晚 · " : "") + (col >= 90 ? "已讀 " : "") + pos + "/" + PLAN.length;
+    const meta = metaRef && col < 150
+      ? Column(say(metaHead.replace("：", ""), 13, FontWeight.Normal, K.soft), say(metaRef.replace(" ", "\n"), 13, FontWeight.SemiBold, K.ink, M, { maxLines: 2 }))
       : say(metaText, 13, behind ? FontWeight.SemiBold : FontWeight.Normal, behind ? K.ink : K.soft, M, { maxLines: 2 });
-    const button = m => Button(m.height(big ? 44 : 40), { onClick: action("read"), shape: CircleShape, colors: ButtonDefaults.buttonColors({ containerColor: K.accent, contentColor: K.onAccent }), contentPadding: PaddingValues({ horizontal: 8 }) },
-      col >= 110 ? [Icon(over ? "arrowCounterClockwise" : "check", M.size(20), { bold: true }), Spacer(M.width(6))] : null, say(over ? "從頭再讀" : "讀完了", 15, FontWeight.SemiBold));
-    const qLines = (w, s) => item ? linesOf(q, (w - 28) * 0.9, s, ctx) : 99;
+    const word = over ? "從頭再讀" : !canRead ? "明天見" : "讀完了";
+    const button = m => Button(m.height(big ? 44 : 40), { onClick: action("read"), enabled: canRead, shape: CircleShape, colors: ButtonDefaults.buttonColors({ containerColor: K.accent, contentColor: K.onAccent }), contentPadding: PaddingValues({ horizontal: 8 }) },
+      col >= 110 ? [Icon(over ? "arrowCounterClockwise" : !canRead ? "checkCircleFilled" : "check", M.size(20), { bold: true }), Spacer(M.width(6))] : null, say(word, 15, FontWeight.SemiBold));
+    const qLines = (w, s) => shown ? linesOf(q, (w - 28) * 0.9, s, ctx) : 99;
     const question = (m, s, lines) => well(m, say(q, s, FontWeight.Normal, K.ink, M, { maxLines: lines + 1 }));
     const page = M.fillMaxSize().padding(E);
     const root = body => MaterialTheme({ colorScheme: { primary: K.accent, onPrimary: K.onAccent } }, Surface({ color: K.ground, contentColor: K.ink }, body));
@@ -115,32 +127,33 @@ widget = {
 
     if (flat) return root(Row(M.fillMaxSize().padding({ horizontal: E, vertical: 12 }), { verticalAlignment: Alignment.CenterVertically, horizontalArrangement: Arrangement.spacedBy(10) },
       Column(M.weight(1), say(head, 13, behind ? FontWeight.Bold : FontWeight.Normal, behind ? K.ink : K.soft),Box(M.fillMaxWidth().heightIn({ min: 32 }).then(item ? M.clickable(openUrl(linkOf(item))) : M), { contentAlignment: Alignment.CenterStart }, heroText(M, 20))),
-      undo, FilledIconButton(M.size(40), { onClick: action("read"), colors: IconButtonDefaults.filledIconButtonColors({ containerColor: K.accent, contentColor: K.onAccent }) }, Icon(over ? "arrowCounterClockwise" : "check", M.size(20), { bold: true, contentDescription: over ? "從頭再讀" : "讀完了" })),
+      undo, FilledIconButton(M.size(40), { onClick: action("read"), enabled: canRead, colors: IconButtonDefaults.filledIconButtonColors({ containerColor: K.accent, contentColor: K.onAccent }) }, Icon(over ? "arrowCounterClockwise" : !canRead ? "checkCircleFilled" : "check", M.size(20), { bold: true, contentDescription: word })),
       level(M.fillMaxHeight())));
     if (f === "wide") {
       const qs = qLines(col + BAR + 12, 13), showQ = !over && qs <= 4 && H >= 180;
       return root(Row(page, { horizontalArrangement: Arrangement.spacedBy(16) },
         Column(M.weight(1).fillMaxHeight(), topRow, withLevel(M.weight(1).fillMaxWidth(), heroNode(M.weight(1)), H >= 180 ? meta : null, Spacer(M.height(8)), button(M.fillMaxWidth()))),
-        showQ ? question(M.weight(1).fillMaxHeight(), 13, qs) : Column(M.weight(1).fillMaxHeight(), { verticalArrangement: Arrangement.Center }, say(over ? "整本聖經讀完了" : "下一章", 13, FontWeight.Normal, K.soft), say(over ? "" : PLAN[pos + 1]?.ref ?? "沒有了", 15, FontWeight.SemiBold, K.ink, M, { maxLines: 2 }))));
+        showQ ? question(M.weight(1).fillMaxHeight(), 13, qs) : Column(M.weight(1).fillMaxHeight(), { verticalArrangement: Arrangement.Center }, say(over ? "整本聖經讀完了" : rest ? "明天" : "下一章", 13, FontWeight.Normal, K.soft), say(over ? "" : PLAN[rest ? pos : pos + 1]?.ref ?? "沒有了", 15, FontWeight.SemiBold, K.ink, M, { maxLines: 2 }))));
     }
     if (f === "small") return root(Column(page, topRow, withLevel(M.weight(1).fillMaxWidth(), heroNode(M.weight(1)), H >= 180 ? meta : null, Spacer(M.height(8)), button(M.fillMaxWidth()))));
     // tall and large
     const roomQ = H - 2 * E - (32 + 48 + 34 + (big ? 44 : 40) + 24);
     const qs = qLines(col, 15), qH = (qs + 0.5) * 19.5 * ctx.fontScale + 24, showQ = !over && qH <= roomQ;
-    const rest = PLAN.slice(pos + 1, pos + 13).map((p, k) => ({ p, k }));
-    const nextLine = !showQ && !over && !behind && PLAN[pos + 1] ? Column(M.fillMaxWidth(), say("下一章", 13, FontWeight.Normal, K.soft), say(PLAN[pos + 1].ref, 15, FontWeight.SemiBold, K.ink, M, { maxLines: 2 })) : null;
+    const after = rest ? pos : pos + 1;   // the first chapter still to come
+    const coming = PLAN.slice(after, after + 12).map((p, k) => ({ p, k }));
+    const nextLine = !showQ && !over && !behind && PLAN[after] ? Column(M.fillMaxWidth(), say(rest ? "明天" : "下一章", 13, FontWeight.Normal, K.soft), say(PLAN[after].ref, 15, FontWeight.SemiBold, K.ink, M, { maxLines: 2 })) : null;
     // Four weeks of nights, a dot a night (filled when read), tonight ringed.
     const dotsH = big ? 2 * (col / 14) + 12 : 0;
-    const afterQ = roomQ - (showQ ? qH + 12 : 0), showDots = big && afterQ >= dotsH, gridH = afterQ - (showDots ? dotsH : 0), grid = big && rest.length >= 2 && gridH >= 30;
+    const afterQ = roomQ - (showQ ? qH + 12 : 0), showDots = big && afterQ >= dotsH, gridH = afterQ - (showDots ? dotsH : 0), grid = big && coming.length >= 2 && gridH >= 30;
     const from = Math.max(START, today - 27), days = Array.from({ length: 28 }, (_, i) => from + i);
     const weeks = Dots(M.fillMaxWidth().semantics({ contentDescription: "這四週讀了 " + days.filter(d => reads.includes(d)).length + " 晚" }), { data: days.map(d => (reads.includes(d) ? 1 : d < today ? 0.3 : 0)), columns: 14, gap: 0.3, shape: "circle", color: K.accent, today: today - from });
     const cell = r => Row(M.fillMaxWidth().heightIn({ min: 40 }).clickable(openUrl(linkOf(r.p))), { verticalAlignment: Alignment.CenterVertically, horizontalArrangement: Arrangement.spacedBy(6) },
-      say(r.p.ref, 15, FontWeight.SemiBold, K.ink, M.weight(1), { autoSize: TextAutoSize.StepBased({ minFontSize: 12, maxFontSize: 15 }) }), say(sayDate(START + pos + 1 + r.k), 13, FontWeight.Normal, K.soft));
+      say(r.p.ref, 15, FontWeight.SemiBold, K.ink, M.weight(1), { autoSize: TextAutoSize.StepBased({ minFontSize: 12, maxFontSize: 15 }) }), say(sayDate(START + after + r.k), 13, FontWeight.Normal, K.soft));
     return root(Column(page, topRow, withLevel(M.weight(1).fillMaxWidth(), heroNode(), meta, Spacer(M.height(12)),
       showQ ? question(M.fillMaxWidth(), 15, qs) : big ? null : nextLine,
       showDots ? Spacer(M.height(12)) : null, showDots ? weeks : null,
       grid ? Spacer(M.height(4)) : null,
-      grid ? LazyVerticalGrid(M.weight(1), { columns: GridCells.Fixed(col >= 290 ? 2 : 1), horizontalArrangement: Arrangement.spacedBy(16) }, items(rest, { key: r => "n" + r.k }, cell)) : Spacer(M.weight(1)),
+      grid ? LazyVerticalGrid(M.weight(1), { columns: GridCells.Fixed(col >= 290 ? 2 : 1), horizontalArrangement: Arrangement.spacedBy(16) }, items(coming, { key: r => r.p.id }, cell)) : Spacer(M.weight(1)),
       Spacer(M.height(12)), button(M.fillMaxWidth()))));
   },
 };
