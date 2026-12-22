@@ -1,3 +1,4 @@
 {
-  "gen-19": {"state":"fixed","log":[{"at":"2026-12-23 02:11","why":"agent 沒有開起來：系統說背景 agent 名額滿了（同時約 30 個）"}],"fixed":"2026-12-23 02:13"}
+  "gen-19": {"state":"fixed","log":[{"at":"2026-12-23 02:11","why":"agent 沒有開起來：系統說背景 agent 名額滿了（同時約 30 個）"}],"fixed":"2026-12-23 02:13"},
+  "exo-39": {"state":"redo","log":[{"at":"2026-12-23 02:39","why":"沒有 notes/exo-39.json；沒有 comics/exo-39.json"}],"since":1797964750650}
 }
