@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>聖經圖庫</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#13161d);--ink:light-dark(#1b1d22,#e9e7e2);--soft:light-dark(#5a5e68,#a9acb5);--line:light-dark(#e3e5ea,#2a2f3a)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans TC",system-ui,sans-serif}
+header{padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:1px solid var(--line)}
+input,select,button{font:inherit;color:inherit;background:transparent;border:1px solid var(--line);border-radius:10px;padding:8px 12px;min-height:44px}
+select{background:var(--bg)}input{flex:1 1 200px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;padding:12px}
+figure{margin:0}img{width:100%;height:150px;object-fit:contain;background:light-dark(#eef0f4,#1c2130);display:block;border-radius:6px}
+figcaption{font-size:13px}b{display:block;font-size:14px}small{color:var(--soft)}
+body.bare header{display:none}body.bare #grid{grid-template-columns:repeat(6,1fr);gap:4px;padding:4px}body.bare figcaption{font:bold 13px/1.3 sans-serif}body.bare small{display:none}
+</style></head><body>
+<header><strong>聖經圖庫</strong><input id="q" type="search" placeholder="找圖：摩西、船、天使…" aria-label="找圖"><select id="set" aria-label="圖集"></select><button id="more">更多</button><span id="n"></span></header>
+<div id="grid"></div>
+<script>
+// #ids=sw/mrk-2-1,to/010  or  #sw/mrk-2  or  #bare&from=0&n=24&set=to   (bare: a contact sheet of 24, no header)
+{
+const $ = id => document.getElementById(id), esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+let D, list = [], shown = 0;
+const card = e => '<figure><a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(e.f) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(e.src) + '" alt="' + esc(e.d || e.f) + '"></a><figcaption><b>' + esc(e.id) + "</b>" + esc(e.d || "") + "<small> " + esc(D.sources[e.set].artist) + "</small></figcaption></figure>";
+const more = k => { $("grid").insertAdjacentHTML("beforeend", list.slice(shown, shown + k).map(card).join("")); shown += k; $("n").textContent = Math.min(shown, list.length) + " / " + list.length; $("more").hidden = shown >= list.length; };
+function go() {
+  const h = decodeURIComponent(location.hash.slice(1)), p = new URLSearchParams(h), bare = p.has("bare"), q = $("q").value.trim().split(/\s+/).filter(Boolean), set = $("set").value;
+  document.body.classList.toggle("bare", bare); $("grid").innerHTML = ""; shown = 0;
+  if (p.has("ids")) { const w = p.get("ids").split(","); list = w.map(i => D.art.find(e => e.id === i)).filter(Boolean); return more(60); }
+  if (bare) { list = D.art.filter(e => e.set === p.get("set")).slice(+p.get("from") || 0).slice(0, +p.get("n") || 24); return more(60); }
+  if (h && !q.length) { list = D.art.filter(e => e.id.startsWith(h + "-") || e.ref === h); return more(60); }
+  list = D.art.filter(e => (!set || e.set === set) && q.every(w => (e.d || "").includes(w) || e.f.toLowerCase().includes(w.toLowerCase()) || (e.ref || "") === w || (D.books[(e.ref || "").split("-")[0]] || "").startsWith(w))); more(48);
+}
+fetch("art.json").then(r => r.json()).then(d => { D = d; $("set").innerHTML = '<option value="">全部圖集</option>' + Object.entries(d.sources).filter(([k]) => k[0] !== "_").map(([k, s]) => '<option value="' + k + '">' + esc(s.name) + "</option>").join(""); go(); });
+$("q").addEventListener("input", () => { history.replaceState(null, "", "#"); go(); }); $("set").addEventListener("change", go); $("more").addEventListener("click", () => more(48)); addEventListener("hashchange", go);
+}
+</script></body></html>

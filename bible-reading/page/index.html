@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13161d);--ink:light-dark(#1b1d22,#e9e7e2);--soft:light-dark(#5a5e68,#a9acb5);--line:light-dark(#e3e5ea,#2a2f3a);--panel:light-dark(#eef1f8,#1c2130);--deep:light-dark(#22306e,#9fb0f0);--band:light-dark(#22306e,#1c2340);--onband:#f4f5fa;--fs:19px}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13161d);--ink:light-dark(#1b1d22,#e9e7e2);--soft:light-dark(#5a5e68,#a9acb5);--line:light-dark(#e3e5ea,#2a2f3a);--panel:light-dark(#eef1f8,#1c2130);--deep:light-dark(#22306e,#9fb0f0);--band:light-dark(#22306e,#1c2340);--onband:#f4f5fa;--fs:19px;--frame:light-dark(#17181c,#d9d6cf);--paper:light-dark(#fffdf8,#1a1d26)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:"Noto Serif TC",serif;margin:0;line-height:1.15}
@@ -40,6 +40,62 @@ h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
 .pre p{margin:0;font-size:17px;line-height:1.85}
 .keys{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 .keys li{border-inline-start:3px solid var(--deep);padding:2px 0 2px 14px;font-size:17px}
+.comic{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;counter-reset:pn}
+.panel{margin:0;border:2.5px solid var(--frame);border-radius:6px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;counter-increment:pn}
+.panel .pic{position:relative;aspect-ratio:831/610;background:var(--panel);overflow:hidden;border-bottom:2.5px solid var(--frame)}
+.panel .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.panel .pic::before{content:counter(pn);position:absolute;top:0;left:0;z-index:1;min-width:30px;padding:2px 8px;background:var(--frame);color:var(--paper);font-weight:700;font-size:15px;text-align:center;border-end-end-radius:6px}
+.say{position:relative;z-index:2;align-self:flex-start;max-width:88%;margin:-30px 12px 0;padding:8px 14px;background:#fff;color:#17181c;border:2.5px solid #17181c;border-radius:20px;font-size:17px;line-height:1.45;font-weight:500}
+.say.r{align-self:flex-end}
+.say b{display:block;font-size:12px;font-weight:700;color:#5a5e68}
+.say::before{content:"";position:absolute;top:-11px;left:26px;width:16px;height:16px;background:#fff;border:solid #17181c;border-width:2.5px 0 0 2.5px;transform:rotate(45deg) skew(12deg,12deg)}
+.say.r::before{left:auto;right:26px}
+.panel figcaption{padding:10px 14px 12px;font-size:16.5px;line-height:1.65}
+.panel figcaption small{color:var(--soft);font-size:13px;margin-inline-end:6px;white-space:nowrap}
+.panel .src{margin-top:auto;padding:0 14px 8px;font-size:12px;color:var(--soft)}
+.panel .src a,.credit a{color:inherit}
+.credit{font-size:12.5px;color:var(--soft);margin:12px 0 0}
+.dia{padding:44px 14px 14px;border-bottom:2.5px solid var(--frame);position:relative;flex:1;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.dia::before{content:counter(pn);position:absolute;top:0;left:0;min-width:30px;padding:2px 8px;background:var(--frame);color:var(--paper);font-weight:700;font-size:15px;text-align:center;border-end-end-radius:6px}
+.dia h3{margin:0 0 4px;font-size:17px;color:var(--deep);line-height:1.3}
+.dia table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.45}
+.dia th,.dia td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+.dia th{background:var(--panel);font-weight:700}
+.dia ol{list-style:none;margin:0;padding:0;display:grid;gap:0;font-size:15px;line-height:1.5}
+.dia ol li{position:relative;padding:0 0 12px 22px;border-inline-start:2px solid var(--deep);margin-inline-start:6px}
+.dia ol li:last-child{padding-bottom:0;border-color:transparent}
+.dia ol li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--deep)}
+.dia ol li b{display:block}
+.dia .chain{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-size:15px}
+.dia .chain span{border:1.5px solid var(--deep);border-radius:10px;padding:5px 10px;line-height:1.35}
+.dia .chain i{font-style:normal;color:var(--deep);font-weight:700}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:15px;line-height:1.5}
+.duo>div{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.duo>div:last-child{border-color:var(--deep);background:var(--panel)}
+.duo b{display:block;font-size:16px;margin-bottom:4px}
+.duo ul{margin:0;padding-inline-start:1.1em}
+.bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:14.5px}
+.bars i{height:18px;background:var(--panel);border-radius:4px;overflow:hidden}
+.bars u{display:block;height:100%;background:var(--deep);border-radius:4px}
+.bars b{font-variant-numeric:tabular-nums;font-weight:500}
+.camp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:8px;max-width:520px;width:100%;margin:0 auto;font-size:15px;text-align:center}
+.camp>div{display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap}
+.camp .n{grid-area:1/1/2/4}.camp .w{grid-area:2/1}.camp .c{grid-area:2/2}.camp .e{grid-area:2/3}.camp .s{grid-area:3/1/4/4}
+.camp .w,.camp .e{flex-direction:column}
+.camp span{border:1.5px solid var(--deep);border-radius:8px 8px 3px 3px;padding:4px 10px;background:var(--panel);line-height:1.35}
+.camp em{font-style:normal;color:var(--soft);font-size:13px}
+.camp .c{flex-direction:column;border:2.5px solid var(--deep);border-radius:6px;padding:14px 6px;background:var(--deep);color:var(--paper)}
+.camp .c b{font-size:19px;line-height:1.2}.camp .c small{font-size:12.5px;opacity:.9}
+.quote{font-family:"Noto Serif TC",serif;font-weight:700;font-size:18.5px;line-height:1.6;padding:12px 14px 0;color:var(--deep)}
+.quote small{font-family:"Noto Sans TC",sans-serif;font-weight:400;font-size:12.5px;color:var(--soft);margin-inline-start:6px}
+.dia svg{width:100%;height:auto;display:block}
+.dia svg text{font-family:"Noto Sans TC",sans-serif;fill:var(--ink)}
+.art{display:grid;gap:20px}
+.art figure{margin:0}
+.art img{width:100%;max-height:560px;object-fit:contain;display:block;background:var(--panel);border-radius:10px}
+.art figcaption{font-size:15.5px;margin-top:8px}
+.art figcaption small{display:block;color:var(--soft);font-size:13px}
+@media (min-width:640px){.comic{grid-template-columns:repeat(2,minmax(0,1fr))}.panel.wide{grid-column:1/-1}.art.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .text{font-family:"Noto Serif TC",serif;font-size:var(--fs);line-height:2.05;letter-spacing:.02em}
 .text p{margin:0 0 .35em}
 .text sup{font-family:"Noto Sans TC",sans-serif;font-size:.6em;color:var(--soft);margin-inline-end:.25em;vertical-align:.45em;font-weight:500}
@@ -48,7 +104,8 @@ h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
 .ask p{margin:0;font-family:"Noto Serif TC",serif;font-size:21px;line-height:1.6}
 .ref ol{margin:0;padding-inline-start:1.3em;display:grid;gap:10px;font-size:17px}
 .pray{font-family:"Noto Serif TC",serif;font-size:19px;line-height:1.8;border-top:1px solid var(--line);padding-top:20px}
-.more{display:flex;flex-wrap:wrap;gap:10px;font-size:15px}
+.more h3{margin:14px 0 8px;font-size:15px;color:var(--soft);font-weight:500}.more h3:first-child{margin-top:0}
+.more div{display:flex;flex-wrap:wrap;gap:10px;font-size:15px}
 .more a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:22px;text-decoration:none}
 .nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:40px}
 .nav a{display:block;padding:14px 16px;border-radius:16px;background:var(--panel);text-decoration:none;color:var(--ink);min-height:44px}
@@ -77,8 +134,10 @@ h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
 </header>
 <main>
   <section class="pre" id="s-pre"><h2>前情提要</h2><p id="pre"></p></section>
+  <section id="s-comic" hidden><h2 id="comichead"></h2><div class="comic" id="comic"></div><p class="credit" id="credit"></p></section>
   <section id="s-key"><h2>本章重點</h2><ul class="keys" id="keys"></ul></section>
   <section><h2 id="texthead">經文</h2><div class="text" id="text"></div></section>
+  <section id="s-art" hidden><h2>名畫裡的這一章</h2><div class="art" id="art"></div></section>
   <section class="ask"><h2>今晚默想</h2><p id="q"></p></section>
   <section class="ref" id="s-r"><h2>反思</h2><ol id="r"></ol></section>
   <section class="pray" id="s-p"><span id="p"></span></section>
@@ -91,8 +150,8 @@ h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
 const $ = id => document.getElementById(id);
 const ASK = "今天這章讓我看見神是怎樣的一位？我要怎麼回應？";
 const WEEK = "日一二三四五六";
-let PLAN = [], NOTES = {}, BOOKS = {};
-const TEXT = {};
+let PLAN = [], BOOKS = {};
+const TEXT = {}, DAY = {};
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const dateOf = iso => new Date(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10));
@@ -110,8 +169,47 @@ $("today").addEventListener("click", () => { location.hash = PLAN[todayIndex()].
 
 const bookText = key => TEXT[key] ??= fetch("text/" + key + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
+// What build.mjs wrote for one night: { note, comic, art, refs }. A night with nothing written yet has no file.
+const dayOf = c => c.day ? DAY[c.id] ??= fetch("day/" + c.id + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { delete DAY[c.id]; return {}; }) : Promise.resolve({});
+
+const SIZE_W = 320;
+// Drawn to scale beside a person of 4 cubits. items: { name, l, h, w }
+function sizeSvg(d) {
+  const items = d.items, man = d.man === false ? 0 : (d.manH ?? 4), tall = Math.max(man, ...items.map(x => x.h)), wide = items.reduce((a, x) => a + x.l, 0) + (man ? man * .45 : 0), gap = 14, n = items.length + (man ? 1 : 0);
+  const k = Math.min((SIZE_W - gap * (n + 1)) / wide, 190 / tall), base = tall * k + 26;
+  let x = gap, out = "";
+  if (man) { const h = man * k, w = h * .3, cx = x + man * .45 * k / 2; out += '<g fill="var(--soft)" opacity=".55"><circle cx="' + cx + '" cy="' + (base - h * .91) + '" r="' + h * .085 + '"/><path d="M' + (cx - w / 2) + " " + base + "L" + (cx - w * .38) + " " + (base - h * .72) + "Q" + cx + " " + (base - h * .88) + " " + (cx + w * .38) + " " + (base - h * .72) + "L" + (cx + w / 2) + " " + base + 'Z"/></g>'; x += man * .45 * k + gap; }
+  for (const it of items) { const w = it.l * k, h = it.h * k; out += '<rect x="' + x + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="2" fill="var(--panel)" stroke="var(--deep)" stroke-width="2"/><text x="' + (x + w / 2) + '" y="' + (base - h - 7) + '" text-anchor="middle" font-size="13" font-weight="700">' + esc(it.name) + '</text><text x="' + (x + w / 2) + '" y="' + (base + 17) + '" text-anchor="middle" font-size="12">長 ' + it.l + "・高 " + it.h + (it.w ? "・寬 " + it.w : "") + "</text>"; x += w + gap; }
+  return '<svg viewBox="0 0 ' + SIZE_W + " " + (base + 26) + '" role="img" aria-label="' + esc(d.title) + '"><line x1="0" x2="' + SIZE_W + '" y1="' + base + '" y2="' + base + '" stroke="var(--line)" stroke-width="2"/>' + out + "</svg>";
+}
+const DIA = {
+  table: d => "<table><tr>" + d.cols.map(x => "<th>" + esc(x) + "</th>").join("") + "</tr>" + d.rows.map(r => "<tr>" + r.map((x, i) => i ? "<td>" + esc(x) + "</td>" : "<th>" + esc(x) + "</th>").join("") + "</tr>").join("") + "</table>",
+  steps: d => "<ol>" + d.items.map(x => "<li><b>" + esc(x.k) + "</b>" + esc(x.t || "") + "</li>").join("") + "</ol>",
+  chain: d => '<div class="chain">' + d.items.map(x => "<span>" + esc(x) + "</span>").join("<i>→</i>") + "</div>",
+  size: sizeSvg,
+  duo: d => '<div class="duo">' + [d.left, d.right].map(x => "<div><b>" + esc(x.k) + "</b><ul>" + x.items.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>").join("") + "</div>",
+  bars: d => { const max = Math.max(...d.items.map(x => x[1])); return '<div class="bars">' + d.items.map(([k, v]) => "<span>" + esc(k) + '</span><i><u style="width:' + (v / max * 100).toFixed(1) + '%"></u></i><b>' + v.toLocaleString("en") + "</b>").join("") + "</div>"; },
+  // Four sides round a middle, north at the top: the camp of Numbers 2, a city's gates, and the like.
+  camp: d => { const side = (k, t) => '<div class="' + k + '">' + (t ? "<em>" + t + "</em>" : "") + (d[k] || []).map(x => "<span>" + esc(x) + "</span>").join("") + "</div>"; return '<div class="camp">' + side("n", "北") + side("w", "西") + '<div class="c"><small>' + esc(d.inner || "") + "</small><b>" + esc(d.center) + "</b></div>" + side("e", "東") + side("s", "南") + "</div>"; },
+};
+const quote = p => p.quote ? '<div class="quote">「' + esc(p.quote) + "」" + (p.refText ? "<small>" + esc(p.refText) + "</small>" : "") + "</div>" : "";
+const panel = p => p.dia
+  ? '<figure class="panel' + (p.wide ? " wide" : "") + '"><div class="dia"><h3>' + esc(p.dia.title) + "</h3>" + DIA[p.dia.type](p.dia) + "</div><figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption></figure>"
+  : '<figure class="panel"><div class="pic"><img loading="lazy" decoding="async" src="' + esc(p.src) + '" alt="' + esc(p.alt || p.cap) + '"' + (p.pos ? ' style="object-position:' + esc(p.pos) + '"' : "") + "></div>" + (p.say ? '<div class="say' + (p.say.at === "r" ? " r" : "") + '"><b>' + esc(p.say.who) + "</b>" + esc(p.say.t) + "</div>" : "") + quote(p) + "<figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption>" + (p.from ? '<div class="src">借用 ' + esc(p.from) + " 的圖</div>" : "") + "</figure>";
+
 async function show(i) {
-  const c = PLAN[i], n = NOTES[c.id], b = BOOKS[c.book];
+  const c = PLAN[i], b = BOOKS[c.book], day = await dayOf(c), n = day.note;
+  if (current !== i) return;
+  const comic = day.comic, art = day.art || [];
+  $("s-comic").hidden = !comic;
+  if (comic) {
+    $("comichead").textContent = "四五六"[comic.panels.length - 4] + "格看這一章";
+    $("comic").innerHTML = comic.panels.map(panel).join("");
+    $("credit").innerHTML = comic.credits.map(x => "插圖：" + esc(x.credit) + "，" + '<a href="' + esc(x.licenseUrl) + '" target="_blank" rel="noopener">' + esc(x.license) + "</a>").join("；") + (comic.credits.length ? "，圖檔來自 Wikimedia Commons。" : "");
+  }
+  $("s-art").hidden = !art.length;
+  $("art").className = "art" + (art.length > 1 ? " two" : "");
+  $("art").innerHTML = art.map(a => '<figure><a href="' + esc(a.page) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(a.src) + '" alt="' + esc(a.cap) + '"></a><figcaption>' + esc(a.cap) + "<small>" + esc(a.credit) + "・" + esc(a.license) + "</small></figcaption></figure>").join("");
   document.title = c.ref + "｜睡前讀經";
   $("when").textContent = sayDate(c.date) + " · 第 " + c.n + " 晚";
   $("feast").hidden = !c.feast; $("feast").textContent = c.feast || "";
@@ -129,10 +227,10 @@ async function show(i) {
   $("q").textContent = n ? n.q : ASK;
   $("texthead").textContent = "經文：" + c.ref;
   $("text").textContent = "經文載入中…";
-  const fhl = "https://bible.fhl.net/new/read.php?chineses=" + encodeURIComponent(b.abbr) + "&chap=" + c.ch;
-  const yt = "https://www.youtube.com/results?search_query=" + encodeURIComponent("陪你讀聖經 " + b.name + c.ch);
-  const refs = (n?.refs || []).map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + "</a>").join("");
-  $("more").innerHTML = refs + '<a href="' + esc(fhl) + '" target="_blank" rel="noopener">信望愛站：' + esc(b.name + " " + c.ch) + ' 章</a><a href="' + esc(yt) + '" target="_blank" rel="noopener">YouTube：陪你讀聖經 ' + esc(b.name + c.ch) + "</a>";
+  const groups = {};
+  for (const r of day.refs || []) (groups[r.kind] ??= []).push(r);
+  if (!day.refs) groups["註釋"] = [{ label: "信望愛站：" + b.name + " " + c.ch + " 章", url: "https://bible.fhl.net/new/read.php?chineses=" + encodeURIComponent(b.abbr) + "&chap=" + c.ch }];
+  $("more").innerHTML = Object.entries(groups).map(([k, rs]) => "<h3>" + esc(k) + "</h3><div>" + rs.map(x => '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.label) + "</a>").join("") + "</div>").join("");
   const link = (el, j, label) => {
     if (j < 0 || j >= PLAN.length) { el.classList.add("off"); el.removeAttribute("href"); el.innerHTML = ""; return; }
     el.classList.remove("off");
@@ -161,8 +259,8 @@ function route() {
 $("pick").addEventListener("change", e => { location.hash = e.target.value; });
 addEventListener("hashchange", route);
 
-Promise.all(["plan.json", "notes.json"].map(f => fetch(f).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }))).then(([plan, notes]) => {
-  PLAN = plan.plan; BOOKS = Object.fromEntries(plan.books.map(b => [b.key, b])); NOTES = notes;
+fetch("plan.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(plan => {
+  PLAN = plan.plan; BOOKS = Object.fromEntries(plan.books.map(b => [b.key, b]));
   let html = "", month = "";
   for (const c of PLAN) {
     const m = c.date.slice(0, 7);

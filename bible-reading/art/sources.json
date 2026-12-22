@@ -1,0 +1,8 @@
+{
+  "_about": "插圖來源。catalog.json 每一張圖的 set 對到這裡。圖檔在 Wikimedia Commons，頁面直接引用並標明作者和授權。",
+  "sw": { "name": "Sweet Publishing 聖經插圖", "artist": "Jim Padgett", "credit": "Jim Padgett／Sweet Publishing", "license": "CC BY-SA 3.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "style": "彩色漫畫線稿，人物造型一致；每一章漫畫的主力" },
+  "to": { "name": "Tissot 舊約水彩", "artist": "James Tissot", "credit": "James Tissot（約 1896–1902）", "license": "公版", "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/", "style": "寫實水彩，考究服裝和場景" },
+  "tn": { "name": "Tissot 耶穌生平水彩", "artist": "James Tissot", "credit": "James Tissot（1886–1894）", "license": "公版", "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/", "style": "寫實水彩，耶路撒冷實景考察" },
+  "do": { "name": "Doré 聖經版畫", "artist": "Gustave Doré", "credit": "Gustave Doré（1866）", "license": "公版", "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/", "style": "黑白木刻，氣勢大、明暗強" },
+  "sc": { "name": "Schnorr 圖畫聖經", "artist": "Julius Schnorr von Carolsfeld", "credit": "Julius Schnorr von Carolsfeld（1860）", "license": "公版", "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/", "style": "黑白木刻，線條清楚，先知書和啟示錄也有" }
+}

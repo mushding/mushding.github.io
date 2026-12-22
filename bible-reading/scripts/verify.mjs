@@ -7,6 +7,8 @@
 // Run: node bible-reading/scripts/verify.mjs
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { BOOKS, BOOK, parseId } from "./books.mjs";
+import { readComic, checkComic } from "./comic.mjs";
+import { usage } from "./art.mjs";
 import { makePlan, ALL_IDS, FEASTS } from "./plan.mjs";
 import { encodePlan } from "./widget.mjs";
 
@@ -65,7 +67,16 @@ const builtPlan = existsSync(site("plan.json")) ? json(site("plan.json")) : null
 if (!builtPlan || builtPlan.plan.map(p => p.id).join() !== ids.join()) fail("source/bible/plan.json is stale: run build.mjs");
 if (readFileSync(here("page/index.html"), "utf8") !== (existsSync(site("index.html")) ? readFileSync(site("index.html"), "utf8") : "")) fail("source/bible/index.html is stale: run build.mjs");
 const notesCount = readdirSync(here("notes")).filter(f => f.endsWith(".json")).length;
-if (!existsSync(site("notes.json")) || Object.keys(json(site("notes.json"))).length !== notesCount) fail("source/bible/notes.json is stale: run build.mjs");
+const comicIds = readdirSync(here("comics")).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5));
+for (const id of comicIds) {
+  if (!seen.has(id)) { fail(`comics/${id}.json: not in the plan`); continue; }
+  try { for (const m of checkComic(readComic(id), id)) fail(`comics/${id}.json: ${m}`); } catch (e) { fail(`comics/${id}.json: ${e.message}`); }
+}
+// A picture that turns up again and again is dull: 6 chapters at most, and never on nights close together.
+const nightOf = Object.fromEntries(plan.map(p => [p.id, p.n]));
+for (const [img, at] of Object.entries(usage())) if (at.length > 6) fail(`picture ${img} is in ${at.length} chapters: ${at.join(", ")}`);
+const want = new Set([...comicIds, ...readdirSync(here("notes")).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5))]), have = existsSync(site("day")) ? readdirSync(site("day")).map(f => f.slice(0, -5)) : [];
+if (have.length !== want.size || have.some(id => !want.has(id))) fail("source/bible/day is stale: run build.mjs");
 
 // WIDGET
 const w = readFileSync(here("widget/widget.js"), "utf8");
@@ -73,4 +84,4 @@ const m = /\/\/ PLAN:BEGIN\n([\s\S]*?)\n\/\/ PLAN:END/.exec(w);
 if (!m || m[1] !== encodePlan(plan)) fail("widget/widget.js plan is stale: run widget.mjs, then publish the widget");
 
 if (faults.length) { console.log(faults.slice(0, 40).join("\n") + (faults.length > 40 ? `\n… ${faults.length - 40} more` : "")); process.exit(1); }
-console.log(`verify: ok (${plan.length} nights, ${notesCount} notes, ${BOOKS.length} books of text)`);
+console.log(`verify: ok (${plan.length} nights, ${notesCount} notes, ${comicIds.length} comics, ${BOOKS.length} books of text)`);
