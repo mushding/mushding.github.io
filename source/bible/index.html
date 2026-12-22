@@ -175,12 +175,16 @@ const dayOf = c => c.day ? DAY[c.id] ??= fetch("day/" + c.id + ".json").then(r =
 const SIZE_W = 320;
 // Drawn to scale beside a person of 4 cubits. items: { name, l, h, w }
 function sizeSvg(d) {
-  const items = d.items, man = d.man === false ? 0 : (d.manH ?? 4), tall = Math.max(man, ...items.map(x => x.h)), wide = items.reduce((a, x) => a + x.l, 0) + (man ? man * .45 : 0), gap = 14, n = items.length + (man ? 1 : 0);
-  const k = Math.min((SIZE_W - gap * (n + 1)) / wide, 190 / tall), base = tall * k + 26;
-  let x = gap, out = "";
+  // Things drawn to one scale. Each stands in a slot at least as wide as its words, so labels never run into each other.
+  const items = d.items, man = d.man === false ? 0 : (d.manH ?? 4), tall = Math.max(man, ...items.map(x => x.h)), gap = 12;
+  const room = t => [...t].reduce((a, c) => a + (c.charCodeAt(0) > 255 ? 12.5 : 7), 0) + 4, l1 = x => "長 " + x.l + (x.w ? "・寬 " + x.w : ""), need = items.map(x => Math.max(room(l1(x)), room(x.name) * 1.08));
+  const total = k => man * .45 * k + (man ? gap : 0) + items.reduce((a, x, i) => a + Math.max(x.l * k, need[i]) + gap, gap);
+  let k = 190 / tall; while (total(k) > SIZE_W && k > .01) k *= .97;
+  const base = tall * k + 26;
+  let x = Math.max(gap, (SIZE_W - total(k)) / 2), out = "";
   if (man) { const h = man * k, w = h * .3, cx = x + man * .45 * k / 2; out += '<g fill="var(--soft)" opacity=".55"><circle cx="' + cx + '" cy="' + (base - h * .91) + '" r="' + h * .085 + '"/><path d="M' + (cx - w / 2) + " " + base + "L" + (cx - w * .38) + " " + (base - h * .72) + "Q" + cx + " " + (base - h * .88) + " " + (cx + w * .38) + " " + (base - h * .72) + "L" + (cx + w / 2) + " " + base + 'Z"/></g>'; x += man * .45 * k + gap; }
-  for (const it of items) { const w = it.l * k, h = it.h * k; out += '<rect x="' + x + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="2" fill="var(--panel)" stroke="var(--deep)" stroke-width="2"/><text x="' + (x + w / 2) + '" y="' + (base - h - 7) + '" text-anchor="middle" font-size="13" font-weight="700">' + esc(it.name) + '</text><text x="' + (x + w / 2) + '" y="' + (base + 17) + '" text-anchor="middle" font-size="12">長 ' + it.l + "・高 " + it.h + (it.w ? "・寬 " + it.w : "") + "</text>"; x += w + gap; }
-  return '<svg viewBox="0 0 ' + SIZE_W + " " + (base + 26) + '" role="img" aria-label="' + esc(d.title) + '"><line x1="0" x2="' + SIZE_W + '" y1="' + base + '" y2="' + base + '" stroke="var(--line)" stroke-width="2"/>' + out + "</svg>";
+  items.forEach((it, i) => { const w = it.l * k, h = it.h * k, s = Math.max(w, need[i]), m = x + s / 2; out += '<rect x="' + (m - w / 2) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="2" fill="var(--panel)" stroke="var(--deep)" stroke-width="2"/><text x="' + m + '" y="' + (base - h - 7) + '" text-anchor="middle" font-size="13" font-weight="700">' + esc(it.name) + '</text><text x="' + m + '" y="' + (base + 17) + '" text-anchor="middle" font-size="12">' + l1(it) + '</text><text x="' + m + '" y="' + (base + 33) + '" text-anchor="middle" font-size="12">高 ' + it.h + "</text>"; x += s + gap; });
+  return '<svg viewBox="0 0 ' + SIZE_W + " " + (base + 40) + '" role="img" aria-label="' + esc(d.title) + '"><line x1="0" x2="' + SIZE_W + '" y1="' + base + '" y2="' + base + '" stroke="var(--line)" stroke-width="2"/>' + out + "</svg>";
 }
 const DIA = {
   table: d => "<table><tr>" + d.cols.map(x => "<th>" + esc(x) + "</th>").join("") + "</tr>" + d.rows.map(r => "<tr>" + r.map((x, i) => i ? "<td>" + esc(x) + "</td>" : "<th>" + esc(x) + "</th>").join("") + "</tr>").join("") + "</table>",

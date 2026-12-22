@@ -69,10 +69,13 @@ function checkNote(n, id) {
 function problems(id) {
   const n = note(id), c = readComic(id), bad = [...(n ? checkNote(n, id) : ["沒有 notes/" + id + ".json"]), ...(c ? checkComic(c, id) : ["沒有 comics/" + id + ".json"])];
   if (c) { const use = usage(); for (const p of [...(c.panels || []), ...(c.gallery || [])]) if (p.img && use[p.img]?.length > 6) bad.push(`${p.img} 已經用了 ${use[p.img].length} 章，換一張`); }
+  const NAMES = { 西奈: "西乃", 泰爾: "推羅", 塞魯士: "古列", 約旦: "約但", 凱撒利亞: "該撒利亞", 大馬士革: "大馬色" }, words = JSON.stringify([n && { ...n, refs: [] }, c]);
+  for (const [a, b] of Object.entries(NAMES)) if (words.includes(a)) bad.push(`「${a}」要照 1919 和合本寫「${b}」`);
   // Rules that the reviewers taught us. They hold until somebody has looked at the picture: `"ok": true` on the panel says so.
   if (c && !seen[id]) {
     const pos = Object.fromEntries(CATALOG.map(e => [e.id, e.pos || "50% 50%"])), last = PLAN[at[id] - 1], before = last && readComic(last.id), prev = new Set((before?.panels || []).map(p => p.img).filter(Boolean));
     (c.panels || []).forEach((p, i) => {
+      if (/[：:]\s*$/.test(p.cap || "")) bad.push(`第 ${i + 1} 格：旁白用「：」收尾會懸空（引句在旁白上面），改寫結尾`);
       if (!p.img || p.ok) return;
       const x = parseInt(pos[p.img]);
       if (p.say && x > 34 && x < 66) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在中間（${x}%），對話框尖角會指到旁邊的人，把 say 改成 quote，或換一張說話的人在左邊或右邊的圖`);
