@@ -15,3 +15,6 @@ bible-reading/widget/kept/
 bible-reading/widget/start.js
 bible-reading/refs/transcripts/*
 !bible-reading/refs/transcripts/.gitkeep
+# bible-reading: the production line
+bible-reading/work/
+bible-reading/art/parts/

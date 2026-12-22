@@ -7,8 +7,10 @@ const site = p => new URL("../../source/bible/" + p, import.meta.url);
 const TEXT = {};
 export const verses = (book, ch) => (TEXT[book] ??= JSON.parse(readFileSync(site("text/" + book + ".json"), "utf8")))[ch - 1] || [];
 export const KINDS = ["故事", "律法", "數字名單", "詩歌", "智慧", "先知", "書信", "異象"];
-const bare = s => s.replace(/（[^）]*）/g, "").replace(/[\s，。；：、！？「」『』（）─—…,.!?;:]/g, "");
+export const bare = s => s.replace(/（[^）]*）/g, "").replace(/甚麼/g, "什麼").replace(/裏/g, "裡").replace(/[\s，。；：、！？「」『』（）─—…,.!?;:]/g, "");
 const len = s => [...s].length;
+// True if each piece of the quotation (cut at ……) stands in the text, whatever the punctuation.
+export const quoted = (t, all) => t.split(/…+/).map(bare).filter(Boolean).every(x => all.includes(x));
 
 export function chapterText(id) { const { book, ch, range } = parseId(id), v = verses(book, ch); return range ? v.slice(range[0] - 1, range[1]) : v; }
 
@@ -50,7 +52,7 @@ export function checkComic(c, id) {
       let where = all;
       const ref = k === "say" ? p.say.ref || p.ref : p.ref;
       if (ref) { const m = /^([0-9a-z]{3})-(\d+):(\d+)(?:[–-](\d+))?$/.exec(ref); if (!m || !BOOK[m[1]]) { say(at + `ref「${ref}」要寫成 jhn-1:29`); continue; } where = bare(verses(m[1], +m[2]).slice(m[3] - 1, m[4] || m[3]).join("")); }
-      if (!where.includes(bare(t))) say(at + `${k}「${t}」不是和合本原文${ref ? "（" + ref + "）" : ""}`);
+      if (!quoted(t, where)) say(at + `${k}「${t}」不是和合本原文${ref ? "（" + ref + "）" : ""}`);
     }
     if (p.say && (!p.say.who || !["l", "r"].includes(p.say.at))) say(at + "say 要有 who 和 at（l 或 r）");
     if (p.say && p.quote) say(at + "say 和 quote 只能有一個");
@@ -68,7 +70,7 @@ export function comicForPage(c) {
   const panels = c.panels.map(p => {
     if (p.dia) return { dia: p.dia, v: p.v, cap: p.cap, wide: p.wide };
     const e = ART[p.img]; sets.add(e.set);
-    return { src: urlOf(e), alt: e.d || p.cap, v: p.v, cap: p.cap, say: p.say, quote: p.quote, refText: p.ref ? refText(p.ref) : undefined, pos: p.pos, from: e.ref && e.ref !== here && existsRef(e.ref) ? refOf(e.ref) : undefined };
+    return { src: urlOf(e), alt: e.d || p.cap, v: p.v, cap: p.cap, say: p.say, quote: p.quote, refText: p.ref ? refText(p.ref) : undefined, pos: p.pos || e.pos, from: e.ref && e.ref !== here && existsRef(e.ref) ? refOf(e.ref) : undefined };
   });
   return { panels, credits: [...sets].map(s => ({ credit: SOURCES[s].credit, license: SOURCES[s].license, licenseUrl: SOURCES[s].licenseUrl })) };
 }

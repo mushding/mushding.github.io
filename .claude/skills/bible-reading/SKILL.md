@@ -21,7 +21,7 @@ description: Mushding 的睡前讀經計畫專案（bible-reading/）：寫或�
 1. **讀經文本身**：`source/bible/text/<書>.json` 的那一章，全部讀過，記下段落結構、人物、地點、關鍵字句和節數。
 2. **前後文**：讀計畫裡「上一晚」是哪一章（不一定是同一卷書，見 plan.json），前情提要要從上一晚接起；如果上一晚是別卷書或節期，要說明現在回到哪裡、這卷書之前讀到哪裡。
 3. **信望愛站**（WebFetch，不要用 curl）：
-   - 經文與註釋：`https://bible.fhl.net/new/read.php?chineses=<縮寫>&chap=<章>`（縮寫見 books.mjs 的 abbr）
+   - 經文與註釋：`brief` 會列出這一章所有參考連結；最有用的是「查經資料拾穗」（多本註釋摘錄）和「信望愛註釋」。用 WebFetch 讀 1–3 個
    - 書卷簡介、背景、研經資料：在站內找該卷的導論或「研經資料」頁
    - 記下有用的背景（作者、時代、地理、文化、原文字義、和其他經文的對照）。
 4. **淡江教會每日研經釋義**（莊牧師）：見下面「逐字稿」。從 `refs/videos.json` 找出經文範圍和這一章有重疊的影片（通常 2–3 集），讀對應的逐字稿，整理牧師的重點、例子和應用。影片連結放進 notes 的 `refs`。
@@ -49,6 +49,53 @@ description: Mushding 的睡前讀經計畫專案（bible-reading/）：寫或�
 - 節期那一晚（plan.json 有 `feast`），前情提要先說明今天是什麼節期、為什麼讀這段，明天回到哪裡。
 - 不確定的史實或解經就不要寫。
 
+## 2b. 畫漫畫 `bible-reading/comics/<id>.json`
+
+每一章都有 4–6 格漫畫。圖不是自己畫的，是從圖庫（`art/catalog.json`，3,300 多張有授權的聖經插畫）挑的；頁面自動排版、標出處。
+
+**先決定文體（kind），每種有自己的講法：**
+
+| kind | 怎麼講 | 範例 |
+|---|---|---|
+| 故事 | 照情節走，每格一個動作；最後一格是轉折或結局，不要停在說教 | `mrk-2` |
+| 律法 | 跟著一個人把流程走一遍；對照表、尺寸圖；最後一格可以指向新約怎樣成全（用 `ref`） | `lev-1` |
+| 數字名單 | 不要念名單。用長條圖、方位圖、家譜箭頭，講出「為什麼要記這些」 | `num-2` |
+| 詩歌 | 一格一個意象，詩句（quote）當主角；標題有背景故事的就用那個故事的圖 | `psa-42` |
+| 智慧 | 兩種人的對比（duo）、一個小情境；約伯記要標明現在是誰在說話 | `psa-42`、`rom-4` |
+| 先知 | 第一格先講時代：哪個王、哪個敵人（steps）；再來是先知看見什麼、神要說什麼、後來怎樣 | `hag-1` |
+| 書信 | 誰在哪裡寫、教會出了什麼事；論證用 chain 或 duo；他引用的舊約故事用那一章的圖 | `rom-4` |
+| 異象 | 照看見的次序畫；象徵用表列「看見的／經文自己的解釋」；經文沒解釋的就說沒有解釋 | `hag-1` |
+
+```json
+{ "id": "mrk-2", "kind": "故事",
+  "panels": [
+    { "img": "sw/luk-5-3", "v": "4", "cap": "他們不放棄，爬上屋頂，動手把房頂拆了！" },
+    { "img": "sw/luk-5-4", "v": "4–5", "cap": "……", "say": { "who": "耶穌", "t": "小子，你的罪赦了。", "at": "r" } },
+    { "img": "sw/gen-15-3", "v": "1–3", "cap": "……", "quote": "亞伯拉罕信神，這就算為他的義。" },
+    { "img": "sw/jhn-1-4", "cap": "……", "quote": "看哪，神的羔羊", "ref": "jhn-1:29" },
+    { "dia": { "type": "duo", "title": "…", "left": { "k": "…", "items": ["…"] }, "right": { "k": "…", "items": ["…"] } }, "v": "5–9", "cap": "……" } ],
+  "gallery": [ { "img": "tn/271", "cap": "60 字以內，說這幅名畫畫了什麼、值得看哪裡" } ] }
+```
+
+- `cap` 8–64 字，口語，像講故事給朋友聽。看完六格的 cap，就知道這一章在講什麼。
+- `say`（對話框，`at` 是說話的人在圖的左邊 l 或右邊 r）和 `quote`（詩句、經文當標題）的字**必須是和合本原文**，可以截短，最多 40 字；別處經文要加 `ref`。一章至少兩格有經文。絕不編人物的話。
+- 圖解 `dia`：`table`（cols 2–4 欄、rows）、`steps`（items: k、t；時間線或流程）、`chain`（items 字串，箭頭相連）、`duo`（左右對照）、`bars`（items: [名稱, 數字]，unit）、`size`（items: name、l 長、h 高、w 寬，單位肘；旁邊自動畫一個 4 肘的人）、`camp`（center、inner、n、e、s、w：東南西北圍著中間）。一章最多 3 格，表格的字要短（手機寬度 350px）。
+- 至少 2 格要有圖，能用圖就用圖。
+- 挑圖：`node bible-reading/scripts/art.mjs chapter <id>` 看專屬圖；`art.mjs search 摩西 杖` 用中文說明找；同一段故事在平行經文（四福音、王上下對代上下）常常也有圖。說明要跟 cap 對得上：人物、動作、場景。拿不準就換一張，不要硬配。
+- 借用別章的圖沒關係，頁面會自動標「借用 X 章的圖」。同一張圖全站最多用 6 次，優先用「用過 0 次」的。
+- 風格：一章以 `sw`（彩色漫畫）為主；沒有合適的才用 `to`、`tn`（Tissot 彩畫）、`do`、`sc`（黑白版畫）。`gallery` 放 0–2 張專門畫這一章的名畫，沒有就空的 `[]`。
+- `pos`（像 `"50% 20%"`）是裁切的焦點；圖庫已經有預設，直式的圖想改才寫。
+
+## 2c. 一章一個 agent（大量生產）
+
+`scripts/flow.mjs` 管整條線：`status`（進度）、`next 8`（接下來哪幾章）、`claim`／`release`（避免兩個 agent 做同一章）、`brief <id>`（一次給齊經文、前一晚、專屬圖、參考連結）、`check <id>`（筆記和漫畫的所有規則）。
+
+主 agent：`next` → `claim` → 每章開一個 subagent（同時 6–8 個）→ 回來後 `check` → 每 20–30 章 `build`、`verify`、commit、push 一次 → 重複。主 agent 不要讀筆記全文，只看 check 的結果，抽查幾章就好。
+
+給 subagent 的話：「照 .claude/skills/bible-reading/SKILL.md 的 1、2、2b 做 `<id>`。先跑 `node bible-reading/scripts/flow.mjs brief <id>`。只寫 notes/<id>.json 和 comics/<id>.json，其他檔案不要動，不要 git。做到 `flow.mjs check <id>` 印出 ok。回報一句話。」
+
+圖庫的說明來自 `art/parts/*.tsv`，用 `art.mjs merge` 併進 catalog。要看圖：`https://mushding.github.io/bible/art.html`（`#ids=sw/mrk-2-7,to/010` 看指定的幾張）。
+
 ## 3. 建置與驗證
 
 ```bash
@@ -66,7 +113,7 @@ git commit -m "bible-reading: notes for <起>–<迄>"
 git push origin main
 ```
 
-GitHub Actions 的 Pages 部署約 1–2 分鐘（`gh run list -L 1` 看結果）。小工具會在下次載入時自動抓新的 `q.json`，**只加筆記不用重發小工具**。
+頁面讀的是 `source/bible/day/<id>.json`（一晚一個檔，build 產生）。GitHub Actions 的 Pages 部署約 1–2 分鐘（`gh run list -L 1` 看結果）。小工具會在下次載入時自動抓新的 `q.json`，**只加筆記不用重發小工具**。
 
 ## 5. 改讀經順序或節期
 

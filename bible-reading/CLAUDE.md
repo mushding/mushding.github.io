@@ -22,10 +22,15 @@ Mushding 的睡前讀經計畫：整本聖經，每晚一章，從 2026-12-21 �
 | `scripts/books.mjs` | 66 卷書：代碼、中文名、信望愛站縮寫、章數；id 解析（`psa-23`、`luk-2a`） |
 | `scripts/plan.mjs` | **計畫順序的唯一來源**：`MAIN` 主線、`FEASTS` 節期 → `data/plan.json` |
 | `scripts/text.mjs` | 下載和合本（繁體、神版、公版）→ `source/bible/text/<書>.json` |
-| `scripts/build.mjs` | 產生 `source/bible/` 的 index.html、plan.json、notes.json、q.json |
+| `scripts/build.mjs` | 產生 `source/bible/` 的 index.html、plan.json、day/<id>.json（一晚一檔）、q.json、art.html 圖庫頁 |
 | `scripts/widget.mjs` | 把計畫順序寫進 `widget/widget.js` 的 PLAN 區塊 |
 | `scripts/verify.mjs` | 推上去之前一定要跑，全部 ok 才能 commit |
 | `notes/<id>.json` | 每一章的讀經筆記（前情提要、重點、默想、反思、禱告、參考資料） |
+| `comics/<id>.json` | 每一章的 4–6 格漫畫：挑哪張圖、旁白、對話框、圖解（格式見 SKILL.md 2b） |
+| `art/catalog.json` | 圖庫：3,300 多張 Wikimedia Commons 上的聖經插畫，每張有中文說明；`art/sources.json` 是作者和授權 |
+| `scripts/flow.mjs` | 生產線：status／next／claim／brief／check，一章一個 agent（SKILL.md 2c） |
+| `scripts/art.mjs`、`scripts/comic.mjs` | 找圖；檢查並輸出漫畫 |
+| `refs/sources.json`、`scripts/refs.mjs` | 每一章自動附上的參考連結（影片、註釋、地圖） |
 | `refs/videos.json` | 淡江教會「每日研經釋義」影片索引：影片 → 經文範圍（`scripts/videos.mjs` 產生） |
 | `refs/transcripts/` | 影片逐字稿（不進 git，使用者在自己電腦用 yt-dlp 下載） |
 | `page/index.html` | 讀經頁原始碼 |
@@ -41,6 +46,9 @@ node bible-reading/scripts/verify.mjs   # 每次 commit 之前
 ```
 
 ## 規則
+
+- 漫畫只用圖庫裡有授權的圖（Sweet Publishing 是 CC BY-SA 3.0，其他是公版），頁面會標作者；不用火柴人、不放來路不明的圖。
+- 對話框和引句只用和合本原文，不替聖經人物編話。
 
 - 經文只用和合本（神版）原文，不改字。
 - 筆記用繁體中文，用自己的話整理；引用講道或註釋時標明來源，不大段照抄。

@@ -36,7 +36,7 @@ for (const p of plan) {
 copyFileSync(here("page/index.html"), site("index.html"));
 copyFileSync(here("page/art.html"), site("art.html"));
 writeFileSync(site("plan.json"), JSON.stringify({ books: BOOKS, plan }));
-writeFileSync(site("art.json"), JSON.stringify({ sources: SOURCES, books: Object.fromEntries(BOOKS.map(b => [b.key, b.name])), art: CATALOG.map(e => ({ id: e.id, set: e.set, ref: e.ref, d: e.d, f: e.f, src: urlOf(e, 500) })) }));
+writeFileSync(site("art.json"), JSON.stringify({ sources: SOURCES, books: Object.fromEntries(BOOKS.map(b => [b.key, b.name])), art: CATALOG.map(e => ({ id: e.id, set: e.set, ref: e.ref, d: e.d, f: e.f, src: urlOf(e, 330) })) }));
 if (existsSync(site("notes.json"))) rmSync(site("notes.json"));   // replaced by day/
 writeFileSync(site("q.json"), JSON.stringify(Object.fromEntries(Object.values(notes).map(n => [n.id, n.q]))));
 if (existsSync(site("data.json"))) rmSync(site("data.json"));   // the first, Mark-only version

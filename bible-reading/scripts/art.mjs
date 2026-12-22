@@ -2,9 +2,10 @@
 //   node scripts/art.mjs search 摩西 杖 [--for exo-4] [--set sw] [--n 30]   find pictures by words in the description
 //   node scripts/art.mjs chapter mrk-2                                     pictures drawn for this chapter
 //   node scripts/art.mjs show sw/luk-5-3 sc/021                            one line each, with where they are used
+//   node scripts/art.mjs merge                                             put art/parts/*.tsv (id, 橫/直, 焦點, 說明) into the catalogue
 //   node scripts/art.mjs used                                              pictures used most often in the comics
 // Also exports urlOf(entry, width), pageOf(entry), CATALOG for build.mjs and check.mjs.
-import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
@@ -18,7 +19,7 @@ export function urlOf(e, width = 960) {
   const name = e.f.replace(/ /g, "_"), h = createHash("md5").update(name).digest("hex"), dir = h[0] + "/" + h.slice(0, 2) + "/";
   const enc = encodeURIComponent(name).replace(/%2C/g, ",").replace(/%3A/g, ":").replace(/'/g, "%27").replace(/!/g, "%21").replace(/\(/g, "%28").replace(/\)/g, "%29");
   const base = "https://upload.wikimedia.org/wikipedia/commons/";
-  return e.small ? base + dir + enc : base + "thumb/" + dir + enc + "/" + width + "px-" + enc;
+  return e.small && width > 500 ? base + dir + enc : base + "thumb/" + dir + enc + "/" + width + "px-" + enc;
 }
 export const pageOf = e => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(e.f.replace(/ /g, "_"));
 
@@ -45,5 +46,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else if (cmd === "chapter") console.log(CATALOG.filter(e => e.ref === words[0]).map(e => line(e, use)).join("\n") || "這一章沒有專屬的圖");
   else if (cmd === "show") for (const w of words) console.log(ART[w] ? line(ART[w], use) + "\n  " + pageOf(ART[w]) : w + " 不存在");
   else if (cmd === "used") console.log(Object.entries(use).sort((a, b) => b[1].length - a[1].length).slice(0, max).map(([k, v]) => v.length + "\t" + k + "\t" + v.join(",")).join("\n"));
-  else console.log("用法：art.mjs search|chapter|show|used …");
+  else if (cmd === "merge") {
+    let n = 0; const bad = [];
+    for (const f of readdirSync(here("art/parts")).filter(f => f.endsWith(".tsv")).sort()) for (const l of readFileSync(here("art/parts/" + f), "utf8").split("\n")) {
+      if (!l.trim()) continue;
+      const [id, o, pos, d, ref] = l.split("\t").map(x => x.trim()), e = ART[id];
+      if (!e || !/^[橫直]$/.test(o) || !/^\d+% \d+%$/.test(pos) || !d) { bad.push(f + ": " + l.slice(0, 60)); continue; }
+      e.d = d; if (o === "直") e.o = "p"; else delete e.o; if (pos !== "50% 50%") e.pos = pos; else delete e.pos; if (ref && !e.ref) e.ref = ref; n++;
+    }
+    writeFileSync(here("art/catalog.json"), "[\n" + CATALOG.map(e => JSON.stringify(e)).join(",\n") + "\n]\n");
+    console.log(`merge: ${n} 行，${CATALOG.filter(e => e.d).length} / ${CATALOG.length} 張有說明` + (bad.length ? "\n壞掉的行：\n" + bad.slice(0, 20).join("\n") : ""));
+  } else console.log("用法：art.mjs search|chapter|show|used|merge …");
 }
