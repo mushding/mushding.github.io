@@ -171,7 +171,7 @@ $("today").addEventListener("click", () => { location.hash = PLAN[todayIndex()].
 const bookText = key => TEXT[key] ??= fetch("text/" + key + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 
 // What build.mjs wrote for one night: { note, comic, art, refs }. A night with nothing written yet has no file.
-const dayOf = c => c.day ? DAY[c.id] ??= fetch("day/" + c.id + ".json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { delete DAY[c.id]; return {}; }) : Promise.resolve({});
+const dayOf = c => c.day ? DAY[c.id] ??= fetch("day/" + c.id + ".json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => { delete DAY[c.id]; return {}; }) : Promise.resolve({});
 
 const SIZE_W = 320;
 // Drawn to scale beside a person of 4 cubits. items: { name, l, h, w }
@@ -264,7 +264,7 @@ function route() {
 $("pick").addEventListener("change", e => { location.hash = e.target.value; });
 addEventListener("hashchange", route);
 
-fetch("plan.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(plan => {
+fetch("plan.json", { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(plan => {
   PLAN = plan.plan; BOOKS = Object.fromEntries(plan.books.map(b => [b.key, b]));
   let html = "", month = "";
   for (const c of PLAN) {

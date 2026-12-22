@@ -4,9 +4,9 @@
 
 ## 準備
 1. 用 ToolSearch 一次載入：`select:mcp__claude-in-chrome__tabs_context_mcp,mcp__claude-in-chrome__tabs_create_mcp,mcp__claude-in-chrome__browser_batch,mcp__claude-in-chrome__navigate,mcp__claude-in-chrome__computer,mcp__claude-in-chrome__javascript_tool,mcp__claude-in-chrome__tabs_close_mcp`。開一個**自己的新分頁**，不要碰別的分頁。
-2. 打開 `https://mushding.github.io/bible/?r=<現在的時分秒，每次都用新數字>#<第一個代碼>`，等 4 秒，執行一次：
+2. （網站剛更新時瀏覽器會拿到舊資料：頁面打開後先執行 `await fetch('plan.json',{cache:'reload'})` 再重新打開一次。）打開 `https://mushding.github.io/bible/?r=<現在的時分秒，每次都用新數字>#<第一個代碼>`，等 4 秒，執行一次：
 ```js
-window.lay = async id => { location.hash=id; await new Promise(r=>setTimeout(r,2500)); const s=document.getElementById('s-comic'); document.documentElement.style.zoom=0.6; const g=document.getElementById('comic'); g.style.cssText='grid-template-columns:repeat(3,1fr);width:1800px;margin-left:-520px'; g.querySelectorAll('img').forEach(i=>i.loading='eager'); s.scrollIntoView(); await new Promise(r=>setTimeout(r,3500)); s.scrollIntoView(); return id+' '+g.children.length+' panels '+[...g.querySelectorAll('img')].filter(i=>!i.naturalWidth).length+' missing'; }; await lay('<第一個代碼>')
+window.lay = async id => { location.hash=id; await new Promise(r=>setTimeout(r,2500)); const s=document.getElementById('s-comic'); if(s.hidden||!document.title) return id+' 0 panels'; document.documentElement.style.zoom=0.6; const g=document.getElementById('comic'); g.style.cssText='grid-template-columns:repeat(3,1fr);width:1800px;margin-left:-520px'; g.querySelectorAll('img').forEach(i=>i.loading='eager'); s.scrollIntoView(); await new Promise(r=>setTimeout(r,3500)); s.scrollIntoView(); return id+' '+g.children.length+' panels '+[...g.querySelectorAll('img')].filter(i=>!i.naturalWidth).length+' missing'; }; await lay('<第一個代碼>')
 ```
 3. 之後每一章：`browser_batch` 裡放「javascript_tool: await lay('<代碼>')」接「computer screenshot」，一次 3–4 章。回報是 `0 panels`，表示網站還是舊的：換一個新的 `?r=` 重新打開（要再執行一次上面的程式），等一分鐘再看。圖沒載入（missing 不是 0）就等 5 秒再截一次，還是沒有就先跳過、最後再回來看，不要一直重試（Wikimedia 會限流）。
 
