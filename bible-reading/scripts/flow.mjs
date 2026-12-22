@@ -8,7 +8,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { BOOKS, BOOK, parseId, refOf } from "./books.mjs";
 import { CATALOG, ART, usage } from "./art.mjs";
-import { checkComic, readComic, chapterText, KINDS, bare, quoted } from "./comic.mjs";
+import { checkComic, readComic, chapterText, KINDS, hay, quoted } from "./comic.mjs";
 import { refsFor } from "./refs.mjs";
 
 const here = p => new URL("../" + p, import.meta.url), json = p => JSON.parse(readFileSync(here(p), "utf8"));
@@ -46,7 +46,7 @@ function checkNote(n, id) {
   if (!Array.isArray(n.refs)) bad.push("notes 要有 refs（可以是空的 []）");
   for (const x of n.refs || []) if (!x.label || !/^https:\/\//.test(x.url || "")) bad.push("notes refs 要有 label 和 https 網址");
   // Words in 「」 inside the key points are read as Scripture: they must be in the chapter, or carry a reference after them.
-  const all = bare(verses.join(""));
+  const all = hay(verses.join(""));
   for (const k of n.key || []) for (const m of k.matchAll(/「([^」]{9,})」(（[^）]*\d[^）]*）)?/g)) if (!m[2] && !quoted(m[1], all)) bad.push(`notes key 引用的「${m[1].slice(0, 16)}…」不是這一章的和合本原文`);
   return bad;
 }
@@ -71,7 +71,7 @@ else if (cmd === "check") {
   const id = args[0], i = at[id], p = PLAN[i], prev = PLAN[i - 1], { book, ch, range } = parseId(id), lo = range ? range[0] : 1, kind = kindOf(id), n = note(id), pn = prev && note(prev.id), use = usage();
   const before = PLAN.slice(0, i).filter(x => parseId(x.id).book === book).pop(), bn = before && before.id !== prev?.id ? note(before.id) : null;
   const pics = CATALOG.filter(e => e.ref === book + "-" + ch);
-  const say = e => `${e.id}\t${e.o === "p" ? "直" : "橫"}\t用過${use[e.id]?.length || 0}\t${e.d || e.f}`;
+  const say = e => `${e.id}\t${e.o === "p" ? "直" : "橫"}\t焦點${e.pos || "50% 50%"}\t用過${use[e.id]?.length || 0}\t${e.d || e.f}`;
   console.log(`# ${refOf(id)}（${id}）　第 ${p.n} 晚 ${p.date}${p.feast ? "　節期：" + p.feast : ""}
 建議文體：${kind}（可以改；選項 ${KINDS.join("／")}）　範例：comics/${SAMPLE[kind]}.json、notes/mrk-2.json
 筆記：${n ? "已經有 notes/" + id + ".json，讀過就好，只修 check 指出的問題，不要重寫" : "還沒有，要寫 notes/" + id + ".json"}

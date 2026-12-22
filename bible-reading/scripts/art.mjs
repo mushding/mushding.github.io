@@ -32,7 +32,7 @@ export function usage() {
   }
   return use;
 }
-const line = (e, use) => `${e.id}\t${e.ref || "-"}\t${e.o === "p" ? "直" : "橫"}\t用過${(use[e.id] || []).length}次${use[e.id] ? "（" + use[e.id].slice(-4).join(",") + "）" : ""}\t${e.d || "（未描述）" + e.f}`;
+const line = (e, use) => `${e.id}\t${e.ref || "-"}\t${e.o === "p" ? "直" : "橫"}\t焦點${e.pos || "50% 50%"}\t用過${(use[e.id] || []).length}次${use[e.id] ? "（" + use[e.id].slice(-4).join(",") + "）" : ""}\t${e.d || "（未描述）" + e.f}`;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [cmd, ...rest] = process.argv.slice(2), opt = {}, words = [];

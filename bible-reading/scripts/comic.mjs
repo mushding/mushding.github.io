@@ -8,6 +8,8 @@ const TEXT = {};
 export const verses = (book, ch) => (TEXT[book] ??= JSON.parse(readFileSync(site("text/" + book + ".json"), "utf8")))[ch - 1] || [];
 export const KINDS = ["故事", "律法", "數字名單", "詩歌", "智慧", "先知", "書信", "異象"];
 export const bare = s => s.replace(/（[^）]*）/g, "").replace(/甚麼/g, "什麼").replace(/裏/g, "裡").replace(/[\s，。；：、！？「」『』（）─—…,.!?;:]/g, "");
+// A text to look quotations up in: once with what stands in brackets (translators' notes, asides), once without.
+export const hay = t => bare(t) + "|" + bare(t.replace(/[（）]/g, ""));
 const len = s => [...s].length;
 // True if each piece of the quotation (cut at ……) stands in the text, whatever the punctuation.
 export const quoted = (t, all) => t.split(/…+/).map(bare).filter(Boolean).every(x => all.includes(x));
@@ -26,7 +28,7 @@ const DIA = {
 };
 
 export function checkComic(c, id) {
-  const bad = [], say = m => bad.push(m), text = chapterText(id), all = bare(text.join("")), { range } = parseId(id), lo = range ? range[0] : 1, hi = range ? range[1] : text.length;
+  const bad = [], say = m => bad.push(m), text = chapterText(id), all = hay(text.join("")), { range } = parseId(id), lo = range ? range[0] : 1, hi = range ? range[1] : text.length;
   if (c.id !== id) say(`id 是 ${c.id}，應該是 ${id}`);
   if (!KINDS.includes(c.kind)) say("kind 要是：" + KINDS.join("／"));
   const ps = c.panels || [];
@@ -51,7 +53,7 @@ export function checkComic(c, id) {
       if (len(t) > 40) say(at + `${k} 超過 40 字`);
       let where = all;
       const ref = k === "say" ? p.say.ref || p.ref : p.ref;
-      if (ref) { const m = /^([0-9a-z]{3})-(\d+):(\d+)(?:[–-](\d+))?$/.exec(ref); if (!m || !BOOK[m[1]]) { say(at + `ref「${ref}」要寫成 jhn-1:29`); continue; } where = bare(verses(m[1], +m[2]).slice(m[3] - 1, m[4] || m[3]).join("")); }
+      if (ref) { const m = /^([0-9a-z]{3})-(\d+):(\d+)(?:[–-](\d+))?$/.exec(ref); if (!m || !BOOK[m[1]]) { say(at + `ref「${ref}」要寫成 jhn-1:29`); continue; } where = hay(verses(m[1], +m[2]).slice(m[3] - 1, m[4] || m[3]).join("")); }
       if (!quoted(t, where)) say(at + `${k}「${t}」不是和合本原文${ref ? "（" + ref + "）" : ""}`);
     }
     if (p.say && (!p.say.who || !["l", "r"].includes(p.say.at))) say(at + "say 要有 who 和 at（l 或 r）");
