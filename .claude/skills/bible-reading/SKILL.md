@@ -90,9 +90,13 @@ description: Mushding 的睡前讀經計畫專案（bible-reading/）：寫或�
 
 `scripts/flow.mjs` 管整條線：`status`（進度）、`next 8`（接下來哪幾章）、`claim`／`release`（避免兩個 agent 做同一章）、`brief <id>`（一次給齊經文、前一晚、專屬圖、參考連結）、`check <id>`（筆記和漫畫的所有規則）。
 
-主 agent（subagent 自己不能再開 subagent，只能由主 agent 派工）：`next` → `claim` → 每章開一個 subagent（一次 20 個左右）→ 回來後 `check` → 每 20–30 章 `build`、`verify`、commit、push 一次 → 重複。主 agent 不要讀筆記全文，只看 check 的結果，抽查幾章就好。
+主 agent（subagent 自己不能再開 subagent，只能由主 agent 派工）：`wave 29` → 每章開一個 subagent → 等它們做完 → `reap` → `build`、`verify`、commit、push → 重複。
+
+**失敗重做迴圈**：`reap` 檢查這一批每一章，沒過的寫進 `bible-reading/regen.json`（原因、時間、第幾次，進 git），下一次 `wave` 會把它們排在最前面，`brief` 會告訴新的 agent 上次為什麼沒過。agent 根本沒開起來、或看圖發現不合，用 `redo <id> "原因"` 手動退回。同一章失敗超過 3 次標成「卡住」，不再自動重試，由主 agent 親自處理。`failures` 看全部紀錄。主 agent 不要讀筆記全文，只看 check 的結果，抽查幾章就好。
 
 給 subagent 的 prompt：`Read /…/.claude/skills/bible-reading/chapter-brief.md and do exactly that task for ID = <id>.`（規則都在 chapter-brief.md）
+
+**看圖審稿**：做漫畫的 agent 看不到圖，所以推上線以後，每 20 章左右開一個審稿 agent（`toreview 20` 拿代碼，照 `review-brief.md` 做，要有 Claude in Chrome）。看過的記在 `reviewed.json`，不合的當場改或 `redo` 退回。
 
 圖庫的說明來自 `art/parts/*.tsv`，用 `art.mjs merge` 併進 catalog。要看圖：`https://mushding.github.io/bible/art.html`（`#ids=sw/mrk-2-7,to/010` 看指定的幾張）。
 

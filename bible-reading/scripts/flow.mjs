@@ -5,7 +5,14 @@
 //   node scripts/flow.mjs brief gen-1          everything the agent of that chapter needs, in one read
 //   node scripts/flow.mjs check gen-1          the finished files against every rule; must print ok
 //   node scripts/flow.mjs release gen-1        give a claim back
-import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+// The regen loop: nothing that failed is forgotten. regen.json (in git) keeps every failure, its reason and how it ended.
+//   node scripts/flow.mjs wave 30              claims and prints the next chapters: failed ones first, then new ones
+//   node scripts/flow.mjs reap                 after a wave: checks every claimed chapter; ok ones close, bad ones are logged and queued again
+//   node scripts/flow.mjs redo gen-19 "why"    sends a chapter back by hand (an agent that never started, a picture that does not fit)
+//   node scripts/flow.mjs toreview 20          finished chapters that nobody has looked at yet (review-brief.md), in reading order
+//   node scripts/flow.mjs seen gen-1 gen-2     these were looked at with real pictures (reviewed.json, in git)
+//   node scripts/flow.mjs failures             the log: what waits, what was fixed, what is stuck after 3 tries
+import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { BOOKS, BOOK, parseId, refOf } from "./books.mjs";
 import { CATALOG, ART, usage } from "./art.mjs";
 import { checkComic, readComic, chapterText, KINDS, hay, quoted } from "./comic.mjs";
@@ -18,6 +25,14 @@ const done = id => !!note(id) && existsSync(here(`comics/${id}.json`));
 const CLAIMS = here("work/claims.json"), claims = existsSync(CLAIMS) ? JSON.parse(readFileSync(CLAIMS, "utf8")) : {};
 const save = () => { mkdirSync(here("work/"), { recursive: true }); writeFileSync(CLAIMS, JSON.stringify(claims)); };
 const len = s => [...s].length;
+const REGEN = here("regen.json"), regen = existsSync(REGEN) ? JSON.parse(readFileSync(REGEN, "utf8")) : {}, TRIES = 3;
+const SEEN = here("reviewed.json"), seen = existsSync(SEEN) ? JSON.parse(readFileSync(SEEN, "utf8")) : {};
+const saveRegen = () => writeFileSync(REGEN, "{\n" + Object.entries(regen).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n");
+const stamp = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16).replace("T", " "); // Asia/Taipei
+function fail(id, why) { const r = regen[id] ??= { state: "redo", log: [] }; r.log.push({ at: stamp(), why }); if (seen[id]) { delete seen[id]; writeFileSync(SEEN, JSON.stringify(seen, null, 0) + "\n"); } r.since = Date.now(); r.state = r.log.length > TRIES ? "stuck" : "redo"; delete claims[id]; }
+const changed = id => Math.max(...["notes", "comics"].map(d => { const f = here(`${d}/${id}.json`); return existsSync(f) ? statSync(f).mtimeMs : 0; }));
+const queue = () => Object.keys(regen).filter(id => regen[id].state === "redo" && !claims[id]).sort((a, b) => at[a] - at[b]);
+const fresh = () => PLAN.map(p => p.id).filter(id => !done(id) && !claims[id] && !regen[id]);
 
 // The kind of chapter decides how it is drawn. A first guess; the agent may choose another.
 const RANGE = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -51,19 +66,40 @@ function checkNote(n, id) {
   return bad;
 }
 
+function problems(id) {
+  const n = note(id), c = readComic(id), bad = [...(n ? checkNote(n, id) : ["沒有 notes/" + id + ".json"]), ...(c ? checkComic(c, id) : ["沒有 comics/" + id + ".json"])];
+  if (c) { const use = usage(); for (const p of [...(c.panels || []), ...(c.gallery || [])]) if (p.img && use[p.img]?.length > 6) bad.push(`${p.img} 已經用了 ${use[p.img].length} 章，換一張`); }
+  return bad;
+}
+
 const [cmd, ...args] = process.argv.slice(2);
 if (cmd === "status") {
   const n = PLAN.filter(p => done(p.id)).length;
-  console.log(`完成 ${n} / ${PLAN.length} 晚；進行中 ${Object.keys(claims).filter(id => !done(id)).length}；圖庫 ${CATALOG.filter(e => e.d).length} / ${CATALOG.length} 張有說明`);
+  console.log(`完成 ${n} / ${PLAN.length} 晚；進行中 ${Object.keys(claims).filter(id => !done(id)).length}；圖庫 ${CATALOG.filter(e => e.d).length} / ${CATALOG.length} 張有說明；排隊重做 ${queue().length}；看過圖 ${Object.keys(seen).length}；卡住 ${Object.values(regen).filter(r => r.state === "stuck").length}`);
   console.log(BOOKS.map(b => { const ids = PLAN.filter(p => parseId(p.id).book === b.key), k = ids.filter(p => done(p.id)).length; return k ? `${b.name} ${k}/${ids.length}` : null; }).filter(Boolean).join("、"));
 } else if (cmd === "next") console.log(PLAN.filter(p => !done(p.id) && !claims[p.id]).slice(0, +(args[0] || 8)).map(p => p.id).join(" "));
-else if (cmd === "claim") { for (const id of args) { parseId(id); claims[id] = Date.now(); } save(); console.log("claimed " + args.join(" ")); }
+else if (cmd === "toreview") console.log(PLAN.map(p => p.id).filter(id => done(id) && !claims[id] && !seen[id] && regen[id]?.state !== "redo").slice(0, +(args[0] || 20)).join(" "));
+else if (cmd === "seen") { for (const id of args) { parseId(id); seen[id] = stamp().slice(0, 10); } writeFileSync(SEEN, JSON.stringify(seen) + "\n"); console.log("reviewed " + Object.keys(seen).length); }
+else if (cmd === "wave") {
+  const ids = [...queue(), ...fresh()].slice(0, +(args[0] || 20));
+  for (const id of ids) claims[id] = Date.now(); save(); console.log(ids.join(" "));
+} else if (cmd === "reap") {
+  const ids = args.length ? args : Object.keys(claims), good = [], bad = [];
+  for (const id of ids) {
+    const r = regen[id]; let why; try { why = problems(id); } catch (e) { why = ["檔案壞了：" + e.message]; }
+    if (!why.length && r?.state === "redo" && changed(id) < r.since) why = ["重做後檔案沒有變：" + r.log.at(-1).why];
+    if (why.length) { fail(id, why.join("；")); bad.push(id); } else { good.push(id); delete claims[id]; if (r) { r.state = "fixed"; r.fixed = stamp(); delete r.since; } }
+  }
+  save(); saveRegen(); console.log(`ok ${good.length}；要重做 ${bad.length}${bad.map(id => "\n  - " + id + "：" + regen[id].log.at(-1).why.slice(0, 160)).join("")}`);
+} else if (cmd === "redo") { parseId(args[0]); fail(args[0], args.slice(1).join(" ") || "沒有寫原因"); save(); saveRegen(); console.log("queued " + args[0]); }
+else if (cmd === "failures") {
+  for (const [state, t] of [["stuck", "試了 " + TRIES + " 次還不行，要人看"], ["redo", "排隊重做"], ["fixed", "已經修好"]]) { const l = Object.entries(regen).filter(([, r]) => r.state === state); console.log(`${t}：${l.length}${l.map(([id, r]) => `\n  - ${id}（失敗 ${r.log.length} 次）${r.log.at(-1).at} ${r.log.at(-1).why.slice(0, 160)}`).join("")}`); }
+} else if (cmd === "claim") { for (const id of args) { parseId(id); claims[id] = Date.now(); } save(); console.log("claimed " + args.join(" ")); }
 else if (cmd === "release") { for (const id of args) delete claims[id]; save(); console.log("released " + args.join(" ")); }
 else if (cmd === "check") {
   let all = 0;
   for (const id of args) {
-    const n = note(id), c = readComic(id), bad = [...(n ? checkNote(n, id) : ["沒有 notes/" + id + ".json"]), ...(c ? checkComic(c, id) : ["沒有 comics/" + id + ".json"])];
-    if (c) { const use = usage(); for (const p of [...(c.panels || []), ...(c.gallery || [])]) if (p.img && use[p.img]?.length > 6) bad.push(`${p.img} 已經用了 ${use[p.img].length} 章，換一張`); }
+    const bad = problems(id);
     all += bad.length; console.log(id + (bad.length ? "\n  - " + bad.join("\n  - ") : " ok"));
   }
   process.exit(all ? 1 : 0);
@@ -74,7 +110,7 @@ else if (cmd === "check") {
   const say = e => `${e.id}\t${e.o === "p" ? "直" : "橫"}\t焦點${e.pos || "50% 50%"}\t用過${use[e.id]?.length || 0}\t${e.d || e.f}`;
   console.log(`# ${refOf(id)}（${id}）　第 ${p.n} 晚 ${p.date}${p.feast ? "　節期：" + p.feast : ""}
 建議文體：${kind}（可以改；選項 ${KINDS.join("／")}）　範例：comics/${SAMPLE[kind]}.json、notes/mrk-2.json
-筆記：${n ? "已經有 notes/" + id + ".json，讀過就好，只修 check 指出的問題，不要重寫" : "還沒有，要寫 notes/" + id + ".json"}
+${regen[id]?.state === "redo" ? "**這一章上次沒有過：" + regen[id].log.at(-1).why + "。這次一定要處理這一點。**\n" : ""}筆記：${n ? "已經有 notes/" + id + ".json，讀過就好，只修 check 指出的問題，不要重寫" : "還沒有，要寫 notes/" + id + ".json"}
 
 ## 前一晚
 ${prev ? refOf(prev.id) + (pn ? "「" + pn.title + "」" : "（還沒有筆記；不要編它的標題，照經文說就好）") : "這是第一晚"}${before && before.id !== prev?.id ? "\n這卷書上次讀到：" + refOf(before.id) + "（第 " + before.n + " 晚）" + (bn ? "「" + bn.title + "」" : "") : ""}${!before ? "\n這是第一次打開這卷書：前情提要要介紹作者、時代、為什麼寫" : ""}
@@ -88,4 +124,4 @@ ${pics.map(say).join("\n") || "沒有。用 node bible-reading/scripts/art.mjs s
 
 ## 參考
 ${refsFor(id, n?.refs).filter(r => !/搜尋/.test(r.label)).map(r => r.label + " " + r.url).join("\n")}`);
-} else console.log("用法：flow.mjs status|next|claim|release|brief|check");
+} else console.log("用法：flow.mjs status|next|wave|reap|redo|failures|claim|release|brief|check");
