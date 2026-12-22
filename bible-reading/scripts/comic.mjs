@@ -72,7 +72,7 @@ const artFields = e => ({ src: urlOf(e), page: pageOf(e), credit: SOURCES[e.set]
 function cropOf(e) {
   const m = /^(\d+)% (\d+)%$/.exec(e.pos || "");
   if (!m || e.o !== "p") return e.pos;
-  return `${m[1]}% ${Math.round(Math.max(0, Math.min(1, (m[2] / 100 - 0.197) / 0.4375)) * 100)}%`;
+  return `${m[1]}% ${Math.round(Math.max(0, Math.min(1, (m[2] / 100 - 0.3) / 0.4375)) * 100)}%`;
 }
 export function comicForPage(c) {
   const chapter = parseId(c.id), here = chapter.book + "-" + chapter.ch, sets = new Set();
