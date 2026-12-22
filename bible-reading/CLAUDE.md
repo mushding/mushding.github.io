@@ -21,7 +21,7 @@ Mushding 的睡前讀經計畫：整本聖經，每晚一章，從 2026-12-21 �
 |---|---|
 | `scripts/books.mjs` | 66 卷書：代碼、中文名、信望愛站縮寫、章數；id 解析（`psa-23`、`luk-2a`） |
 | `scripts/plan.mjs` | **計畫順序的唯一來源**：`MAIN` 主線、`FEASTS` 節期 → `data/plan.json` |
-| `scripts/text.mjs` | 下載和合本（繁體、神版、公版）→ `source/bible/text/<書>.json` |
+| `scripts/text.mjs` | 下載 1919 年和合本（繁體、神版、公版；來源 open-bibles）→ `source/bible/text/<書>.json` |
 | `scripts/build.mjs` | 產生 `source/bible/` 的 index.html、plan.json、day/<id>.json（一晚一檔）、q.json、art.html 圖庫頁 |
 | `scripts/widget.mjs` | 把計畫順序寫進 `widget/widget.js` 的 PLAN 區塊 |
 | `scripts/verify.mjs` | 推上去之前一定要跑，全部 ok 才能 commit |
@@ -50,7 +50,7 @@ node bible-reading/scripts/verify.mjs   # 每次 commit 之前
 - 漫畫只用圖庫裡有授權的圖（Sweet Publishing 是 CC BY-SA 3.0，其他是公版），頁面會標作者；不用火柴人、不放來路不明的圖。
 - 對話框和引句只用和合本原文，不替聖經人物編話。
 
-- 經文只用和合本（神版）原文，不改字。
+- 經文只用 1919 年和合本（神版，公版）原文，不改字。不要換成「新標點和合本」（有版權；看到泰爾、塞魯士、凱撒利亞就是那一版）。
 - 筆記用繁體中文，用自己的話整理；引用講道或註釋時標明來源，不大段照抄。
 - 筆記裡的節數範圍要正確（verify 會檢查）。
 - `source/bible/` 是產出物，不要手改，改 `bible-reading/` 裡的原始檔再 build。

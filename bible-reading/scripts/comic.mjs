@@ -7,7 +7,7 @@ const site = p => new URL("../../source/bible/" + p, import.meta.url);
 const TEXT = {};
 export const verses = (book, ch) => (TEXT[book] ??= JSON.parse(readFileSync(site("text/" + book + ".json"), "utf8")))[ch - 1] || [];
 export const KINDS = ["故事", "律法", "數字名單", "詩歌", "智慧", "先知", "書信", "異象"];
-export const bare = s => s.replace(/（[^）]*）/g, "").replace(/甚麼/g, "什麼").replace(/裏/g, "裡").replace(/[\s，。；：、！？「」『』（）─—…,.!?;:]/g, "");
+export const bare = s => s.replace(/（[^）]*）/g, "").replace(/甚麼/g, "什麼").replace(/[裏]/g, "裡").replace(/作/g, "做").replace(/麼/g, "嗎").replace(/什嗎/g, "什麼").replace(/[\s，。；：、！？「」『』（）─—…,.!?;:]/g, "");
 // A text to look quotations up in: once with what stands in brackets (translators' notes, asides), once without.
 export const hay = t => bare(t) + "|" + bare(t.replace(/[（）]/g, ""));
 const len = s => [...s].length;
