@@ -2,7 +2,7 @@
 // an array of chapters, each an array of verses. Source: github.com/seven1m/open-bibles, chi-cuv.usfx.xml ("Public Domain").
 // Until 2026-12-23 the text came from scrollmapper's ChiUn, which turned out to be the 1988 新標點和合本 (泰爾, 塞魯士), not a free one.
 // Run: node bible-reading/scripts/text.mjs
-import { writeFileSync, mkdirSync } from "node:fs";
+import { writeFileSync, readFileSync, mkdirSync } from "node:fs";
 import { BOOKS } from "./books.mjs";
 
 const URL_ = "https://raw.githubusercontent.com/seven1m/open-bibles/master/chi-cuv.usfx.xml";
@@ -12,6 +12,7 @@ if (!res.ok) throw new Error("text: HTTP " + res.status);
 const xml = await res.text();
 const books = [...xml.matchAll(/<book id="(\w+)">([\s\S]*?)<\/book>/g)];
 if (books.length !== 66) throw new Error("text: " + books.length + " books");
+const { fix } = JSON.parse(readFileSync(new URL("../data/text-fix.json", import.meta.url), "utf8")); // typos in the download, checked against two other editions
 mkdirSync(site("text/"), { recursive: true });
 const gaps = [];
 BOOKS.forEach((b, i) => {
@@ -24,6 +25,8 @@ BOOKS.forEach((b, i) => {
   if (chapters.length !== b.chapters) throw new Error(`text: ${b.key} has ${chapters.length} chapters`);
   // This file puts John 7:53 at the head of 8:1.
   if (b.key === "jhn") { if (!chapters[6][52]) { chapters[6][52] = "於是各人都回家去了；"; chapters[7][0] = chapters[7][0].replace(/^於是各人都回家去了；?/, ""); } }
+  if (b.key === "1ch" && chapters[20].length === 31) chapters[21].unshift(chapters[20].pop()); // everybody else counts 21:31 as 22:1
+  for (const [k, [from, to]] of Object.entries(fix)) { const m = /^(\w+)-(\d+):(\d+)$/.exec(k); if (m[1] === b.key) chapters[m[2] - 1][m[3] - 1] = chapters[m[2] - 1][m[3] - 1].replaceAll(from, to); }
   writeFileSync(site("text/" + b.key + ".json"), JSON.stringify(chapters));
 });
 console.log("text: 66 books" + (gaps.length ? "; empty: " + gaps.map(g => g.join(":")).join(" ") : ""));
