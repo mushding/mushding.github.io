@@ -22,6 +22,7 @@ window.lay = async id => { location.hash=id; await new Promise(r=>setTimeout(r,2
 
 ## 怎麼改
 - 直接改 `bible-reading/comics/<代碼>.json`：`say.at` 換邊（l／r），或把 `say` 改成 `quote`；`pos` 調整裁切（例如 "50% 20%"）；換圖用 `node bible-reading/scripts/art.mjs search <字> <字>`（可加 `--n 40`）；必要時改寫旁白讓它貼合圖。
+- `check` 會用圖庫的焦點擋 `say`，也擋跟前一晚重複的圖。你親眼看過、確定尖角沒有指錯（或那張圖非用不可），就在那一格加 `"ok": true`。還沒看過圖的不要加。
 - 換圖前先看過新圖：同一個分頁打開 `https://mushding.github.io/bible/art.html?s=1#ids=<圖1>,<圖2>` 截圖比較。
 - 每改一章就跑 `node bible-reading/scripts/flow.mjs check <代碼>`，要印出 ok。
 - 改的是本機檔案，網站要等主 agent 推上去才會變，不用重新看線上版。

@@ -69,6 +69,17 @@ function checkNote(n, id) {
 function problems(id) {
   const n = note(id), c = readComic(id), bad = [...(n ? checkNote(n, id) : ["沒有 notes/" + id + ".json"]), ...(c ? checkComic(c, id) : ["沒有 comics/" + id + ".json"])];
   if (c) { const use = usage(); for (const p of [...(c.panels || []), ...(c.gallery || [])]) if (p.img && use[p.img]?.length > 6) bad.push(`${p.img} 已經用了 ${use[p.img].length} 章，換一張`); }
+  // Rules that the reviewers taught us. They hold until somebody has looked at the picture: `"ok": true` on the panel says so.
+  if (c && !seen[id]) {
+    const pos = Object.fromEntries(CATALOG.map(e => [e.id, e.pos || "50% 50%"])), last = PLAN[at[id] - 1], before = last && readComic(last.id), prev = new Set((before?.panels || []).map(p => p.img).filter(Boolean));
+    (c.panels || []).forEach((p, i) => {
+      if (!p.img || p.ok) return;
+      const x = parseInt(pos[p.img]);
+      if (p.say && x > 34 && x < 66) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在中間（${x}%），對話框尖角會指到旁邊的人，把 say 改成 quote，或換一張說話的人在左邊或右邊的圖`);
+      else if (p.say && p.say.at !== (x <= 34 ? "l" : "r")) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在 ${x}%，say.at 要寫 ${x <= 34 ? "l" : "r"}`);
+      if (prev.has(p.img)) bad.push(`第 ${i + 1} 格：${p.img} 前一晚（${last.id}）用過了，換一張`);
+    });
+  }
   return bad;
 }
 

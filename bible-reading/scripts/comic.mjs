@@ -67,12 +67,19 @@ export function checkComic(c, id) {
 
 const refText = r => { const m = /^([0-9a-z]{3})-(\d+):(.+)$/.exec(r); return BOOK[m[1]].name + " " + m[2] + ":" + m[3]; };
 const artFields = e => ({ src: urlOf(e), page: pageOf(e), credit: SOURCES[e.set].credit, license: SOURCES[e.set].license });
+// The catalogue says where the main face is. A panel is 4:3, so an upright picture shows only about 56% of its height:
+// turn "the face is at f" into the object-position that puts the face a third of the way down the panel.
+function cropOf(e) {
+  const m = /^(\d+)% (\d+)%$/.exec(e.pos || "");
+  if (!m || e.o !== "p") return e.pos;
+  return `${m[1]}% ${Math.round(Math.max(0, Math.min(1, (m[2] / 100 - 0.197) / 0.4375)) * 100)}%`;
+}
 export function comicForPage(c) {
   const chapter = parseId(c.id), here = chapter.book + "-" + chapter.ch, sets = new Set();
   const panels = c.panels.map(p => {
     if (p.dia) return { dia: p.dia, v: p.v, cap: p.cap, wide: p.wide };
     const e = ART[p.img]; sets.add(e.set);
-    return { src: urlOf(e), alt: e.d || p.cap, v: p.v, cap: p.cap, say: p.say, quote: p.quote, refText: p.ref ? refText(p.ref) : undefined, pos: p.pos || e.pos, from: e.ref && e.ref !== here && existsRef(e.ref) ? refOf(e.ref) : undefined };
+    return { src: urlOf(e), alt: e.d || p.cap, v: p.v, cap: p.cap, say: p.say, quote: p.quote, refText: p.ref ? refText(p.ref) : undefined, pos: p.pos || cropOf(e), from: e.ref && e.ref !== here && existsRef(e.ref) ? refOf(e.ref) : undefined };
   });
   return { panels, credits: [...sets].map(s => ({ credit: SOURCES[s].credit, license: SOURCES[s].license, licenseUrl: SOURCES[s].licenseUrl })) };
 }
