@@ -55,6 +55,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       if (!e || !/^[橫直]$/.test(o) || !/^\d+% \d+%$/.test(pos) || !d) { bad.push(f + ": " + l.slice(0, 60)); continue; }
       e.d = d; if (o === "直") e.o = "p"; else delete e.o; if (pos !== "50% 50%") e.pos = pos; else delete e.pos; if (ref && !e.ref) e.ref = ref; n++;
     }
+    for (const [id, ref] of Object.entries(JSON.parse(readFileSync(here("art/fix.json"), "utf8")))) if (ART[id]) ART[id].ref = ref;
     writeFileSync(here("art/catalog.json"), "[\n" + CATALOG.map(e => JSON.stringify(e)).join(",\n") + "\n]\n");
     console.log(`merge: ${n} 行，${CATALOG.filter(e => e.d).length} / ${CATALOG.length} 張有說明` + (bad.length ? "\n壞掉的行：\n" + bad.slice(0, 20).join("\n") : ""));
   } else console.log("用法：art.mjs search|chapter|show|used|merge …");
