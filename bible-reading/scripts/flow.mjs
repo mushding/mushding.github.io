@@ -12,7 +12,7 @@
 //   node scripts/flow.mjs toreview 20          finished chapters that nobody has looked at yet (review-brief.md), in reading order
 //   node scripts/flow.mjs seen gen-1 gen-2     these were looked at with real pictures (reviewed.json, in git)
 //   node scripts/flow.mjs failures             the log: what waits, what was fixed, what is stuck after 3 tries
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { BOOKS, BOOK, parseId, refOf } from "./books.mjs";
 import { CATALOG, ART, usage, sameAs, BAN } from "./art.mjs";
 import { checkComic, readComic, chapterText, KINDS, hay, quoted } from "./comic.mjs";
@@ -51,6 +51,7 @@ export function kindOf(id) {
 }
 const SAMPLE = { 故事: "mrk-2", 律法: "lev-1", 數字名單: "num-2", 詩歌: "psa-42", 智慧: "psa-42", 先知: "hag-1", 書信: "rom-4", 異象: "hag-1" };
 
+let QS; // every night and its question
 function checkNote(n, id) {
   const bad = [], verses = chapterText(id), { range } = parseId(id), lo = range ? range[0] : 1, hi = range ? range[1] : verses.length;
   if (n.id !== id) bad.push("notes id 不對");
@@ -58,6 +59,8 @@ function checkNote(n, id) {
   if (!Array.isArray(n.key) || n.key.length < 2 || n.key.length > 4) bad.push("notes key 要 2–4 段");
   for (const k of n.key || []) { const m = /^(\d+)(?:[–-](\d+))?\s*節：/.exec(k); if (!m) bad.push(`notes key 要用「a–b 節：」開頭：${k.slice(0, 12)}`); else if (+m[1] < lo || +(m[2] || m[1]) > hi) bad.push(`notes key 節數超出 ${lo}–${hi}`); if (len(k) > 190) bad.push("notes key 一段最多 190 字"); }
   if (!Array.isArray(n.r) || n.r.length < 1 || n.r.length > 3) bad.push("notes r 要 1–3 題");
+  const twin = (QS ??= readdirSync(here("notes")).filter(f => f.endsWith(".json")).map(f => { try { const x = JSON.parse(readFileSync(here("notes/" + f), "utf8")); return [x.id, x.q]; } catch { return []; } })).find(([k, q]) => k !== id && q === n.q);
+  if (twin) bad.push(`notes q 跟 ${twin[0]} 一模一樣，是通用句；改成只有這一章才問得出來的問題（順便看 pre 有沒有從上一晚接起、r 和 refs 夠不夠具體）`);
   if (!Array.isArray(n.refs)) bad.push("notes 要有 refs（可以是空的 []）");
   for (const x of n.refs || []) if (!x.label || !/^https:\/\//.test(x.url || "")) bad.push("notes refs 要有 label 和 https 網址");
   // Words in 「」 inside the key points are read as Scripture: they must be in the chapter, or carry a reference after them.
@@ -70,7 +73,7 @@ function problems(id, back = false) {
   const n = note(id), c = readComic(id), bad = [...(n ? checkNote(n, id) : ["沒有 notes/" + id + ".json"]), ...(c ? checkComic(c, id) : ["沒有 comics/" + id + ".json"])];
   if (c) { const use = usage(); for (const p of [...(c.panels || []), ...(c.gallery || [])]) if (p.img && use[p.img]?.length > 6) bad.push(`${p.img} 已經用了 ${use[p.img].length} 章，換一張`); }
   for (const p of [...(c?.panels || []), ...(c?.gallery || [])]) if (BAN[p.img]) bad.push(`${p.img} 不能用（${BAN[p.img]}），換一張`);
-  const NAMES = { 西奈: "西乃", 泰爾: "推羅", 塞魯士: "古列", 約旦: "約但", 凱撒利亞: "該撒利亞", 大馬士革: "大馬色" }, words = JSON.stringify([n && { ...n, refs: [] }, c]);
+  const NAMES = { 西奈: "西乃", 泰爾: "推羅", 塞魯士: "古列", 約旦: "約但", 凱撒利亞: "該撒利亞", 大馬士革: "大馬色", 亞細亞: "亞西亞" }, words = JSON.stringify([n && { ...n, refs: [] }, c]);
   for (const [a, b] of Object.entries(NAMES)) if (words.includes(a)) bad.push(`「${a}」要照 1919 和合本寫「${b}」`);
   // Rules that the reviewers taught us. They hold until somebody has looked at the picture: `"ok": true` on the panel says so.
   if (c && !seen[id]) {
