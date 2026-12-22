@@ -79,6 +79,7 @@ function problems(id, back = false) {
     (c.panels || []).forEach((p, i) => {
       if (/[：:]\s*$/.test(p.cap || "")) bad.push(`第 ${i + 1} 格：旁白用「：」收尾會懸空（引句在旁白上面），改寫結尾`);
       if (!p.img || p.ok) return;
+      if (/^(耶和華|神|主)$/.test(p.say?.who || "") && /老人|白鬍|白髮|老者/.test(ART[p.img]?.d || "")) bad.push(`第 ${i + 1} 格：圖裡有白鬍子老人，「${p.say.who}」的對話框會像把神畫成老人，改用 quote`);
       if ((ART[p.img]?.d || "").includes("長條圖")) bad.push(`第 ${i + 1} 格：${p.img} 是長條圖，裁成格子會糊，換一張`);
       const x = parseInt(pos[p.img]);
       if (p.say && p.say.at !== "c" && x > 34 && x < 66) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在中間（${x}%），尖角會指到旁邊的人，say.at 改成 "c"（沒有尖角，只有名字）`);
