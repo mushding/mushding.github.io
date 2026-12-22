@@ -45,6 +45,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (hit.length > max) console.log(`… 另外還有 ${hit.length - max} 張，加字縮小範圍或用 --n`);
   } else if (cmd === "chapter") console.log(CATALOG.filter(e => e.ref === words[0]).map(e => line(e, use)).join("\n") || "這一章沒有專屬的圖");
   else if (cmd === "show") for (const w of words) console.log(ART[w] ? line(ART[w], use) + "\n  " + pageOf(ART[w]) : w + " 不存在");
+  else if (cmd === "list") console.log(CATALOG.filter(e => e.set === opt.set).slice(+(opt.from || 0)).slice(0, +(opt.n || 24)).map(e => `${e.id}\t${e.ref || "-"}\t${e.f.replace(/ • .*| \(Bible Illus.*|Brooklyn Museum - | - James Tissot.*|Schnorr von .*1860 /g, "").slice(0, 110)}`).join("\n"));
   else if (cmd === "used") console.log(Object.entries(use).sort((a, b) => b[1].length - a[1].length).slice(0, max).map(([k, v]) => v.length + "\t" + k + "\t" + v.join(",")).join("\n"));
   else if (cmd === "merge") {
     let n = 0; const bad = [];

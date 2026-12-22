@@ -74,7 +74,7 @@ else if (cmd === "check") {
   const say = e => `${e.id}\t${e.o === "p" ? "直" : "橫"}\t用過${use[e.id]?.length || 0}\t${e.d || e.f}`;
   console.log(`# ${refOf(id)}（${id}）　第 ${p.n} 晚 ${p.date}${p.feast ? "　節期：" + p.feast : ""}
 建議文體：${kind}（可以改；選項 ${KINDS.join("／")}）　範例：comics/${SAMPLE[kind]}.json、notes/mrk-2.json
-筆記：${n ? "已經有 notes/" + id + ".json，讀過就好，不要重寫" : "還沒有，要寫 notes/" + id + ".json"}
+筆記：${n ? "已經有 notes/" + id + ".json，讀過就好，只修 check 指出的問題，不要重寫" : "還沒有，要寫 notes/" + id + ".json"}
 
 ## 前一晚
 ${prev ? refOf(prev.id) + (pn ? "「" + pn.title + "」" : "（還沒有筆記；不要編它的標題，照經文說就好）") : "這是第一晚"}${before && before.id !== prev?.id ? "\n這卷書上次讀到：" + refOf(before.id) + "（第 " + before.n + " 晚）" + (bn ? "「" + bn.title + "」" : "") : ""}${!before ? "\n這是第一次打開這卷書：前情提要要介紹作者、時代、為什麼寫" : ""}
