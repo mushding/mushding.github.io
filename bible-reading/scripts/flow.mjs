@@ -79,6 +79,7 @@ function problems(id, back = false) {
     (c.panels || []).forEach((p, i) => {
       if (/[：:]\s*$/.test(p.cap || "")) bad.push(`第 ${i + 1} 格：旁白用「：」收尾會懸空（引句在旁白上面），改寫結尾`);
       if (!p.img || p.ok) return;
+      if ((ART[p.img]?.d || "").includes("長條圖")) bad.push(`第 ${i + 1} 格：${p.img} 是長條圖，裁成格子會糊，換一張`);
       const x = parseInt(pos[p.img]);
       if (p.say && x > 34 && x < 66) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在中間（${x}%），對話框尖角會指到旁邊的人，把 say 改成 quote，或換一張說話的人在左邊或右邊的圖`);
       else if (p.say && p.say.at !== (x <= 34 ? "l" : "r")) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在 ${x}%，say.at 要寫 ${x <= 34 ? "l" : "r"}`);
