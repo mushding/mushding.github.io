@@ -90,9 +90,9 @@ description: Mushding 的睡前讀經計畫專案（bible-reading/）：寫或�
 
 `scripts/flow.mjs` 管整條線：`status`（進度）、`next 8`（接下來哪幾章）、`claim`／`release`（避免兩個 agent 做同一章）、`brief <id>`（一次給齊經文、前一晚、專屬圖、參考連結）、`check <id>`（筆記和漫畫的所有規則）。
 
-主 agent：`next` → `claim` → 每章開一個 subagent（同時 6–8 個）→ 回來後 `check` → 每 20–30 章 `build`、`verify`、commit、push 一次 → 重複。主 agent 不要讀筆記全文，只看 check 的結果，抽查幾章就好。
+主 agent（subagent 自己不能再開 subagent，只能由主 agent 派工）：`next` → `claim` → 每章開一個 subagent（一次 20 個左右）→ 回來後 `check` → 每 20–30 章 `build`、`verify`、commit、push 一次 → 重複。主 agent 不要讀筆記全文，只看 check 的結果，抽查幾章就好。
 
-給 subagent 的話：「照 .claude/skills/bible-reading/SKILL.md 的 1、2、2b 做 `<id>`。先跑 `node bible-reading/scripts/flow.mjs brief <id>`。只寫 notes/<id>.json 和 comics/<id>.json，其他檔案不要動，不要 git。做到 `flow.mjs check <id>` 印出 ok。回報一句話。」
+給 subagent 的 prompt：`Read /…/.claude/skills/bible-reading/chapter-brief.md and do exactly that task for ID = <id>.`（規則都在 chapter-brief.md）
 
 圖庫的說明來自 `art/parts/*.tsv`，用 `art.mjs merge` 併進 catalog。要看圖：`https://mushding.github.io/bible/art.html`（`#ids=sw/mrk-2-7,to/010` 看指定的幾張）。
 
