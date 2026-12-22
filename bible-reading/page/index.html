@@ -50,6 +50,8 @@ h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
 .say b{display:block;font-size:12px;font-weight:700;color:#5a5e68}
 .say::before{content:"";position:absolute;top:-11px;left:26px;width:16px;height:16px;background:#fff;border:solid #17181c;border-width:2.5px 0 0 2.5px;transform:rotate(45deg) skew(12deg,12deg)}
 .say.r::before{left:auto;right:26px}
+.say.c{align-self:center}
+.say.c::before{display:none}
 .panel figcaption{padding:10px 14px 12px;font-size:16.5px;line-height:1.65}
 .panel figcaption small{color:var(--soft);font-size:13px;margin-inline-end:6px;white-space:nowrap}
 .panel .src{margin-top:auto;padding:0 14px 8px;font-size:12px;color:var(--soft)}
@@ -200,7 +202,7 @@ const DIA = {
 const quote = p => p.quote ? '<div class="quote">「' + esc(p.quote) + "」" + (p.refText ? "<small>" + esc(p.refText) + "</small>" : "") + "</div>" : "";
 const panel = p => p.dia
   ? '<figure class="panel' + (p.wide ? " wide" : "") + '"><div class="dia"><h3>' + esc(p.dia.title) + "</h3>" + DIA[p.dia.type](p.dia) + "</div><figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption></figure>"
-  : '<figure class="panel"><div class="pic"><img loading="lazy" decoding="async" src="' + esc(p.src) + '" alt="' + esc(p.alt || p.cap) + '"' + (p.pos ? ' style="object-position:' + esc(p.pos) + '"' : "") + "></div>" + (p.say ? '<div class="say' + (p.say.at === "r" ? " r" : "") + '"><b>' + esc(p.say.who) + "</b>" + esc(p.say.t) + "</div>" : "") + quote(p) + "<figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption>" + (p.from ? '<div class="src">借用 ' + esc(p.from) + " 的圖</div>" : "") + "</figure>";
+  : '<figure class="panel"><div class="pic"><img loading="lazy" decoding="async" src="' + esc(p.src) + '" alt="' + esc(p.alt || p.cap) + '"' + (p.pos ? ' style="object-position:' + esc(p.pos) + '"' : "") + "></div>" + (p.say ? '<div class="say' + (p.say.at === "r" ? " r" : p.say.at === "c" ? " c" : "") + '"><b>' + esc(p.say.who) + "</b>" + esc(p.say.t) + "</div>" : "") + quote(p) + "<figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption>" + (p.from ? '<div class="src">借用 ' + esc(p.from) + " 的圖</div>" : "") + "</figure>";
 
 async function show(i) {
   const c = PLAN[i], b = BOOKS[c.book], day = await dayOf(c), n = day.note;

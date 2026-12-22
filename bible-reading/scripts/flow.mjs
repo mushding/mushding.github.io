@@ -81,8 +81,8 @@ function problems(id, back = false) {
       if (!p.img || p.ok) return;
       if ((ART[p.img]?.d || "").includes("長條圖")) bad.push(`第 ${i + 1} 格：${p.img} 是長條圖，裁成格子會糊，換一張`);
       const x = parseInt(pos[p.img]);
-      if (p.say && x > 34 && x < 66) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在中間（${x}%），對話框尖角會指到旁邊的人，把 say 改成 quote，或換一張說話的人在左邊或右邊的圖`);
-      else if (p.say && p.say.at !== (x <= 34 ? "l" : "r")) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在 ${x}%，say.at 要寫 ${x <= 34 ? "l" : "r"}`);
+      if (p.say && p.say.at !== "c" && x > 34 && x < 66) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在中間（${x}%），尖角會指到旁邊的人，say.at 改成 "c"（沒有尖角，只有名字）`);
+      else if (p.say && p.say.at !== "c" && p.say.at !== (x <= 34 ? "l" : "r")) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在 ${x}%，say.at 要寫 ${x <= 34 ? "l" : "r"}`);
       const q = near[sameAs(p.img)]; if (q) bad.push(`第 ${i + 1} 格：${p.img} 在相近的晚上（${q}）用過了，換一張`);
     });
   }
@@ -90,6 +90,15 @@ function problems(id, back = false) {
 }
 
 const [cmd, ...args] = process.argv.slice(2);
+if (cmd === "speech") { // every quotation that is set as a heading, with its picture: which of them does somebody in the picture say?
+  for (const id of args) (readComic(id)?.panels || []).forEach((p, i) => { if (p.quote && p.img) console.log(`${id}#${i + 1}\t「${p.quote}」${p.ref ? "（" + p.ref + "）" : ""}\t旁白：${p.cap}\t圖：${ART[p.img]?.d}`); });
+  process.exit(0);
+}
+if (cmd === "speak") { // speak map.json: {"exo-5#2": "法老"} turns those headings into speech bubbles with a name
+  const map = JSON.parse(readFileSync(args[0], "utf8")); let n = 0;
+  for (const [k, who] of Object.entries(map)) { const [id, no] = k.split("#"), f = here(`comics/${id}.json`), c = readComic(id), p = c?.panels[no - 1]; if (!p?.quote || !p.img || p.say || !who || len(who) > 8) { console.log("skip " + k); continue; } p.say = { who, t: p.quote, at: "c" }; delete p.quote; writeFileSync(f, "{\n" + Object.entries(c).map(([a, v]) => Array.isArray(v) && v.length ? `  ${JSON.stringify(a)}: [\n${v.map(x => "    " + JSON.stringify(x)).join(",\n")}\n  ]` : `  ${JSON.stringify(a)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n"); n++; }
+  console.log(n + " bubbles"); process.exit(0);
+}
 if (cmd === "status") {
   const n = PLAN.filter(p => done(p.id)).length;
   console.log(`完成 ${n} / ${PLAN.length} 晚；進行中 ${Object.keys(claims).filter(id => !done(id)).length}；圖庫 ${CATALOG.filter(e => e.d).length} / ${CATALOG.length} 張有說明；排隊重做 ${queue().length}；看過圖 ${Object.keys(seen).length}；卡住 ${Object.values(regen).filter(r => r.state === "stuck").length}`);

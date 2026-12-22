@@ -56,7 +56,7 @@ export function checkComic(c, id) {
       if (ref) { const m = /^([0-9a-z]{3})-(\d+):(\d+)(?:[–-](\d+))?$/.exec(ref); if (!m || !BOOK[m[1]]) { say(at + `ref「${ref}」要寫成 jhn-1:29`); continue; } where = hay(verses(m[1], +m[2]).slice(m[3] - 1, m[4] || m[3]).join("")); }
       if (!quoted(t, where)) say(at + `${k}「${t}」不是和合本原文${ref ? "（" + ref + "）" : ""}`);
     }
-    if (p.say && (!p.say.who || !["l", "r"].includes(p.say.at))) say(at + "say 要有 who 和 at（l 或 r）");
+    if (p.say && (!p.say.who || !["l", "r", "c"].includes(p.say.at))) say(at + "say 要有 who 和 at（l、r 或 c）");
     if (p.say && p.quote) say(at + "say 和 quote 只能有一個");
   });
   if (words < 2) say("至少 2 格要引用經文（say 或 quote）");
