@@ -2,7 +2,7 @@
 
 主 agent 會給你一串章節代碼。你自己不寫內容，只派工和檢查。工作目錄 `/home/claude/mushding.github.io`。
 
-1. `node bible-reading/scripts/flow.mjs claim <全部代碼>`。
+1. 章節已經由主 agent claim 好了，不用再 claim。
 2. 每一章開一個 subagent（`Agent` 工具，`subagent_type` 用 `general-purpose`），prompt 一字不改就是：
    `Read /home/claude/mushding.github.io/.claude/skills/bible-reading/chapter-brief.md and do exactly that task for ID = <代碼>.`
    同時最多 6 個在跑；一個回來就補下一個，照代碼的順序派，直到全部派完。
