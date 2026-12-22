@@ -59,7 +59,7 @@ for (const f of readdirSync(here("notes")).filter(f => f.endsWith(".json"))) {
   // Verse numbers named in key points must exist in the chapter (or the split range).
   const { book, ch, range } = parseId(n.id), count = text[book]?.[ch - 1]?.length ?? 0;
   const [lo, hi] = range || [1, count];
-  for (const k of n.key) for (const m of k.matchAll(/(\d+)[–-](\d+)\s*節/g)) if (+m[1] < lo || +m[2] > hi || +m[1] > +m[2]) fail(`${f}: verses ${m[1]}–${m[2]} outside ${lo}–${hi}`);
+  for (const k of n.key) for (const m of k.matchAll(/(?<![:：\d章篇])(?<![章篇]\s)(\d+)[–-](\d+)\s*節/g)) if (+m[1] < lo || +m[2] > hi || +m[1] > +m[2]) fail(`${f}: verses ${m[1]}–${m[2]} outside ${lo}–${hi}`);
 }
 
 // SITE
