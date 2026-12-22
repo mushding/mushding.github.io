@@ -17,6 +17,8 @@ export const ART = Object.fromEntries(CATALOG.map(e => [e.id, e]));
 // The same drawing sometimes hangs in the library under two names. art/same.json: name → the first name (found by comparing the pictures themselves).
 const SAME = existsSync(here("art/same.json")) ? JSON.parse(readFileSync(here("art/same.json"), "utf8")) : {};
 export const sameAs = id => SAME[id] || id;
+// Pictures that must not be used (broken, or God drawn as a man). art/ban.json: id → why. Searches leave them out, flow.mjs refuses them.
+export const BAN = existsSync(here("art/ban.json")) ? JSON.parse(readFileSync(here("art/ban.json"), "utf8")) : {};
 
 // Commons keeps a file under the first letters of the md5 of its name. Small originals are linked as they are.
 export function urlOf(e, width = 960) {
@@ -43,11 +45,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   for (let i = 0; i < rest.length; i++) rest[i].startsWith("--") ? (opt[rest[i].slice(2)] = rest[++i]) : words.push(rest[i]);
   const use = usage(), max = +(opt.n || 30);
   if (cmd === "search") {
-    const hit = CATALOG.filter(e => !opt.set || e.set === opt.set).map(e => ({ e, s: words.reduce((a, w) => a + ((e.d || "").includes(w) ? 2 : 0) + ((e.ref || "").startsWith(w) ? 2 : 0) + (e.f.includes(w) ? 1 : 0), 0) })).filter(x => x.s > 0);
+    const hit = CATALOG.filter(e => !BAN[e.id]).filter(e => !opt.set || e.set === opt.set).map(e => ({ e, s: words.reduce((a, w) => a + ((e.d || "").includes(w) ? 2 : 0) + ((e.ref || "").startsWith(w) ? 2 : 0) + (e.f.includes(w) ? 1 : 0), 0) })).filter(x => x.s > 0);
     hit.sort((a, b) => b.s - a.s || (use[a.e.id]?.length || 0) - (use[b.e.id]?.length || 0));
     console.log(hit.slice(0, max).map(x => line(x.e, use)).join("\n") || "沒有符合的圖");
     if (hit.length > max) console.log(`… 另外還有 ${hit.length - max} 張，加字縮小範圍或用 --n`);
-  } else if (cmd === "chapter") console.log(CATALOG.filter(e => e.ref === words[0]).map(e => line(e, use)).join("\n") || "這一章沒有專屬的圖");
+  } else if (cmd === "chapter") console.log(CATALOG.filter(e => e.ref === words[0] && !BAN[e.id]).map(e => line(e, use)).join("\n") || "這一章沒有專屬的圖");
   else if (cmd === "show") for (const w of words) console.log(ART[w] ? line(ART[w], use) + "\n  " + pageOf(ART[w]) : w + " 不存在");
   else if (cmd === "list") console.log(CATALOG.filter(e => e.set === opt.set).slice(+(opt.from || 0)).slice(0, +(opt.n || 24)).map(e => `${e.id}\t${e.ref || "-"}\t${e.f.replace(/ • .*| \(Bible Illus.*|Brooklyn Museum - | - James Tissot.*|Schnorr von .*1860 /g, "").slice(0, 110)}`).join("\n"));
   else if (cmd === "used") console.log(Object.entries(use).sort((a, b) => b[1].length - a[1].length).slice(0, max).map(([k, v]) => v.length + "\t" + k + "\t" + v.join(",")).join("\n"));

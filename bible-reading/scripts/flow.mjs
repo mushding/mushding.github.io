@@ -14,7 +14,7 @@
 //   node scripts/flow.mjs failures             the log: what waits, what was fixed, what is stuck after 3 tries
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { BOOKS, BOOK, parseId, refOf } from "./books.mjs";
-import { CATALOG, ART, usage, sameAs } from "./art.mjs";
+import { CATALOG, ART, usage, sameAs, BAN } from "./art.mjs";
 import { checkComic, readComic, chapterText, KINDS, hay, quoted } from "./comic.mjs";
 import { refsFor } from "./refs.mjs";
 
@@ -69,6 +69,7 @@ function checkNote(n, id) {
 function problems(id, back = false) {
   const n = note(id), c = readComic(id), bad = [...(n ? checkNote(n, id) : ["沒有 notes/" + id + ".json"]), ...(c ? checkComic(c, id) : ["沒有 comics/" + id + ".json"])];
   if (c) { const use = usage(); for (const p of [...(c.panels || []), ...(c.gallery || [])]) if (p.img && use[p.img]?.length > 6) bad.push(`${p.img} 已經用了 ${use[p.img].length} 章，換一張`); }
+  for (const p of [...(c?.panels || []), ...(c?.gallery || [])]) if (BAN[p.img]) bad.push(`${p.img} 不能用（${BAN[p.img]}），換一張`);
   const NAMES = { 西奈: "西乃", 泰爾: "推羅", 塞魯士: "古列", 約旦: "約但", 凱撒利亞: "該撒利亞", 大馬士革: "大馬色" }, words = JSON.stringify([n && { ...n, refs: [] }, c]);
   for (const [a, b] of Object.entries(NAMES)) if (words.includes(a)) bad.push(`「${a}」要照 1919 和合本寫「${b}」`);
   // Rules that the reviewers taught us. They hold until somebody has looked at the picture: `"ok": true` on the panel says so.
@@ -79,7 +80,7 @@ function problems(id, back = false) {
     (c.panels || []).forEach((p, i) => {
       if (/[：:]\s*$/.test(p.cap || "")) bad.push(`第 ${i + 1} 格：旁白用「：」收尾會懸空（引句在旁白上面），改寫結尾`);
       if (!p.img || p.ok) return;
-      if (/^(耶和華|神|主)$/.test(p.say?.who || "") && /老人|白鬍|白髮|老者/.test(ART[p.img]?.d || "")) bad.push(`第 ${i + 1} 格：圖裡有白鬍子老人，「${p.say.who}」的對話框會像把神畫成老人，改用 quote`);
+      if (/^(耶和華|神|主)$/.test(p.say?.who || "") && (/老人|白鬍|白髮|老者/.test(ART[p.img]?.d || "") || (/撒母耳/.test(ART[p.img]?.d || "") && /^1sa-(?:[89]|1\d)$/.test(ART[p.img]?.ref || "")))) bad.push(`第 ${i + 1} 格：圖裡有白鬍子老人，「${p.say.who}」的對話框會像把神畫成老人，改用 quote`);
       if ((ART[p.img]?.d || "").includes("長條圖")) bad.push(`第 ${i + 1} 格：${p.img} 是長條圖，裁成格子會糊，換一張`);
       const x = parseInt(pos[p.img]);
       if (p.say && p.say.at !== "c" && x > 34 && x < 66) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在中間（${x}%），尖角會指到旁邊的人，say.at 改成 "c"（沒有尖角，只有名字）`);
