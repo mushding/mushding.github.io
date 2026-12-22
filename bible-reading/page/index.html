@@ -114,6 +114,7 @@ h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
 .nav .next{text-align:end}
 .nav .off{visibility:hidden}
 .note{color:var(--soft);font-size:13px;margin-top:28px}
+.dia .unit{margin:2px 0 0;text-align:center;font-size:12px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -184,7 +185,7 @@ function sizeSvg(d) {
   let x = Math.max(gap, (SIZE_W - total(k)) / 2), out = "";
   if (man) { const h = man * k, w = h * .3, cx = x + man * .45 * k / 2; out += '<g fill="var(--soft)" opacity=".55"><circle cx="' + cx + '" cy="' + (base - h * .91) + '" r="' + h * .085 + '"/><path d="M' + (cx - w / 2) + " " + base + "L" + (cx - w * .38) + " " + (base - h * .72) + "Q" + cx + " " + (base - h * .88) + " " + (cx + w * .38) + " " + (base - h * .72) + "L" + (cx + w / 2) + " " + base + 'Z"/></g>'; x += man * .45 * k + gap; }
   items.forEach((it, i) => { const w = it.l * k, h = it.h * k, s = Math.max(w, need[i]), m = x + s / 2; out += '<rect x="' + (m - w / 2) + '" y="' + (base - h) + '" width="' + w + '" height="' + h + '" rx="2" fill="var(--panel)" stroke="var(--deep)" stroke-width="2"/><text x="' + m + '" y="' + (base - h - 7) + '" text-anchor="middle" font-size="13" font-weight="700">' + esc(it.name) + '</text><text x="' + m + '" y="' + (base + 17) + '" text-anchor="middle" font-size="12">' + l1(it) + '</text><text x="' + m + '" y="' + (base + 33) + '" text-anchor="middle" font-size="12">高 ' + it.h + "</text>"; x += s + gap; });
-  return '<svg viewBox="0 0 ' + SIZE_W + " " + (base + 40) + '" role="img" aria-label="' + esc(d.title) + '"><line x1="0" x2="' + SIZE_W + '" y1="' + base + '" y2="' + base + '" stroke="var(--line)" stroke-width="2"/>' + out + "</svg>";
+  return '<svg viewBox="0 0 ' + SIZE_W + " " + (base + 40) + '" role="img" aria-label="' + esc(d.title) + '"><line x1="0" x2="' + SIZE_W + '" y1="' + base + '" y2="' + base + '" stroke="var(--line)" stroke-width="2"/>' + out + '</svg><p class="unit">單位：' + esc(d.unit || "肘（約 45 公分，手肘到指尖）") + "</p>";
 }
 const DIA = {
   table: d => "<table><tr>" + d.cols.map(x => "<th>" + esc(x) + "</th>").join("") + "</tr>" + d.rows.map(r => "<tr>" + r.map((x, i) => i ? "<td>" + esc(x) + "</td>" : "<th>" + esc(x) + "</th>").join("") + "</tr>").join("") + "</table>",

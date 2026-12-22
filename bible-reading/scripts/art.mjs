@@ -14,6 +14,10 @@ export const CATALOG = existsSync(here("art/catalog.json")) ? JSON.parse(readFil
 export const SOURCES = JSON.parse(readFileSync(here("art/sources.json"), "utf8"));
 export const ART = Object.fromEntries(CATALOG.map(e => [e.id, e]));
 
+// The same drawing sometimes hangs in the library under two names. art/same.json: name → the first name (found by comparing the pictures themselves).
+const SAME = existsSync(here("art/same.json")) ? JSON.parse(readFileSync(here("art/same.json"), "utf8")) : {};
+export const sameAs = id => SAME[id] || id;
+
 // Commons keeps a file under the first letters of the md5 of its name. Small originals are linked as they are.
 export function urlOf(e, width = 960) {
   const name = e.f.replace(/ /g, "_"), h = createHash("md5").update(name).digest("hex"), dir = h[0] + "/" + h.slice(0, 2) + "/";

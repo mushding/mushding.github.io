@@ -14,7 +14,7 @@
 //   node scripts/flow.mjs failures             the log: what waits, what was fixed, what is stuck after 3 tries
 import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { BOOKS, BOOK, parseId, refOf } from "./books.mjs";
-import { CATALOG, ART, usage } from "./art.mjs";
+import { CATALOG, ART, usage, sameAs } from "./art.mjs";
 import { checkComic, readComic, chapterText, KINDS, hay, quoted } from "./comic.mjs";
 import { refsFor } from "./refs.mjs";
 
@@ -66,21 +66,23 @@ function checkNote(n, id) {
   return bad;
 }
 
-function problems(id) {
+function problems(id, back = false) {
   const n = note(id), c = readComic(id), bad = [...(n ? checkNote(n, id) : ["沒有 notes/" + id + ".json"]), ...(c ? checkComic(c, id) : ["沒有 comics/" + id + ".json"])];
   if (c) { const use = usage(); for (const p of [...(c.panels || []), ...(c.gallery || [])]) if (p.img && use[p.img]?.length > 6) bad.push(`${p.img} 已經用了 ${use[p.img].length} 章，換一張`); }
   const NAMES = { 西奈: "西乃", 泰爾: "推羅", 塞魯士: "古列", 約旦: "約但", 凱撒利亞: "該撒利亞", 大馬士革: "大馬色" }, words = JSON.stringify([n && { ...n, refs: [] }, c]);
   for (const [a, b] of Object.entries(NAMES)) if (words.includes(a)) bad.push(`「${a}」要照 1919 和合本寫「${b}」`);
   // Rules that the reviewers taught us. They hold until somebody has looked at the picture: `"ok": true` on the panel says so.
   if (c && !seen[id]) {
-    const pos = Object.fromEntries(CATALOG.map(e => [e.id, e.pos || "50% 50%"])), last = PLAN[at[id] - 1], before = last && readComic(last.id), prev = new Set((before?.panels || []).map(p => p.img).filter(Boolean));
+    const pos = Object.fromEntries(CATALOG.map(e => [e.id, e.pos || "50% 50%"])), near = {};
+    // Five nights back; and five nights on as well while an agent works, because its neighbours are being drawn at the same moment.
+    for (let d = 1; d <= 5; d++) for (const o of back ? [-d] : [-d, d]) { const q = PLAN[at[id] + o]?.id, k = q && readComic(q); for (const x of k?.panels || []) if (x.img) near[sameAs(x.img)] ??= q; }
     (c.panels || []).forEach((p, i) => {
       if (/[：:]\s*$/.test(p.cap || "")) bad.push(`第 ${i + 1} 格：旁白用「：」收尾會懸空（引句在旁白上面），改寫結尾`);
       if (!p.img || p.ok) return;
       const x = parseInt(pos[p.img]);
       if (p.say && x > 34 && x < 66) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在中間（${x}%），對話框尖角會指到旁邊的人，把 say 改成 quote，或換一張說話的人在左邊或右邊的圖`);
       else if (p.say && p.say.at !== (x <= 34 ? "l" : "r")) bad.push(`第 ${i + 1} 格：${p.img} 的焦點在 ${x}%，say.at 要寫 ${x <= 34 ? "l" : "r"}`);
-      if (prev.has(p.img)) bad.push(`第 ${i + 1} 格：${p.img} 前一晚（${last.id}）用過了，換一張`);
+      const q = near[sameAs(p.img)]; if (q) bad.push(`第 ${i + 1} 格：${p.img} 在相近的晚上（${q}）用過了，換一張`);
     });
   }
   return bad;
@@ -100,7 +102,7 @@ else if (cmd === "wave") {
 } else if (cmd === "reap") {
   const ids = args.length ? args : Object.keys(claims), good = [], bad = [];
   for (const id of ids) {
-    const r = regen[id]; let why; try { why = problems(id); } catch (e) { why = ["檔案壞了：" + e.message]; }
+    const r = regen[id]; let why; try { why = problems(id, true); } catch (e) { why = ["檔案壞了：" + e.message]; }
     if (!why.length && r?.state === "redo" && changed(id) < r.since) why = ["重做後檔案沒有變：" + r.log.at(-1).why];
     if (why.length) { fail(id, why.join("；")); bad.push(id); } else { good.push(id); delete claims[id]; if (r) { r.state = "fixed"; r.fixed = stamp(); delete r.since; } }
   }
