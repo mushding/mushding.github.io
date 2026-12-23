@@ -8,6 +8,14 @@ Mushding 的睡前讀經計畫：整本聖經，每晚一章，從 2026-12-21 �
 
 做任何事之前先讀 `.claude/skills/bible-reading/SKILL.md`，裡面有完整流程。
 
+## 現況（2026-12-23）
+
+1190 晚的筆記和漫畫全部做完，每一章的漫畫都有人在讀經頁上看過圖。之後只剩修改：
+
+- 改一章：`node scripts/flow.mjs redo <代碼> "要改什麼"`，開一個 agent 照 `chapter-brief.md` 重做，`flow.mjs reap` 結案，再照 `review-brief.md` 看圖，最後 build、verify、push。
+- 失敗過的章記在 `regen.json`（`flow.mjs failures`），看過圖的章記在 `reviewed.json`。
+- 不能用的圖在 `art/ban.json`；圖庫說明在 `art/parts/*.tsv`，改完跑 `node scripts/art.mjs merge`。
+
 ## 計畫的原則（使用者定的）
 
 - 每晚 1 章，整本聖經每章只讀一次。
@@ -50,7 +58,7 @@ node bible-reading/scripts/verify.mjs   # 每次 commit 之前
 - 漫畫只用圖庫裡有授權的圖（Sweet Publishing 是 CC BY-SA 3.0，其他是公版），頁面會標作者；不用火柴人、不放來路不明的圖。
 - 對話框和引句只用和合本原文，不替聖經人物編話。
 
-- 經文只用 1919 年和合本（神版，公版）原文，不改字。不要換成「新標點和合本」（有版權；看到泰爾、塞魯士、凱撒利亞就是那一版）。
+- 經文只用 1919 年和合本（神版，公版）原文，不改字；只有下載檔明顯打錯的字照 `data/text-fix.json` 更正。不要換成「新標點和合本」（有版權；看到泰爾、塞魯士、凱撒利亞就是那一版）。
 - 筆記用繁體中文，用自己的話整理；引用講道或註釋時標明來源，不大段照抄。
 - 筆記裡的節數範圍要正確（verify 會檢查）。
 - `source/bible/` 是產出物，不要手改，改 `bible-reading/` 裡的原始檔再 build。

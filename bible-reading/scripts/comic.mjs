@@ -79,7 +79,7 @@ export function comicForPage(c) {
   const panels = c.panels.map(p => {
     if (p.dia) return { dia: p.dia, v: p.v, cap: p.cap, wide: p.wide, quote: p.quote, refText: p.ref ? refText(p.ref) : undefined };
     const e = ART[p.img]; sets.add(e.set);
-    return { src: urlOf(e), alt: e.d || p.cap, v: p.v, cap: p.cap, say: p.say, quote: p.quote, refText: p.ref ? refText(p.ref) : undefined, pos: p.pos || cropOf(e), from: e.ref && e.ref !== here && existsRef(e.ref) ? refOf(e.ref) : undefined };
+    return { src: urlOf(e), alt: e.d || p.cap, v: p.v, cap: p.cap, say: p.say, quote: p.quote, refText: p.say?.ref || p.ref ? refText(p.say?.ref || p.ref) : undefined, pos: p.pos || cropOf(e), from: e.ref && e.ref !== here && existsRef(e.ref) ? refOf(e.ref) : undefined };
   });
   return { panels, credits: [...sets].map(s => ({ credit: SOURCES[s].credit, license: SOURCES[s].license, licenseUrl: SOURCES[s].licenseUrl })) };
 }

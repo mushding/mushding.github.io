@@ -49,6 +49,7 @@ h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
 .say.r{align-self:flex-end}
 .say b{display:block;font-size:12px;font-weight:700;color:#5a5e68}
 .say::before{content:"";position:absolute;top:-11px;left:26px;width:16px;height:16px;background:#fff;border:solid #17181c;border-width:2.5px 0 0 2.5px;transform:rotate(45deg) skew(12deg,12deg)}
+.say small{font-size:12px;font-weight:400;color:#5a5e68;margin-inline-start:6px;white-space:nowrap}
 .say.r::before{left:auto;right:26px}
 .say.c{align-self:center}
 .say.c::before{display:none}
@@ -73,7 +74,6 @@ h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
 .dia .chain i{font-style:normal;color:var(--deep);font-weight:700}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;font-size:15px;line-height:1.5}
 .duo>div{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
-.duo>div:last-child{border-color:var(--deep);background:var(--panel)}
 .duo b{display:block;font-size:16px;margin-bottom:4px}
 .duo ul{margin:0;padding-inline-start:1.1em}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:14.5px}
@@ -203,7 +203,7 @@ const DIA = {
 const quote = p => p.quote ? '<div class="quote">「' + esc(p.quote) + "」" + (p.refText ? "<small>" + esc(p.refText) + "</small>" : "") + "</div>" : "";
 const panel = p => p.dia
   ? '<figure class="panel' + (p.wide ? " wide" : "") + '"><div class="dia"><h3>' + esc(p.dia.title) + "</h3>" + DIA[p.dia.type](p.dia) + "</div>" + quote(p) + "<figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption></figure>"
-  : '<figure class="panel"><div class="pic"><img loading="lazy" decoding="async" src="' + esc(p.src) + '" alt="' + esc(p.alt || p.cap) + '"' + (p.pos ? ' style="object-position:' + esc(p.pos) + '"' : "") + "></div>" + (p.say ? '<div class="say' + (p.say.at === "r" ? " r" : p.say.at === "c" ? " c" : "") + '"><b>' + esc(p.say.who) + "</b>" + esc(p.say.t) + "</div>" : "") + quote(p) + "<figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption>" + (p.from ? '<div class="src">借用 ' + esc(p.from) + " 的圖</div>" : "") + "</figure>";
+  : '<figure class="panel"><div class="pic"><img loading="lazy" decoding="async" src="' + esc(p.src) + '" alt="' + esc(p.alt || p.cap) + '"' + (p.pos ? ' style="object-position:' + esc(p.pos) + '"' : "") + "></div>" + (p.say ? '<div class="say' + (p.say.at === "r" ? " r" : p.say.at === "c" ? " c" : "") + '"><b>' + esc(p.say.who) + "</b>" + esc(p.say.t) + (p.refText ? "<small>" + esc(p.refText) + "</small>" : "") + "</div>" : "") + quote(p) + "<figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption>" + (p.from ? '<div class="src">借用 ' + esc(p.from) + " 的圖</div>" : "") + "</figure>";
 
 async function show(i) {
   const c = PLAN[i], b = BOOKS[c.book], day = await dayOf(c), n = day.note;

@@ -11,7 +11,7 @@ export function videosFor(id) {
   return VIDEOS.filter(v => v.book === book && v.from[0] <= ch && ch <= v.to[0] && (!range || !((v.to[0] === ch && v.to[1] < range[0]) || (v.from[0] === ch && v.from[1] > range[1]))));
 }
 export function refsFor(id, own = []) {
-  const { book, ch } = parseId(id), b = BOOK[book], out = own.map(r => ({ kind: "影片", ...r })), has = new Set(own.map(r => r.url));
+  const { book, ch } = parseId(id), b = BOOK[book], out = own.map(r => ({ kind: /youtu\.?be/.test(r.url) ? "影片" : "註釋", ...r })), has = new Set(own.map(r => r.url));
   for (const v of videosFor(id)) if (!has.has(v.url)) out.push({ kind: "影片", label: `淡江教會研經釋義：${b.abbr} ${v.from.join(":")}–${v.to[0] === v.from[0] ? v.to[1] : v.to.join(":")}`, url: v.url });
   for (const s of SRC) {
     const m = s.map?.[book], vals = { ch, name: b.name, abbr: encodeURIComponent(b.abbr), ...m, chPad: String(ch).padStart(m?.pad || 1, "0") };
