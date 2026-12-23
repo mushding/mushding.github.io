@@ -8,6 +8,7 @@
 // The regen loop: nothing that failed is forgotten. regen.json (in git) keeps every failure, its reason and how it ended.
 //   node scripts/flow.mjs wave 30              claims and prints the next chapters: failed ones first, then new ones
 //   node scripts/flow.mjs reap                 after a wave: checks every claimed chapter; ok ones close, bad ones are logged and queued again
+//   node scripts/flow.mjs reap --cut "why"     the same after an outage (usage limit, no free agent): logged, queued again, but not counted as one of the 3 tries
 //   node scripts/flow.mjs redo gen-19 "why"    sends a chapter back by hand (an agent that never started, a picture that does not fit)
 //   node scripts/flow.mjs toreview 20          finished chapters that nobody has looked at yet (review-brief.md), in reading order
 //   node scripts/flow.mjs seen gen-1 gen-2     these were looked at with real pictures (reviewed.json, in git)
@@ -29,7 +30,7 @@ const REGEN = here("regen.json"), regen = existsSync(REGEN) ? JSON.parse(readFil
 const SEEN = here("reviewed.json"), seen = existsSync(SEEN) ? JSON.parse(readFileSync(SEEN, "utf8")) : {};
 const saveRegen = () => writeFileSync(REGEN, "{\n" + Object.entries(regen).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(",\n") + "\n}\n");
 const stamp = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16).replace("T", " "); // Asia/Taipei
-function fail(id, why) { const r = regen[id] ??= { state: "redo", log: [] }; r.log.push({ at: stamp(), why }); if (seen[id]) { delete seen[id]; writeFileSync(SEEN, JSON.stringify(seen, null, 0) + "\n"); } r.since = Date.now(); r.state = r.log.length > TRIES ? "stuck" : "redo"; delete claims[id]; }
+function fail(id, why, cut) { const r = regen[id] ??= { state: "redo", log: [] }; r.log.push({ at: stamp(), why, ...(cut ? { cut: true } : {}) }); if (seen[id]) { delete seen[id]; writeFileSync(SEEN, JSON.stringify(seen, null, 0) + "\n"); } r.since = Date.now(); r.state = r.log.filter(x => !x.cut).length > TRIES ? "stuck" : "redo"; delete claims[id]; }
 const changed = id => Math.max(...["notes", "comics"].map(d => { const f = here(`${d}/${id}.json`); return existsSync(f) ? statSync(f).mtimeMs : 0; }));
 const queue = () => Object.keys(regen).filter(id => regen[id].state === "redo" && !claims[id]).sort((a, b) => at[a] - at[b]);
 const fresh = () => PLAN.map(p => p.id).filter(id => !done(id) && !claims[id] && !regen[id]);
@@ -117,11 +118,12 @@ else if (cmd === "wave") {
   const ids = [...queue(), ...fresh()].slice(0, +(args[0] || 20));
   for (const id of ids) claims[id] = Date.now(); save(); console.log(ids.join(" "));
 } else if (cmd === "reap") {
+  const cut = args[0] === "--cut" ? args.splice(0, 2)[1] || "中斷" : null;
   const ids = args.length ? args : Object.keys(claims), good = [], bad = [];
   for (const id of ids) {
     const r = regen[id]; let why; try { why = problems(id, true); } catch (e) { why = ["檔案壞了：" + e.message]; }
     if (!why.length && r?.state === "redo" && changed(id) < r.since) why = ["重做後檔案沒有變：" + r.log.at(-1).why];
-    if (why.length) { fail(id, why.join("；")); bad.push(id); } else { good.push(id); delete claims[id]; if (r) { r.state = "fixed"; r.fixed = stamp(); delete r.since; } }
+    if (why.length) { fail(id, (cut ? cut + "：" : "") + why.join("；"), !!cut); bad.push(id); } else { good.push(id); delete claims[id]; if (r) { r.state = "fixed"; r.fixed = stamp(); delete r.since; } }
   }
   save(); saveRegen(); console.log(`ok ${good.length}；要重做 ${bad.length}${bad.map(id => "\n  - " + id + "：" + regen[id].log.at(-1).why.slice(0, 160)).join("")}`);
 } else if (cmd === "redo") { parseId(args[0]); fail(args[0], args.slice(1).join(" ") || "沒有寫原因"); save(); saveRegen(); console.log("queued " + args[0]); }
