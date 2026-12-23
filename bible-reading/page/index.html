@@ -202,7 +202,7 @@ const DIA = {
 };
 const quote = p => p.quote ? '<div class="quote">「' + esc(p.quote) + "」" + (p.refText ? "<small>" + esc(p.refText) + "</small>" : "") + "</div>" : "";
 const panel = p => p.dia
-  ? '<figure class="panel' + (p.wide ? " wide" : "") + '"><div class="dia"><h3>' + esc(p.dia.title) + "</h3>" + DIA[p.dia.type](p.dia) + "</div><figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption></figure>"
+  ? '<figure class="panel' + (p.wide ? " wide" : "") + '"><div class="dia"><h3>' + esc(p.dia.title) + "</h3>" + DIA[p.dia.type](p.dia) + "</div>" + quote(p) + "<figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption></figure>"
   : '<figure class="panel"><div class="pic"><img loading="lazy" decoding="async" src="' + esc(p.src) + '" alt="' + esc(p.alt || p.cap) + '"' + (p.pos ? ' style="object-position:' + esc(p.pos) + '"' : "") + "></div>" + (p.say ? '<div class="say' + (p.say.at === "r" ? " r" : p.say.at === "c" ? " c" : "") + '"><b>' + esc(p.say.who) + "</b>" + esc(p.say.t) + "</div>" : "") + quote(p) + "<figcaption>" + (p.v ? "<small>" + esc(p.v) + " 節</small>" : "") + esc(p.cap) + "</figcaption>" + (p.from ? '<div class="src">借用 ' + esc(p.from) + " 的圖</div>" : "") + "</figure>";
 
 async function show(i) {

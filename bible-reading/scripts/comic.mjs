@@ -77,7 +77,7 @@ function cropOf(e) {
 export function comicForPage(c) {
   const chapter = parseId(c.id), here = chapter.book + "-" + chapter.ch, sets = new Set();
   const panels = c.panels.map(p => {
-    if (p.dia) return { dia: p.dia, v: p.v, cap: p.cap, wide: p.wide };
+    if (p.dia) return { dia: p.dia, v: p.v, cap: p.cap, wide: p.wide, quote: p.quote, refText: p.ref ? refText(p.ref) : undefined };
     const e = ART[p.img]; sets.add(e.set);
     return { src: urlOf(e), alt: e.d || p.cap, v: p.v, cap: p.cap, say: p.say, quote: p.quote, refText: p.ref ? refText(p.ref) : undefined, pos: p.pos || cropOf(e), from: e.ref && e.ref !== here && existsRef(e.ref) ? refOf(e.ref) : undefined };
   });
