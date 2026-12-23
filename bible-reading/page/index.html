@@ -79,7 +79,8 @@ h2{font-size:24px;font-weight:700;color:var(--deep);margin-bottom:12px}
 .bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 10px;align-items:center;font-size:14.5px}
 .bars i{height:18px;background:var(--panel);border-radius:4px;overflow:hidden}
 .bars u{display:block;height:100%;background:var(--deep);border-radius:4px}
-.bars b{font-variant-numeric:tabular-nums;font-weight:500}
+.bars b{font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+.bars small{font-size:12.5px;font-weight:400;color:var(--soft,inherit)}
 .camp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:8px;max-width:520px;width:100%;margin:0 auto;font-size:15px;text-align:center}
 .camp>div{display:flex;gap:5px;justify-content:center;align-items:center;flex-wrap:wrap}
 .camp .n{grid-area:1/1/2/4}.camp .w{grid-area:2/1}.camp .c{grid-area:2/2}.camp .e{grid-area:2/3}.camp .s{grid-area:3/1/4/4}
@@ -195,7 +196,7 @@ const DIA = {
   chain: d => '<div class="chain">' + d.items.map(x => "<span>" + esc(x) + "</span>").join("<i>→</i>") + "</div>",
   size: sizeSvg,
   duo: d => '<div class="duo">' + [d.left, d.right].map(x => "<div><b>" + esc(x.k) + "</b><ul>" + x.items.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul></div>").join("") + "</div>",
-  bars: d => { const max = Math.max(...d.items.map(x => x[1])); return '<div class="bars">' + d.items.map(([k, v]) => "<span>" + esc(k) + '</span><i><u style="width:' + (v / max * 100).toFixed(1) + '%"></u></i><b>' + v.toLocaleString("en") + "</b>").join("") + "</div>"; },
+  bars: d => { const max = Math.max(...d.items.map(x => x[1])), unit = d.unit && !(d.title || "").replace(/^[^（]*/, "").includes(d.unit) ? " <small>" + esc(d.unit) + "</small>" : ""; return '<div class="bars">' + d.items.map(([k, v]) => "<span>" + esc(k) + '</span><i><u style="width:' + (v / max * 100).toFixed(1) + '%"></u></i><b>' + v.toLocaleString("en") + unit + "</b>").join("") + "</div>"; },
   // Four sides round a middle, north at the top: the camp of Numbers 2, a city's gates, and the like.
   camp: d => { const side = (k, t) => '<div class="' + k + '">' + (t ? "<em>" + t + "</em>" : "") + (d[k] || []).map(x => "<span>" + esc(x) + "</span>").join("") + "</div>"; return '<div class="camp">' + side("n", "北") + side("w", "西") + '<div class="c"><small>' + esc(d.inner || "") + "</small><b>" + esc(d.center) + "</b></div>" + side("e", "東") + side("s", "南") + "</div>"; },
 };
