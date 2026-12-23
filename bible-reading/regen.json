@@ -33,5 +33,5 @@
   "2ki-4": {"state":"fixed","log":[{"at":"2026-12-23 09:19","why":"用量上限，agent 中途停掉：gallery sc/120 的 cap 要 60 字以內","cut":true}],"fixed":"2026-12-23 09:29"},
   "isa-52": {"state":"fixed","log":[{"at":"2026-12-23 10:28","why":"背景 agent 沒有啟動：沒有 notes/isa-52.json；沒有 comics/isa-52.json","cut":true}],"fixed":"2026-12-23 10:37"},
   "jer-11": {"state":"fixed","log":[{"at":"2026-12-23 10:51","why":"背景 agent 沒有啟動：沒有 notes/jer-11.json；沒有 comics/jer-11.json","cut":true}],"fixed":"2026-12-23 11:02"},
-  "ezk-17": {"state":"redo","log":[{"at":"2026-12-23 11:24","why":"背景 agent 沒有啟動：沒有 notes/ezk-17.json；沒有 comics/ezk-17.json","cut":true}],"since":1797996276181}
+  "ezk-17": {"state":"fixed","log":[{"at":"2026-12-23 11:24","why":"背景 agent 沒有啟動：沒有 notes/ezk-17.json；沒有 comics/ezk-17.json","cut":true}],"fixed":"2026-12-23 11:33"}
 }
