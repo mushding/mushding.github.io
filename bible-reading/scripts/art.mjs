@@ -30,6 +30,9 @@ export function urlOf(e, width = 960) {
 export const pageOf = e => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(e.f.replace(/ /g, "_"));
 
 // Which chapters use each picture (comic panels and gallery).
+// How many other chapters borrow a picture. The chapter that the picture was drawn for does not count: it may always use its own.
+export const ownOf = (img, id) => !!ART[img]?.ref && id.replace(/[a-z]$/, "") === ART[img].ref;
+export const borrowed = (img, ids = []) => ids.filter(i => !ownOf(img, i)).length;
 export function usage() {
   const use = {};
   for (const f of existsSync(here("comics")) ? readdirSync(here("comics")).filter(f => f.endsWith(".json")) : []) {

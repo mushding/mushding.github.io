@@ -8,7 +8,7 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { BOOKS, BOOK, parseId } from "./books.mjs";
 import { readComic, checkComic } from "./comic.mjs";
-import { usage } from "./art.mjs";
+import { usage, borrowed } from "./art.mjs";
 import { makePlan, ALL_IDS, FEASTS } from "./plan.mjs";
 import { encodePlan } from "./widget.mjs";
 
@@ -74,7 +74,7 @@ for (const id of comicIds) {
 }
 // A picture that turns up again and again is dull: 6 chapters at most, and never on nights close together.
 const nightOf = Object.fromEntries(plan.map(p => [p.id, p.n]));
-for (const [img, at] of Object.entries(usage())) if (at.length > 6) fail(`picture ${img} is in ${at.length} chapters: ${at.join(", ")}`);
+for (const [img, at] of Object.entries(usage())) if (borrowed(img, at) > 6) fail(`picture ${img} is borrowed by ${borrowed(img, at)} chapters: ${at.join(", ")}`);
 const want = new Set([...comicIds, ...readdirSync(here("notes")).filter(f => f.endsWith(".json")).map(f => f.slice(0, -5))]), have = existsSync(site("day")) ? readdirSync(site("day")).map(f => f.slice(0, -5)) : [];
 if (have.length !== want.size || have.some(id => !want.has(id))) fail("source/bible/day is stale: run build.mjs");
 

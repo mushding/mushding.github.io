@@ -15,7 +15,7 @@
 //   node scripts/flow.mjs failures             the log: what waits, what was fixed, what is stuck after 3 tries
 import { readFileSync, readdirSync, writeFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { BOOKS, BOOK, parseId, refOf } from "./books.mjs";
-import { CATALOG, ART, usage, sameAs, BAN } from "./art.mjs";
+import { CATALOG, ART, usage, sameAs, BAN, ownOf, borrowed } from "./art.mjs";
 import { checkComic, readComic, chapterText, KINDS, hay, quoted } from "./comic.mjs";
 import { refsFor } from "./refs.mjs";
 
@@ -72,7 +72,7 @@ function checkNote(n, id) {
 
 function problems(id, back = false) {
   const n = note(id), c = readComic(id), bad = [...(n ? checkNote(n, id) : ["沒有 notes/" + id + ".json"]), ...(c ? checkComic(c, id) : ["沒有 comics/" + id + ".json"])];
-  if (c) { const use = usage(); for (const p of [...(c.panels || []), ...(c.gallery || [])]) if (p.img && use[p.img]?.length > 6) bad.push(`${p.img} 已經用了 ${use[p.img].length} 章，換一張`); }
+  if (c) { const use = usage(); for (const p of [...(c.panels || []), ...(c.gallery || [])]) if (p.img && !ownOf(p.img, id) && borrowed(p.img, use[p.img]) > 6) bad.push(`${p.img} 已經借給 ${borrowed(p.img, use[p.img])} 章，換一張`); }
   for (const p of [...(c?.panels || []), ...(c?.gallery || [])]) if (BAN[p.img]) bad.push(`${p.img} 不能用（${BAN[p.img]}），換一張`);
   const NAMES = { 西奈: "西乃", 泰爾: "推羅", 塞魯士: "古列", 約旦: "約但", 凱撒利亞: "該撒利亞", 大馬士革: "大馬色", 亞細亞: "亞西亞" }, words = JSON.stringify([n && { ...n, refs: [] }, c]);
   for (const [a, b] of Object.entries(NAMES)) if (words.includes(a)) bad.push(`「${a}」要照 1919 和合本寫「${b}」`);
